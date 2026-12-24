@@ -1,0 +1,26 @@
+{
+ "h1_status": {
+  "rx_waiting": 0,
+  "tx_full": 0,
+  "tx_level": 0,
+  "rx_level": 0,
+  "run": 0,
+  "clash": 0,
+  "tx_dropped": 0,
+  "id": 161
+ },
+ "h2_bytes": 96,
+ "h3_pads_checked": 28,
+ "h4_live_settings": 11,
+ "h5_identical_runs": 7,
+ "h6_received_after_stall": 8,
+ "h7_host_clock_works": {
+  "clk/12": true,
+  "clk/10": true,
+  "clk/8": true,
+  "clk/6": false,
+  "clk/4": false
+ },
+ "h8": "program unchanged",
+ "h9": "ok"
+}

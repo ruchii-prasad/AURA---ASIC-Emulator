@@ -1,0 +1,36 @@
+{
+ "e1_lockstep_clocks": 360000,
+ "e2_edges_checked": 2616,
+ "e3": {
+  "clock-driven (Version 7)": {
+   "different delay sequences in 20 runs": 18,
+   "runs that match the host's prediction": 0
+  },
+  "per-draw (extension)": {
+   "different delay sequences in 20 runs": 1,
+   "runs that match the host's prediction": 20
+  }
+ },
+ "e4": {
+  "devices": 12,
+  "all edges together: worst limit found": 12,
+  "tries each": 5.3,
+  "single-edge: bit and both limits exact": 12,
+  "tries each ": 40.3
+ },
+ "e5": {
+  "count of each value, min and max": [
+   928,
+   1120
+  ],
+  "correlation by lag": {
+   "1": 0.094,
+   "2": 0.006,
+   "3": 0.001,
+   "4": 0.0,
+   "5": -0.003,
+   "6": 0.002,
+   "8": 0.001
+  }
+ }
+}

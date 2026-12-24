@@ -1,0 +1,93 @@
+== RESULT chip_ext period 9
+setup:
+worst slack 0.29
+tns 0.00
+hold:
+worst slack -0.04
+WORST
+Startpoint: core.im.sram (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _10530_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: slow
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+                     0.000    0.000   clock clk (rise edge)
+                     0.752    0.752   clock network delay (propagated)
+            0.214    0.000    0.752 ^ core.im.sram/A_CLK (RM_IHPSG13_1P_512x16_c2_bm_bist)
+   0.011    0.082    6.335    7.087 ^ core.im.sram/A_DOUT[2] (RM_IHPSG13_1P_512x16_c2_bm_bist)
+   0.025    0.040    0.123    7.209 ^ repeater3271/X (sg13cmos5l_buf_8)
+   0.072    0.048    0.118    7.327 ^ repeater3270/X (sg13cmos5l_buf_16)
+   0.072    0.048    0.122    7.449 ^ repeater3269/X (sg13cmos5l_buf_16)
+   0.072    0.048    0.123    7.572 ^ repeater3268/X (sg13cmos5l_buf_16)
+   0.072    0.048    0.123    7.695 ^ repeater3267/X (sg13cmos5l_buf_16)
+   0.072    0.048    0.123    7.817 ^ repeater3266/X (sg13cmos5l_buf_16)
+   0.072    0.048    0.123    7.940 ^ repeater3265/X (sg13cmos5l_buf_16)
+   0.072    0.048    0.123    8.062 ^ repeater3264/X (sg13cmos5l_buf_16)
+   0.052    0.042    0.117    8.179 ^ repeater3263/X (sg13cmos5l_buf_16)
+   0.005    0.068    0.342    8.521 v _07531_/X (sg13cmos5l_mux4_1)
+   0.005    0.069    0.314    8.835 v _07534_/X (sg13cmos5l_mux4_1)
+   0.005    0.098    0.110    8.945 ^ _07535_/Y (sg13cmos5l_nor2_1)
+   0.004    0.054    0.078    9.023 v _07536_/Y (sg13cmos5l_nor3_1)
+            0.054    0.000    9.023 v _10530_/D (sg13cmos5l_dfrbpq_1)
+                              9.023   data arrival time
+
+                     9.000    9.000   clock clk (rise edge)
+                     0.707    9.707   clock network delay (propagated)
+                    -0.250    9.457   clock uncertainty
+                     0.001    9.458   clock reconvergence pessimism
+                              9.458 ^ _10530_/CLK (sg13cmos5l_dfrbpq_1)
+                    -0.148    9.310   library setup time
+                              9.310   data required time
+---------------------------------------------------------------------------
+                              9.310   data required time
+                             -9.023   data arrival time
+---------------------------------------------------------------------------
+                              0.287   slack (MET)
+
+
+SRAMPATH
+Startpoint: core.im.sram (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _10530_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: slow
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.752    0.752   clock network delay (propagated)
+   0.000    0.752 ^ core.im.sram/A_CLK (RM_IHPSG13_1P_512x16_c2_bm_bist)
+   6.335    7.087 ^ core.im.sram/A_DOUT[2] (RM_IHPSG13_1P_512x16_c2_bm_bist)
+   0.123    7.209 ^ repeater3271/X (sg13cmos5l_buf_8)
+   0.118    7.327 ^ repeater3270/X (sg13cmos5l_buf_16)
+   0.122    7.449 ^ repeater3269/X (sg13cmos5l_buf_16)
+   0.123    7.572 ^ repeater3268/X (sg13cmos5l_buf_16)
+   0.123    7.695 ^ repeater3267/X (sg13cmos5l_buf_16)
+   0.123    7.817 ^ repeater3266/X (sg13cmos5l_buf_16)
+   0.123    7.940 ^ repeater3265/X (sg13cmos5l_buf_16)
+   0.123    8.062 ^ repeater3264/X (sg13cmos5l_buf_16)
+   0.117    8.179 ^ repeater3263/X (sg13cmos5l_buf_16)
+   0.342    8.521 v _07531_/X (sg13cmos5l_mux4_1)
+   0.314    8.835 v _07534_/X (sg13cmos5l_mux4_1)
+   0.110    8.945 ^ _07535_/Y (sg13cmos5l_nor2_1)
+   0.078    9.023 v _07536_/Y (sg13cmos5l_nor3_1)
+   0.000    9.023 v _10530_/D (sg13cmos5l_dfrbpq_1)
+            9.023   data arrival time
+
+   9.000    9.000   clock clk (rise edge)
+   0.707    9.707   clock network delay (propagated)
+  -0.250    9.457   clock uncertainty
+   0.001    9.458   clock reconvergence pessimism
+            9.458 ^ _10530_/CLK (sg13cmos5l_dfrbpq_1)
+  -0.148    9.310   library setup time
+            9.310   data required time
+-----------------------------------------------------------
+            9.310   data required time
+           -9.023   data arrival time
+-----------------------------------------------------------
+            0.287   slack (MET)
+
+
+Design area 208616 u^2 17% utilization.

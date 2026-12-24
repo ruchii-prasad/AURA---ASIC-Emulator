@@ -1,0 +1,2 @@
+TESTS=1 PASS=1 FAIL=0 SKIP=0
+test_demo.m1_programs_talk_to_the_models   PASS

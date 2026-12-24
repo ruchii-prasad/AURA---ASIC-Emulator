@@ -1,0 +1,48 @@
+
+20. Printing statistics.
+
+=== tt_um_aura ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     5982        - wires
+     7224        - wire bits
+      221        - public wires
+     1463        - public wire bits
+        8        - ports
+       43        - port bits
+     7148 1.69E+05 cells
+        1 4.53E+04   RM_IHPSG13_1P_512x16_c2_bm_bist
+       49  622.339   sg13cmos5l_a21o_1
+      477 4.33E+03   sg13cmos5l_a21oi_1
+       63  914.458   sg13cmos5l_a221oi_1
+      306 3.32E+03   sg13cmos5l_a22oi_1
+      111 1.01E+03   sg13cmos5l_and2_1
+       18  228.614   sg13cmos5l_and3_1
+        7  101.606   sg13cmos5l_and4_1
+     1345 6.59E+04   sg13cmos5l_dfrbpq_1
+      309 1.68E+03   sg13cmos5l_inv_1
+      408  7.4E+03   sg13cmos5l_mux2_1
+      148 5.64E+03   sg13cmos5l_mux4_1
+      437 3.17E+03   sg13cmos5l_nand2_1
+      159 1.44E+03   sg13cmos5l_nand2b_1
+      170  1542.24   sg13cmos5l_nand3_1
+       46  584.237   sg13cmos5l_nand3b_1
+       49  533.434   sg13cmos5l_nand4_1
+      344  2.5E+03   sg13cmos5l_nor2_1
+      321 2.91E+03   sg13cmos5l_nor2b_1
+      130  1179.36   sg13cmos5l_nor3_1
+       45  489.888   sg13cmos5l_nor4_1
+      556 5.04E+03   sg13cmos5l_o21ai_1
+       57  517.104   sg13cmos5l_or2_1
+        8  101.606   sg13cmos5l_or3_1
+        5   72.576   sg13cmos5l_or4_1
+     1363 9.89E+03   sg13cmos5l_tiehi
+       46   333.85   sg13cmos5l_tielo
+      104 1.51E+03   sg13cmos5l_xnor2_1
+       66  958.003   sg13cmos5l_xor2_1
+
+   Chip area for module '\tt_um_aura': 169224.894000
+     of which used for sequential elements: 65889.936000 (38.94%)
+

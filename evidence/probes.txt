@@ -1,0 +1,3 @@
+probe_sweep 4428.572400 flops 45
+probe_search 3539.176200 flops 32
+probe_capture 1362.614400 flops 17

@@ -1,0 +1,35 @@
+{
+ "uart_bit_periods_tested": 72,
+ "uart_zero_error_periods": 68,
+ "uart_nonzero_or_failed": {
+  "8": null,
+  "9": null,
+  "10": null,
+  "11": null
+ },
+ "reaction_cases": 32,
+ "reaction_samples": 96,
+ "reaction_min_max": [
+  13,
+  13
+ ],
+ "anchored_deadline_offset": {
+  "cases": 80,
+  "offsets": [
+   10
+  ]
+ },
+ "reaction_outside_claim": {
+  "double_edge": [
+   13,
+   15
+  ],
+  "busy_thread": [
+   47
+  ]
+ },
+ "four_protocols": "5 seeds, 160 bytes sent, all correct; 10788 clocks of I2C stretching",
+ "spi_fastest_clocks_per_bit": 28,
+ "isolation": "16 random program sets, 1900 clocks each, identical",
+ "golden_lockstep_clocks": 100000
+}

@@ -1,0 +1,72 @@
+{
+ "m1": "EEPROM read and write, flash identity",
+ "m2": {
+  "all edges: limit": 20,
+  "zero-delay setup": 34,
+  "limit of each edge (60 = no failure seen)": [
+   20,
+   28,
+   20,
+   28,
+   60,
+   60,
+   60,
+   60,
+   28,
+   60,
+   20,
+   28,
+   20,
+   28,
+   20,
+   28,
+   20,
+   28,
+   20,
+   28,
+   60,
+   60,
+   60,
+   20
+  ],
+  "setup need found": {
+   "rising": [
+    14
+   ],
+   "falling": [
+    6
+   ]
+  },
+  "clocks per trial, host included": 7392,
+  "clocks for the transaction alone": 6984
+ },
+ "m3": {
+  "seeds": 24,
+  "failed": 6,
+  "predicted to fail from the computed delays": 6,
+  "same set": true,
+  "failed again": 6
+ },
+ "m4": {
+  "limit of each command bit": [
+   6,
+   6,
+   20,
+   6,
+   20,
+   20,
+   20,
+   20
+  ],
+  "zero-delay setup": [
+   499,
+   8,
+   36,
+   8,
+   36,
+   64,
+   92,
+   120
+  ]
+ }
+}

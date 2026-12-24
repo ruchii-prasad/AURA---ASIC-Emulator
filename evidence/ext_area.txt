@@ -1,0 +1,6 @@
+core_ext: std-cell area 68935 um2 | flops 789 | combinational cells 2435 | tie cells 853
+core_ext0: std-cell area 67551 um2 | flops 776 | combinational cells 2305 | tie cells 840
+core_drawonly: std-cell area 67955 um2 | flops 779 | combinational cells 2395 | tie cells 843
+core_edgeonly: std-cell area 68588 um2 | flops 786 | combinational cells 2398 | tie cells 850
+chip_ext: std-cell area 123916 um2 | flops 1345 | combinational cells 4393 | tie cells 1409
+chip_ext0: std-cell area 122454 um2 | flops 1332 | combinational cells 4318 | tie cells 1396

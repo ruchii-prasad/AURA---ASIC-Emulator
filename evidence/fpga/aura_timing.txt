@@ -1,0 +1,40 @@
+Info:    routing  0.00  15.30 Net aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN (12,17) -> (12,17)
+Info:                          Sink aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM.CIN
+Info:                          Defined in:
+Info:                               /share/gowin/arith_map.v:57.7-63.5
+Info:                               /share/gowin/cells_sim.v:1103.25-1103.29
+Info:      logic  0.56  15.87 Source aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM.SUM
+Info:    routing  0.00  15.87 Net aura.core.ovl.st[0]_DFFE_Q_D (12,17) -> (12,17)
+Info:                          Sink aura.core.ovl.st[0]_DFFE_Q.D
+Info:      setup  0.40  16.26 Source aura.core.ovl.st[0]_DFFE_Q.D
+Info: 6.54 ns logic, 9.73 ns routing
+
+Info: Max frequency for clock 'aura.clk': 61.48 MHz (PASS at 54.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 4 endpoint(s)
+Info:          + represents [1,4) endpoint(s)
+Info: [  2253,   3025) |*+
+Info: [  3025,   3797) |+
+Info: [  3797,   4569) | 
+Info: [  4569,   5341) | 
+Info: [  5341,   6113) |+
+Info: [  6113,   6885) | 
+Info: [  6885,   7657) |+
+Info: [  7657,   8429) |***+
+Info: [  8429,   9201) |*+
+Info: [  9201,   9973) |********+
+Info: [  9973,  10745) |******+
+Info: [ 10745,  11517) |***********+
+Info: [ 11517,  12289) |**********+
+Info: [ 12289,  13061) |*******+
+Info: [ 13061,  13833) |****+
+Info: [ 13833,  14605) |*********+
+Info: [ 14605,  15377) |***********************************+
+Info: [ 15377,  16149) |************************************************************ 
+Info: [ 16149,  16921) |***************************+
+Info: [ 16921,  17693) |*********+
+
+1 warning, 0 errors
+
+Info: Program finished normally.

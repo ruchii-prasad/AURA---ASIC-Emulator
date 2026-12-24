@@ -1,0 +1,11 @@
+contract: Induction step proven: SUCCESS!
+MUST_FAIL_wrong_by_one: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_no_overtake_rule: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_tagged_also_exact: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_lands_late: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_silent_cut: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_counts_other_profiles: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_gates_other_profiles: SAT temporal induction proof finished - model found for base case: FAIL!
+  Equivalence successfully proven!
+  Equivalence successfully proven!
+Found a total of 7 unproven $equiv cells.

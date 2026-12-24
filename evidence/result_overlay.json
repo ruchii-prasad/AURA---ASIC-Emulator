@@ -1,0 +1,163 @@
+{
+ "o1_lockstep_clocks_random_tables": 100000,
+ "o2_shift_exact": "39 delays, 3320 edges checked; MOSI edges moved by exactly the delay, SCK, CS and the other thread's UART by 0",
+ "o3_setup_at_zero_delay": 32,
+ "o3_hidden_vs_found": [
+  [
+   28,
+   28
+  ],
+  [
+   11,
+   11
+  ],
+  [
+   13,
+   13
+  ],
+  [
+   9,
+   9
+  ],
+  [
+   10,
+   10
+  ],
+  [
+   9,
+   9
+  ],
+  [
+   29,
+   29
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   12,
+   12
+  ],
+  [
+   18,
+   18
+  ],
+  [
+   20,
+   20
+  ],
+  [
+   22,
+   22
+  ],
+  [
+   10,
+   10
+  ],
+  [
+   7,
+   7
+  ],
+  [
+   20,
+   20
+  ],
+  [
+   23,
+   23
+  ],
+  [
+   24,
+   24
+  ],
+  [
+   19,
+   19
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   30,
+   30
+  ]
+ ],
+ "o3_exact": "20/20 in 100 transactions",
+ "o3_uart_thread_unchanged": true,
+ "o4_correct_transactions": {
+  "stretch up to 59 clocks": {
+   "live firmware": "20/20",
+   "blind replay": "20/20"
+  },
+  "stretch up to 299 clocks": {
+   "live firmware": "20/20",
+   "blind replay": "0/20"
+  }
+ },
+ "o5_nominal_timing_failures": "0/30",
+ "o5_transactions_until_found": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  4
+ ],
+ "o5_same_seed_reproduces": "10/10",
+ "o5_bisection_reports_no_problem": "8/10",
+ "o6_response_offsets": {
+  "samples": 96,
+  "measured minus true": [
+   14
+  ]
+ },
+ "o7_overtake": {
+  "runs": 96,
+  "pulse lost": 0,
+  "clash flag set": 52,
+  "untagged edge on its clock whenever visible": true
+ },
+ "o8_requested: [first moved, second moved, clash]": {
+  "0": [
+   0,
+   0,
+   0
+  ],
+  "6": [
+   6,
+   6,
+   0
+  ],
+  "11": [
+   11,
+   11,
+   0
+  ],
+  "12": [
+   11,
+   12,
+   1
+  ],
+  "13": [
+   11,
+   13,
+   1
+  ],
+  "20": [
+   11,
+   20,
+   1
+  ],
+  "40": [
+   11,
+   40,
+   1
+  ]
+ }
+}

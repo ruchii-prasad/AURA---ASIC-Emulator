@@ -1,0 +1,12 @@
+lay_chip_ext0_16.667: worst slack 6.92 worst slack -0.02 Design area 211233 u^2 17% utilization. 
+lay_chip_ext0_9: worst slack -0.07 worst slack -0.03 Design area 209919 u^2 17% utilization. 
+lay_chip_ext_16.667: worst slack 7.12 worst slack -0.03 Design area 208444 u^2 17% utilization. 
+lay_chip_ext_9: worst slack 0.29 worst slack -0.04 Design area 208616 u^2 17% utilization. 
+lay_core_ext0_16.667: worst slack 7.46 worst slack -0.03 Design area 136158 u^2 11% utilization. 
+lay_core_ext0_9: worst slack -0.03 worst slack -0.13 Design area 138121 u^2 11% utilization. 
+lay_core_ext_16.667: worst slack 7.24 worst slack -0.02 Design area 137748 u^2 11% utilization. 
+lay_core_ext_9: worst slack 0.34 worst slack -0.02 Design area 138228 u^2 11% utilization. 
+lay_core_original_16.667: worst slack 6.95 worst slack -0.01 Design area 126988 u^2 11% utilization. 
+lay_core_original_9: worst slack -0.08 worst slack -0.13 Design area 126718 u^2 10% utilization. 
+lay_core_overlay1_16.667: worst slack 6.07 worst slack -0.02 Design area 148558 u^2 12% utilization. 
+lay_core_overlay1_9: worst slack -1.36 worst slack -0.10 Design area 149694 u^2 12% utilization. 

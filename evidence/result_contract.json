@@ -1,0 +1,25 @@
+{
+ "t1_cases": 119,
+ "t2_cases": 768,
+ "t2_window_values_seen": {
+  "0": 1,
+  "1": 2,
+  "3": 4,
+  "7": 8,
+  "15": 16,
+  "31": 31
+ },
+ "t2_max_delay": 94,
+ "t3_same_seed_same_edges": "16/16",
+ "t3_different_sequences": 16,
+ "t4_reset_points": 48,
+ "t5_live_changes": {
+  "runs": 120,
+  "edges with old delay": 428,
+  "edges with new delay": 652
+ },
+ "t6_edges_counted_and_timed": 2056,
+ "t7_cases": 204,
+ "t8_lockstep_clocks": 1120000,
+ "t9_edge_numbers": 3
+}

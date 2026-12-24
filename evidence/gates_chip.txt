@@ -1,0 +1,5 @@
+TESTS=4 PASS=4 FAIL=0 SKIP=0
+test_chip.h1_identity_and_status                PASS
+test_chip.h4_live_delay_sweep                   PASS
+test_chip.h6_queues                             PASS
+test_chip.h9_queue_order_and_unconnected_pads   PASS
