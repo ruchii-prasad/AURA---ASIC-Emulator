@@ -27,16 +27,16 @@ class Chip:
             for f in s.dev: f(s)
             if s.log is not None: s.log.append((uo&127,uio,oe))
             ui=s.ui&0x70; uin=0
-            for i in range(8): uin|=(uio>>i&1 if oe>>i&1 else 1)<<i            # undriven pads read as pulled up
+            for i in range(8): uin|=(uio>>i&1 if oe>>i&1 else 1-s.floor)<<i            # undriven pads read as pulled up
             for tp,pad in s.pads.items():
                 i=F.PADS[pad]; b=s.pin>>tp&1
                 if i<8:
                     if not oe>>i&1 or tp in s.wired: uin=uin&~(1<<i)|b<<i
                 elif i>=15: ui=ui&~(1<<(i-15 if i<19 else 7))|b<<(i-15 if i<19 else 7)
             for i in (0,1,2,3,7):
-                if not any(F.PADS[p]==(15+i if i<4 else 19) for p in s.pads.values()): ui|=1<<i
+                if not any(F.PADS[p]==(15+i if i<4 else 19) for p in s.pads.values()) and not s.floor: ui|=1<<i
             await NextTimeStep(); d.ui_in.value=ui; d.uio_in.value=uin
-    wired=()
+    wired=(); floor=0
     async def xfer(s,data):
         h=s.half; s.ui=0; await s.step(h); r=[]
         for b in data:
@@ -95,7 +95,7 @@ async def h3_any_pin_anywhere(dut):
     c=start(dut); await c.boot(); n=0
     for k,pad in enumerate([f"uio{i}" for i in range(8)]+[f"uo{i}" for i in range(7)]):
         t=k%4; p=k//4%4; P=prog(S[t],['s',pull(),setp(1<<p,0),ldx(8),'l',wdl(40),out(p),djnz('l'),wdl(40),setp(1<<p,15),wdl(40),jmp('s')]); c.pads={}; c.dev=[]
-        await c.load(P,{(t,p):pad},drive=(pad,)); await c.step(20); u=UartSink(4*t+p,40); c.dev=[u]; await c.xfer(F.send(t,[0xA0+k,k])); await c.step(1000); assert u.out==[0xA0+k,k] and set(u.err)=={0},(pad,u.out); c.dev=[]; await c.xfer(F.disconnect(pad)); n+=1
+        await c.load(P,{(t,p):pad},drive=(pad,)); await c.step(20); u=UartSink(4*t+p,40); c.dev=[u]; await c.xfer(F.send(t,[0xA0+k,k])); await c.step(1000); assert u.out==[0xA0+k,k] and set(u.err)=={0},(pad,u.out); assert k>=8 or c.uoe==1<<k,(pad,c.uoe); c.dev=[]; await c.xfer(F.disconnect(pad)); n+=1
     for k,pad in enumerate([f"uio{i}" for i in range(8)]+["ui0","ui1","ui2","ui3","ui7"]):
         t=k%4; c.pads={}; c.dev=[]; await c.load(uart_rx(S[t],60),{(t,0):pad}); await c.step(100); r=UartSource(4*t,60,[0x51+k]); r.t0=c.n+50; c.dev=[r]; await c.step(1200); assert await c.recv(t,1,50)==[0x51+k],pad; c.dev=[]; await c.xfer(F.disconnect(pad)); n+=1
     note("h3_pads_checked",n)
@@ -116,7 +116,7 @@ async def h5_same_seed_same_pads(dut):
     from test_overlay import spi_tagged
     c=start(dut); await c.boot(); W=[]
     for rep in range(8):
-        c.dev=[]; await c.step(rep); await c.load(spi_tagged(S[2],60),ALL,table=F.choose({1:1})+[F.profile(1,2,31)],seed=0x5A5 if rep<7 else 0x5A6,run=0); await c.xfer(F.send(2,[0x55,0xAA,0x55])); c.log=[]; await c.xfer(F.control(1)); await c.step(4200)
+        c.dev=[]; await c.step(rep); await c.load(spi_tagged(S[2],60),ALL,table=F.choose({1:1})+[F.profile(1,2,31)],seed=0x5A5 if rep<7 else 0x5A6,run=0); await c.xfer(F.send(2,[0x55,0xAA,0x55])); await c.step(rep); c.log=[]; await c.xfer(F.control(1)); await c.step(4200)
         L=c.log; c.log=None; k=next(i for i,x in enumerate(L) if not x[0]>>3&1); W.append(tuple(x[0]&14 for x in L[k:k+3500]))
     assert len(set(W[:7]))==1 and W[7]!=W[0]; note("h5_identical_runs",7)
 @cocotb.test()
@@ -147,3 +147,10 @@ async def h8_programs_protected_while_running(dut):
     c=start(dut); await c.boot(); P=prog(0,['s',pull(),setp(1,0),wdl(20),setp(1,1),jmp('s')]); await c.load(P,{(0,0):"uo0"}); await c.step(20)
     for f in F.program({a:0 for a in range(0,8)}): await c.xfer(f)
     c.log=[]; await c.xfer(F.send(0,[1])); await c.step(200); v=[x[0]&1 for x in c.log]; assert v.count(0)==20; note("h8","program unchanged")
+@cocotb.test()
+async def h9_queue_order_and_unconnected_pads(dut):
+    """A fifth byte is refused and the first four stay intact. A low level on unconnected pads is invisible to every thread."""
+    c=start(dut); await c.boot(); await c.load(uart_tx(0,40),{(0,0):"uo0"},run=0); await c.xfer(F.send(0,[1,2,3,4])); await c.xfer(F.send(0,[5]))
+    u=UartSink(0,40); await c.xfer(F.control(1)); c.po|=1; u.last=1; c.dev=[u]; await c.step(2500); assert u.out==[1,2,3,4],u.out
+    c.dev=[]; c.pads={}; await c.xfer(F.disconnect("uo0")); await c.load(prog(0,['s',pull(),ldx(4),'l',inp(0),inp(1),djnz('l'),push(),jmp('s')]),{}); c.floor=1; await c.step(20)
+    await c.xfer(F.send(0,[0])); r=await c.recv(0,1); c.floor=0; assert r==[255],r; note("h9","ok")

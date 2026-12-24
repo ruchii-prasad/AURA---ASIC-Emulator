@@ -117,3 +117,13 @@ async def t8_long_lockstep_with_wrap(dut):
                 if len(q)<4: q.append(random.randrange(256))
         b.dev=[m]; await b.run(N); tot+=N
     note("t8_lockstep_clocks",tot)
+@cocotb.test()
+async def t9_single_edge_fires_once(dut):
+    """After the chosen write, no later write is delayed, even after more than 512 further writes. Edge numbers 0, 1, 255."""
+    clock(dut); n=0
+    P=prog(0,[pull(),wdl(40),'l',setp(1,0,tag=1),wdl(20),setp(1,1,tag=1),wdl(20),jmp('l')]); ref=None
+    for N in (None,0,1,255):
+        b=await new(dut,P,table={1:(9,0)}); b.live_cfg=1; b.cfg=(7,(N or 0)&63,32|(N or 0)>>6) if N is not None else (4,0,0); await b.run(3); tr=[]; b.dev=[lambda b: tr.append(b.po&1)]; b.tx[0]=[1]; await b.run(24000)
+        e=[t for t,_ in edges(tr)]; ref=ref or e; d=[x-y for x,y in zip(e,ref)]
+        if N is not None: assert len(d)>1030 and d[N]==9 and sum(map(bool,d))==1,(N,len(d),[i for i,x in enumerate(d) if x][:5]); n+=1
+    note("t9_edge_numbers",n)
