@@ -1,0 +1,4 @@
+legalized HPWL         258883.4 u
+legalized HPWL         266432.0 u
+[INFO RSZ-0046] Found 1343 endpoints with hold violations.
+legalized HPWL        1108273.6 u

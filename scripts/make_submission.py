@@ -15,7 +15,8 @@ src=["project.v"]+[f+".v" for f in F[1:]]+["sram_bb.v"]
 (O/"src/sram_bb.v").write_text((U/"sram_bb.v").read_text().replace("256x16","512x16").replace("[7:0]","[8:0]"))
 shutil.copy(U/"pdn_cfg.tcl",O/"src"); shutil.copy(U/"librelane_plugin_sram_pdn.py",O); shutil.copy(U/"odb_stripes.py",O)
 c=(U/"config.json").read_text().replace("256x16","512x16").replace('"sram": { "location"','"core.im.sram": { "location"').replace('"sram VPWR','"core.im.sram VPWR')
-c=re.sub(r'"CLOCK_PERIOD": 20',f'"CLOCK_PERIOD": 16.6',c); json.loads(c,object_pairs_hook=dict); (O/"src/config.json").write_text(c)
+c=re.sub(r'"CLOCK_PERIOD": 20',f'"CLOCK_PERIOD": 16.6',c).replace('"PL_TARGET_DENSITY_PCT": 60','"PL_TARGET_DENSITY_PCT": 35'); assert '_PCT": 35' in c   # 60 left no room for hold buffers in the rehearsal
+json.loads(c,object_pairs_hook=dict); (O/"src/config.json").write_text(c)
 y=(R/"tt/info.yaml").read_text().replace("tt_um_aura\"",top+"\""); y=re.sub(r"source_files: \[.*\]","source_files:\n"+"\n".join(f'    - "{x}"' for x in src),y); (O/"info.yaml").write_text(y)
 shutil.copytree(U/"sram_model",O/"test/sram_model"); g=R/"ihp"; (O/"test/sram_model/RM_IHPSG13_1P_256x16_c2_bm_bist.v").unlink()
 for n in (M,"RM_IHPSG13_1P_core_behavioral_bm_bist"): shutil.copy(g/f"{n}.v",O/"test/sram_model")
@@ -29,6 +30,6 @@ from test_demo import m1_programs_talk_to_the_models
 ''')
 shutil.copytree(R/"host",O/"host",ignore=shutil.ignore_patterns("__pycache__")); (O/"docs").mkdir(exist_ok=True)
 for f in ("info.md",): shutil.copy(R/"tt"/f,O/"docs")
-for f in ("ISA.md","SPEC.md","VERIFICATION.md"): shutil.copy(R/"docs"/f,O/"docs")
+for f in ("ISA.md","SPEC.md","VERIFICATION.md","FREEZE.md","ROLLBACK.md"): shutil.copy(R/"docs"/f,O/"docs")
 shutil.copy(R/"tt/README.md",O/"README.md")
 print("wrote",O,"with",len(src),"source files")

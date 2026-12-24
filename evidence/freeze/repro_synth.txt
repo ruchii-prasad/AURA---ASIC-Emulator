@@ -1,0 +1,7 @@
+scripts/synth_all.sh
+core_original: std-cell area 57088 um2 | flops 689 | combinational cells 1802 | tie cells 754
+core_overlay1: std-cell area 78201 um2 | flops 893 | combinational cells 2768 | tie cells 957
+core_ext0: std-cell area 67551 um2 | flops 776 | combinational cells 2305 | tie cells 840
+core_ext: std-cell area 68935 um2 | flops 789 | combinational cells 2435 | tie cells 853
+chip_ext0: std-cell area 122454 um2 | flops 1332 | combinational cells 4318 | tie cells 1396
+chip_ext: std-cell area 123916 um2 | flops 1345 | combinational cells 4393 | tie cells 1409

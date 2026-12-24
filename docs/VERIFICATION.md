@@ -25,6 +25,9 @@ Four levels of evidence are kept apart: **S** simulated, **P** formally proved, 
 | Exactly one edge in single-edge mode | `e2`, `t9`; proof | S, P |
 | Pin map, queues, host port | `h1`-`h9` | S |
 
+| Standard UART rates, SPI modes 0-3, I2C both roles, 1-Wire, WS2812 | `p1`-`p6` | S |
+| Freeze edits keep behaviour | `scripts/equiv_module.sh` on overlay and GPIO; equality to Version 7 repeated | P |
+
 ## Proof assumptions
 
 - The thread number follows the two low bits of the clock count, and both reset together.

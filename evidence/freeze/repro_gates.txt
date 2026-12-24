@@ -1,0 +1,18 @@
+scripts/synth_all.sh
+core_original: std-cell area 57088 um2 | flops 689 | combinational cells 1802 | tie cells 754
+core_overlay1: std-cell area 78201 um2 | flops 893 | combinational cells 2768 | tie cells 957
+core_ext0: std-cell area 67551 um2 | flops 776 | combinational cells 2305 | tie cells 840
+core_ext: std-cell area 68935 um2 | flops 789 | combinational cells 2435 | tie cells 853
+chip_ext0: std-cell area 122454 um2 | flops 1332 | combinational cells 4318 | tie cells 1396
+chip_ext: std-cell area 123916 um2 | flops 1345 | combinational cells 4393 | tie cells 1409
+python3 scripts/cells_for_icarus.py
+scripts/run.py chip test_chip -s icarus --gates build/chip_ext.nl.v -t gates_chip -k "h1|h4|h6|h9"
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_chip.h10_pad_to_pad_reaction               PASS
+test_chip.h1_identity_and_status                PASS
+test_chip.h4_live_delay_sweep                   PASS
+test_chip.h6_queues                             PASS
+test_chip.h9_queue_order_and_unconnected_pads   PASS
+scripts/run.py chip test_demo -s icarus --gates build/chip_ext.nl.v -t gates_demo -k m1
+TESTS=1 PASS=1 FAIL=0 SKIP=0
+test_demo.m1_programs_talk_to_the_models   PASS

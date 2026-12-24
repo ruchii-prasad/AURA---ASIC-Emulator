@@ -9,7 +9,7 @@ test:              ## every simulation, Verilator, about 6 minutes
 	scripts/run.py core test_char -t char
 	scripts/run.py chip test_chip -t chip
 	scripts/run.py chip test_demo -t demo
-	scripts/run.py chip test_programs -t programs
+	scripts/run.py core test_programs -t programs
 	scripts/run.py fpga test_fpga -t fpga -s icarus
 long:              ## 16 million clocks against the golden model
 	LONG=500000 LSEEDS=16 scripts/run.py core test_contract -t long_contract -k t8

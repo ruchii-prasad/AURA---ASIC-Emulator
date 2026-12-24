@@ -1,0 +1,2 @@
+Info: Max frequency for clock 'aura.clk': 61.48 MHz (PASS at 54.00 MHz)
+Info: Max frequency for clock 'aura.clk': 61.48 MHz (PASS at 4.00 MHz)

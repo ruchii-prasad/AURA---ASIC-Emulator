@@ -1,0 +1,20 @@
+python3 scripts/mutate.py
+CAUGHT aura_overlay.v - phase lost
+CAUGHT aura_overlay.v - tagged write also exact
+CAUGHT aura_overlay.v - no early landing, same pin
+CAUGHT aura_overlay.v - window off by one
+CAUGHT aura_overlay.v - tag 7 wrong profile
+CAUGHT aura_overlay.v - flag never set
+CAUGHT aura_overlay.v - edge counter counts all profiles
+CAUGHT aura_overlay.v - edge counter never stops
+CAUGHT aura_overlay.v - three steps per draw
+CAUGHT aura_overlay.v - draw counted for fixed delays
+CAUGHT aura_host.v - read loses a byte when aborted
+CAUGHT aura_host.v - program writable while running
+CAUGHT aura_host.v - run starts in any phase
+CAUGHT aura_host.v - drop flag dead
+CAUGHT aura_gpio.v - input map ignores enable
+CAUGHT aura_gpio.v - ui7 wired to ui3
+CAUGHT aura_gpio.v - push-pull bit ignored
+CAUGHT aura_fifo.v - overfull queue overwrites
+18/18 caught
