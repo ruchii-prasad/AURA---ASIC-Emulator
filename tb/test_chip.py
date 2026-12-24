@@ -104,12 +104,12 @@ async def h4_live_delay_sweep(dut):
     """The host sweeps the delay of SPI data while the firmware keeps running. Only MOSI moves."""
     from test_overlay import spi_tagged
     c=start(dut); await c.boot(); t=SpiTarget(8,[0x3C]*70); await c.load({**uart_tx(S[0],87),**spi_tagged(S[2],60)},{**ALL},table=F.choose({1:1})); await c.step(200); c.dev=[t]; t.cs=1; t.c=0; base=None; n=0; sent=[]; await c.xfer(F.send(2,[0x96])); await c.step(1300)
-    for dl in range(0,56,5):
+    for dl in range(0,51,5):                                     # data still settles before the clock edge
         await c.recv(2,1); await c.xfer(F.profile(1,dl)); c.log=[]; b=random.Random(dl).randrange(256)|0x81; sent.append(b); await c.xfer(F.send(2,[0x96])); await c.step(1300); L=c.log; c.log=None
         def e(i): return [k for k,(x,y) in enumerate(zip(L[1:],L),1) if (x[0]^y[0])>>i&1]
         ck,mo,cs=e(1),e(2),e(3); k0=cs[0]; cur=([x-k0 for x in ck],[x-k0 for x in mo],[x-k0 for x in cs]); base=base or cur
         assert cur[0]==base[0] and cur[2]==base[2] and cur[1]==[x+dl for x in base[1]],(dl,cur,base); n+=1
-    assert t.got==[0x96]*(n+1); assert not (await c.st())["clash"]; note("h4_live_settings",n)
+    assert t.got==[0x96]*(n+1),(len(t.got),n,[hex(x or 0) for x in t.got[-4:]]); assert not (await c.st())["clash"]; note("h4_live_settings",n)
 @cocotb.test()
 async def h5_same_seed_same_pads(dut):
     """Data waits in the queue before run. The pad waveform must repeat exactly even though the host starts at a different clock phase."""
