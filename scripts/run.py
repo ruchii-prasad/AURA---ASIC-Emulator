@@ -10,7 +10,7 @@ sw=dict(x.split("=") for x in o.swap); src=[sw.get(f"{f}.v",f"rtl/{f}.v") for f 
 if o.top=='fpga': src+=['fpga/uart_spi_bridge.v','fpga/top_tang9k.v']
 if o.gates: src=[o.gates,"ihp/sg13cmos5l_udp.v","build/cells_zero_delay.v","ihp/RM_IHPSG13_1P_512x16_c2_bm_bist.v","ihp/RM_IHPSG13_1P_core_behavioral_bm_bist.v"]
 from cocotb_tools.runner import get_runner
-vl=os.environ.get("VERILATOR_BIN","/home/claude/tools/mamba/envs/vl/bin")
+vl=os.environ.pop("VERILATOR_BIN","")   # a folder; removed again because Verilator reads the same name as a file
 if o.s=="verilator" and os.path.isdir(vl): os.environ["PATH"]=vl+":"+os.environ["PATH"]
 r=get_runner(o.s); sys.path[:0]=[str(R/"tb"),str(R/"host")]
 args=["-g2012"]+(["-DFUNCTIONAL"] if o.gates else [])+(["-DSIMULATION"] if o.top=="fpga" else []) if o.s=="icarus" else ["--Wno-fatal","-Wno-WIDTH","-O3","--x-assign","fast"]+(["-DSIMULATION"] if o.top=="fpga" else [])
