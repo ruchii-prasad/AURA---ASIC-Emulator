@@ -1,0 +1,116 @@
+"""Golden model of the AURA core, written from the timing contract, not from the RTL registers.
+
+n counts rising clock edges. P[n] is the pin word sampled by edge n.
+Thread k owns the slots where now % 4 == k. For a slot at clock n:
+  events seen     edges of P up to P[n-3] (two-flop synchroniser + edge detect + one register)
+  pins read       P[n-6+ph]                 (PHASE=0: P[n-2])
+  pin write       visible at n+2+ph         (PHASE=0: n+1)
+  WEV             T = now - age, where age 0..3 is how long ago the newest matching edge was seen
+"""
+M16=0xffff
+class Thread:
+    def __init__(s,k,base): s.k=k; s.pc=base; s.t=s.x=s.osr=s.isr=s.ph=0; s.pend={}; s.rx=0; s.cleared=None
+class Model:
+    def __init__(s,prog,phase=1,aw=9,table=None,seed=1,ver=1):
+        # ver 1-3: one pending write per pin, a newer write replaces it.
+        # ver 4+ : one delayed write per thread, landed early if a newer write needs its place or pin.
+        s.ver=ver; s.l13=ver>=7; s.slow=[None]*4; s.clash=0; s.clash_at={}
+        s.tab=table or {}; s.seed=(0x1000|seed&0xfff) if s.l13 else (seed or 1); s.lf=s.lf1=s.seed; s.pin={}; s.land=[]
+        s.m=prog; s.phase=phase; s.am=(1<<aw)-1
+        s.th=[Thread(k,k<<(aw-2)) for k in range(4)]
+        s.P={}; s.po=0xffff; s.oe=0; s.wr={}; s.txp={}; s.rxp={}; s.rxh={}; s.ev={}; s.live=False
+    def edge(s,j):                     # edges visible to the pending logic at clock j
+        a,b=s.P.get(j-1,M16),s.P.get(j-2,M16); return a&~b&M16, ~a&b&M16
+    def step(s,n,now,pin,run,txd,txv,rxr):
+        """pin/run/txd/txv/rxr are the values sampled by edge n. Returns outputs visible after edge n."""
+        s.P[n]=pin; s.P.pop(n-12,None)
+        s.lf1=s.lf; s.lf=((s.lf>>1)^((0x1C80 if s.l13 else 0xB400) if s.lf&1 else 0)) if run else s.seed; s.clash|=s.clash_at.pop(n,0)
+        due=s.land+[(i,s.pin.pop(i)) for i in [i for i,q in s.pin.items() if q[0]==n]]; s.land=[]
+        for i,(_,v,isoe) in due:                                     # delayed writes landing now
+            if isoe: s.oe=s.oe&~(1<<i)|v<<i
+            else: s.po=s.po&~(1<<i)|v<<i
+        for q in range(4):
+            if s.slow[q] and s.slow[q][0]==n: s.wr.setdefault(n,[]).append(s.slow[q][1:]); s.slow[q]=None
+        for m,v,isoe in s.wr.pop(n,()):
+            if isoe: s.oe=s.oe&~m|v&m
+            else: s.po=s.po&~m|v&m
+        for k,v in s.rxh.pop(n,()): s.th[k].rx=v
+        txp,rxp=s.txp.pop(n,0),s.rxp.pop(n,0)
+        k=now&3
+        if k==0 and run: s.live=True
+        if s.live: s.slot(n,now,s.th[k],txd,txv,rxr)
+        return s.po,s.oe,txp,rxp,sum(t.rx<<8*i for i,t in enumerate(s.th))
+    def collect(s,n,h):                # fold in edges and flags from clocks n-5 .. n-2
+        for j in range(n-5,n-1):
+            r,f=s.edge(j); hit=[b for b in range(4) if r>>4*h.k+b&1]+[4+b for b in range(4) if f>>4*h.k+b&1]
+            for e in hit+[8+x for x in s.ev.get(j,())]:
+                if not (j==n-5 and e==h.cleared): h.pend.setdefault(e,[]).append(j)
+        h.cleared=None
+    def slot(s,n,now,h,txd,txv,rxr):
+        s.collect(n,h); s.ev.pop(n-9,None)
+        ir=s.m[h.pc]; op=ir>>12; nx=(h.pc+1)&s.am; T,X=h.t,h.x; ph=h.ph; cur=ph
+        pin=s.P.get(n-6+ph if s.phase else n-2,M16)>>4*h.k&15
+        tag=(ir>>9&7) if op==0 else (ir>>4&7) if op==1 else 0
+        lo,mk=s.tab.get(tag,(0,0)) if tag else (0,0); L=s.lf1
+        if s.ver>=4: L=s.lf                  # these versions read the table one clock later
+        rnd=(L>>12&1)<<4|(L>>9&1)<<3|(L>>6&1)<<2|(L>>3&1)<<1|(L&1)|(0 if s.l13 else (L>>15&1)<<5); off=lo+(rnd&mk)
+        delayed=tag!=0 and (s.ver<6 or tag in s.tab)
+        def write(mask,val,oe):
+            if s.ver>=4:
+                if not mask: return
+                M,V=mask<<4*h.k,val<<4*h.k; p=s.slow[h.k]
+                if p and (delayed or p[1]&M):          # overtaken: land now, before the new write can
+                    if p[0]!=n+1: s.clash_at[n+1]=1
+                    s.wr.setdefault(n+1,[]).append(p[1:]); s.slow[h.k]=None
+                if delayed: s.slow[h.k]=(n+2+cur+off,M,V,oe)
+                else: s.wr.setdefault(n+2+cur,[]).append((M,V,oe))
+                return
+            if s.phase:                # one pending write per pin; a newer one replaces it
+                for b in range(4):
+                    if not mask>>b&1: continue
+                    i=4*h.k+b
+                    if i in s.pin and s.pin[i][0]==n+1: s.land.append((i,s.pin.pop(i)))
+                    elif i in s.pin: s.clash_at[n+1]=1
+                    s.pin[i]=(n+2+cur+off,val>>b&1,oe)
+                return
+            s.wr.setdefault(n+2+cur if s.phase else n+1,[]).append((mask<<4*h.k,val<<4*h.k,oe))
+        def clear(e):                  # an edge at clock n-1 is swallowed by this clear too
+            h.pend.pop(e,None); h.cleared=e
+        a=ir&s.am
+        if op==0: write(ir>>4&15,ir&15,ir>>8&1)
+        elif op==1:
+            b=h.osr>>7 if ir&4 else h.osr&1
+            if ir&8: write(1<<(ir&3),0 if b else 15,1)
+            else: write(1<<(ir&3),15 if b else 0,0)
+            h.osr=(h.osr<<1)&255 if ir&4 else h.osr>>1
+        elif op==2:
+            b=pin>>(ir&3)&1; h.isr=(h.isr<<1&255)|b if ir&4 else b<<7|h.isr>>1
+        elif op==3:
+            tgt=(h.t+(ir&0xfff))&M16; left=(tgt-now)&M16; late=left>>15
+            if late or left<=(3 if s.phase else 0): h.t=tgt; h.ph=left if (s.phase and not late) else 0
+            else: nx=h.pc
+        elif op==4:
+            e=ir&15; js=h.pend.get(e)
+            if js:
+                age=n-2-js[-1] if e<8 else 0
+                if age>3: age=0
+                if ir&16:
+                    g=(now-(age if s.phase else 0)-h.t)&M16; h.isr=min(g,255)
+                h.t=(now-(age if s.phase else 0))&M16; h.ph=3-age if s.phase else 0; clear(e)
+            else: nx=h.pc
+        elif op==5: h.x=ir&255
+        elif op==6:
+            h.x=(X-1)&255
+            if X!=1: nx=a
+        elif op==7: nx=a
+        elif op==8:
+            if (pin>>(ir>>9&3)&1)==(ir>>11&1): nx=a
+        elif op==9:
+            if txv>>h.k&1: h.osr=txd>>8*h.k&255; s.txp[n+1]=1<<h.k; h.t=now; h.ph=0
+            else: nx=h.pc
+        elif op==10:
+            if rxr>>h.k&1: s.rxp[n+1]=1<<h.k; s.rxh.setdefault(n+1,[]).append((h.k,h.isr))
+            else: nx=h.pc
+        elif op==11: s.ev.setdefault(n,[]).append(ir&3)
+        elif op==12: clear(ir&15)
+        h.pc=nx
