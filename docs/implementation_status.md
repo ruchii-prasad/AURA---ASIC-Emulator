@@ -6,7 +6,7 @@ As of 24 December 2026, tag `rtl-freeze-candidate`. The RTL is complete and simu
 
 | Level | Meaning | State |
 |---|---|---|
-| Simulated | Passed in RTL simulation | **Done**, 53 tests |
+| Simulated | Passed in RTL simulation | **Done**, 52 tests |
 | Proved | Holds for all inputs, for any number of clocks | **Done** for the overlay module only |
 | Synthesised | Mapped to IHP cells | **Done** |
 | Gate level | Simulated after synthesis, no wire delays | **Done**, 6 tests |

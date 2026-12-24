@@ -46,7 +46,7 @@ A planted bug that no longer matches the source stops the run with an error, so 
 
 | Command | Result |
 |---|---|
-| `make test` | 53 of 53 pass |
+| `make test` | 52 of 52 pass |
 | `make prove` | Contract proved, 7 of 7 wrong versions rejected |
 | `make equiv` | Equal to Version 7 with the extension off and idle; the planted bug is found |
 | `make mutate` | 18 of 18 bugs caught |

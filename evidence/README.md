@@ -18,4 +18,4 @@ Saved output of the project's own scripts. Nothing here was measured on hardware
 
 Two saved proof logs, `proofs.txt` and `freeze/repro_prove.txt`, list seven rejected versions. At the freeze commit the script no longer planted two of them. It has been repaired, and `rerun_2026-12-24/prove.txt` is the log to rely on.
 
-`freeze/repro_test.txt` lacks the six protocol program tests. `rerun_2026-12-24/test.txt` has all 53.
+`freeze/repro_test.txt` lacks the six protocol program tests. `rerun_2026-12-24/test.txt` has all 52.

@@ -103,7 +103,7 @@ Each result is labelled with its kind of evidence. Logs are in [`evidence/`](evi
 
 | Evidence | Result |
 |---|---|
-| Simulated | 53 of 53 tests pass, including random programs compared clock by clock with a [reference model](tb/model.py) |
+| Simulated | 52 of 52 tests pass, including random programs compared clock by clock with a [reference model](tb/model.py) |
 | Test quality | 18 of 18 bugs planted in the RTL are caught by the tests |
 | Proved | The overlay's timing contract holds for every program and table. 7 of 7 wrong versions are rejected |
 | Synthesised | 123,916 µm² of standard cells and 1,345 flip-flops, plus the SRAM macro (IHP CMOS5L, typical corner) |

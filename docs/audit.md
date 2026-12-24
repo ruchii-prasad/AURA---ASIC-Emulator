@@ -13,7 +13,7 @@ Review of the whole repository before publication, 24 December 2026, starting fr
 | Execution engine, four threads | `rtl/aura_core.v`, `rtl/aura_exec.v` | Complete |
 | Timing overlay | `rtl/aura_overlay.v` | Complete, proved |
 | GPIO, host SPI, queues | `rtl/aura_gpio.v`, `aura_host.v`, `aura_fifo.v` | Complete, simulated only |
-| Simulation | 8 test groups in `tb/`, reference model | 53 tests |
+| Simulation | 8 test groups in `tb/`, reference model | 52 tests |
 | Formal | `formal/` | Overlay only |
 | FPGA | `fpga/` | Builds, never run |
 | ASIC | `tt/`, `scripts/layout*`, `scripts/make_submission.py` | Trial layout only |
@@ -30,7 +30,7 @@ Review of the whole repository before publication, 24 December 2026, starting fr
 | 4 | Scripts contained paths from one particular machine | Removed |
 | 5 | The build guide's `VERILATOR_BIN` advice breaks Verilator itself when the variable is exported | Runner and guide corrected |
 | 6 | A 2.6 MB generated file, `route.guide`, was tracked | Removed and ignored |
-| 7 | The saved test log lacked six protocol tests | New log with all 53 |
+| 7 | The saved test log lacked six protocol tests | New log with all 52 |
 | 8 | No licence at the top level, no citation file, no contribution guide, no evidence index | Added |
 
 ## Open
@@ -39,7 +39,7 @@ See [known issues](implementation_status.md#known-issues). They need an RTL, tes
 
 ## Missing from the repository
 
-Project documents describe later work that is not here: a branch `execution`, with two-byte EEPROM addresses, an experiment script and stronger tests, and a branch `research`, with the R1 to R6 sources and logs.
+Project documents describe later work that is not here: a branch `execution`, with two-byte EEPROM addresses, an experiment script and 53 tests instead of 52, and a branch `research`, with the R1 to R6 sources and logs.
 
 ## Structure
 
