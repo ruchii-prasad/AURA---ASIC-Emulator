@@ -1,0 +1,37 @@
+# Draft for the Tiny Tapeout IHP template. Fill in the empty fields, and rename the top module to include your GitHub user name.
+project:
+  title:        "AURA protocol emulator with timing overlay"
+  author:       ""
+  discord:      ""
+  description:  "Four-thread programmable protocol emulator that can shift chosen output edges without changing firmware"
+  language:     "Verilog"
+  clock_hz:     60000000
+  tiles:        "8x4"
+  top_module:   "tt_um_aura"
+  source_files: ["tt_um_aura.v","aura_host.v","aura_gpio.v","aura_fifo.v","aura_core.v","aura_exec.v","aura_overlay.v","pinsync.v","imem.v"]
+pinout:
+  ui[0]: "map pad 15"
+  ui[1]: "map pad 16"
+  ui[2]: "map pad 17"
+  ui[3]: "map pad 18"
+  ui[4]: "host CSn"
+  ui[5]: "host SCK"
+  ui[6]: "host MOSI"
+  ui[7]: "map pad 19"
+  uo[0]: "map pad 8"
+  uo[1]: "map pad 9"
+  uo[2]: "map pad 10"
+  uo[3]: "map pad 11"
+  uo[4]: "map pad 12"
+  uo[5]: "map pad 13"
+  uo[6]: "map pad 14"
+  uo[7]: "host MISO"
+  uio[0]: "map pad 0"
+  uio[1]: "map pad 1"
+  uio[2]: "map pad 2"
+  uio[3]: "map pad 3"
+  uio[4]: "map pad 4"
+  uio[5]: "map pad 5"
+  uio[6]: "map pad 6"
+  uio[7]: "map pad 7"
+yaml_version: 6

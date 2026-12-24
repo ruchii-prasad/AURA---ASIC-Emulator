@@ -154,3 +154,12 @@ async def h9_queue_order_and_unconnected_pads(dut):
     u=UartSink(0,40); await c.xfer(F.control(1)); c.po|=1; u.last=1; c.dev=[u]; await c.step(2500); assert u.out==[1,2,3,4],u.out
     c.dev=[]; c.pads={}; await c.xfer(F.disconnect("uo0")); await c.load(prog(0,['s',pull(),ldx(4),'l',inp(0),inp(1),djnz('l'),push(),jmp('s')]),{}); c.floor=1; await c.step(20)
     await c.xfer(F.send(0,[0])); r=await c.recv(0,1); c.floor=0; assert r==[255],r; note("h9","ok")
+@cocotb.test()
+async def h10_pad_to_pad_reaction(dut):
+    """Edge on an input pad to the answering edge on an output pad, thread already waiting."""
+    c=start(dut); await c.boot(); await c.load(prog(0,['s',setp(1,0),clr(RISE+1),wev(RISE+1),setp(1,1),wdl(60),jmp('s')]),{(0,0):"uo0",(0,1):"ui0"}); c.pin&=~2; await c.step(100); lat=set()
+    for i in range(24):
+        c.pin|=2; n=0; await c.step(1)
+        while not c.po&1: await c.step(1); n+=1; assert n<60
+        lat.add(n); c.pin&=~2; await c.step(90+i%7)
+    note("h10_pad_reaction_clocks",sorted(lat)); assert len(lat)==1

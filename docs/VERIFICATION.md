@@ -1,0 +1,37 @@
+# Verification plan and results
+
+Four levels of evidence are kept apart: **S** simulated, **P** formally proved, **F** measured on FPGA, **A** measured on the ASIC. Today there is no F and no A result.
+
+## Requirement by requirement
+
+| Requirement | Test or proof | Level |
+|---|---|---|
+| All seven tags, all three profiles | `t1`: 7 tags x 4 choices x 4 threads for SETP, 7 for OUT, 119 cases | S |
+| Zero delay | `t1`, `t2` with base 0 | S |
+| Minimum and maximum delay | `t2`: every base 0-63 with all six windows at two phases, 768 cases; largest contract delay 94 | S, P |
+| Seed repeats | `t3` 16 seeds twice each; `h5` 7 whole-chip runs started at different clocks | S |
+| Random sequences against a model | `e1`, `t8`, `o1` | S |
+| Reset during a pending delay | `t4`: reset at 48 consecutive clocks; proof allows reset at any clock | S, P |
+| Table changes while running | `t5` 120 random moments; `e1` random table writes; `h4` through the host port | S |
+| All threads writing at once | `t6`: 2,056 edges counted and timed | S |
+| Several tagged writes, conflicts, flag | `t7` 204 cases, `o7`, `o8` | S, P |
+| Same pin from different threads | Cannot happen: each thread owns its four pins, and a pad follows one thread pin | By structure |
+| Thread isolation | `isolation`, `e2` (UART thread unchanged) | S |
+| No lost or repeated edges | `t6`, `o7`; proof: every write reaches its pin | S, P |
+| Untagged edges keep their clocks | `o2`, `h4`; contract proof | S, P |
+| No edge early | Contract proof: lands exactly at base + random, unless the flag is raised | P |
+| Counter limits and wraparound | Proof uses full-width reference counters and any clock count; `t8` wraps the 16-bit count | S, P |
+| Clash flag raised for every shortened delay | `t7`; contract proof | S, P |
+| Exactly one edge in single-edge mode | `e2`, `t9`; proof | S, P |
+| Pin map, queues, host port | `h1`-`h9` | S |
+
+## Proof assumptions
+
+- The thread number follows the two low bits of the clock count, and both reset together.
+- One instruction never writes values and enables at once.
+
+Both hold by construction in `aura_core.v`. The proofs cover the overlay module, not the whole chip.
+
+## What each proof run must also show
+
+Seven deliberately wrong versions are checked in the same run, and each must fail. They are listed in `formal/prove.sh`.

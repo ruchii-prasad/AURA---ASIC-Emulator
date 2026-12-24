@@ -89,3 +89,13 @@ async def m4_spi_measurement(dut):
     ee,fl=Eeprom(),Flash(2); c=await bring_up(dut,ee,fl); r=await run(c,K.transact(2,[0x9F,0,0,0],4)); Z=fl.setup[:8]
     m=await run(c,K.edge_map(2,[0x9F,0,0,0],r,20,range(8))); note("m4",{"limit of each command bit":list(m.values()),"zero-delay setup":Z}); 
     for e in (1,3): assert Z[e]-m[e]==2,(e,Z,m)
+@cocotb.test()
+async def m5_waveform_for_the_guide(dut):
+    """Records SCL and SDA of one EEPROM address byte: normal, and with edge 3 delayed by 24 clocks."""
+    import json
+    ee,fl=Eeprom(),Flash(); c=await bring_up(dut,ee,fl); out={}
+    for name,f in (("normal",[F.profile(1,0),F.experiment(None)]),("edge 3 delayed by 24 clocks",[F.profile(1,24),F.experiment(3)])):
+        for x in f: await c.xfer(x)
+        c.log=[]; tr=[]; g=lambda b:tr.append(b.pin&3); c.dev.append(g); await run(c,K.transact(0,READ,2)); c.dev.remove(g); c.log=None
+        k=next(i for i,v in enumerate(tr) if v&1 and not v>>1); out[name]=tr[k-40:k+1700]
+    json.dump(out,open("build/wave.json","w")); note("m5","saved")
