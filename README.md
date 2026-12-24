@@ -174,7 +174,11 @@ The full list is in [implementation status](docs/implementation_status.md#open-w
 
 ## AI use
 
-The RTL, tests, proofs, scripts and documents were written with Claude (Anthropic) under the author's direction.
+## AI Use
+
+AI tools (Claude) were used as development assistants for research, code review, debugging, and documentation. The architecture, design direction, engineering decisions, and evaluation of trade-offs were led by me. I independently studied the underlying concepts, reviewed and refined generated RTL, designed validation requirements, and evaluated results through simulation, formal verification, and physical-design experiments.
+
+AI was used to accelerate development, not replace engineering understanding or verification.
 
 ## Licence
 
