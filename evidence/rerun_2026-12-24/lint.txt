@@ -1,0 +1,17 @@
+${VERILATOR:-verilator} --lint-only -Wall -Wno-TIMESCALEMOD --top-module tt_um_aura -Irtl rtl/*.v
+%Warning-UNUSEDSIGNAL: rtl/aura_host.v:20:31: Bits of signal are not used: 'cmd'[3]
+                                            : ... note: In instance 'tt_um_aura.host'
+   20 |   reg [2:0] bc; reg [7:0] sh, cmd; reg [6:0] in; reg got; reg [2:0] n; reg run_q, drop, ld, shown; reg [7:0] hold;
+      |                               ^~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.054
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: rtl/aura_overlay.v:23:77: Bits of signal are not used: 'now'[15:7]
+                                               : ... note: In instance 'tt_um_aura.core.ovl'
+   23 |   input wire clk, rst, run, go, input wire [1:0] tid, ph, input wire [15:0] now, ir,
+      |                                                                             ^~~
+%Warning-UNUSEDSIGNAL: rtl/aura_overlay.v:23:82: Bits of signal are not used: 'ir'[8:7,3:0]
+                                               : ... note: In instance 'tt_um_aura.core.ovl'
+   23 |   input wire clk, rst, run, go, input wire [1:0] tid, ph, input wire [15:0] now, ir,
+      |                                                                                  ^~
+%Error: Exiting due to 3 warning(s)
+make: *** [Makefile:19: lint] Error 1

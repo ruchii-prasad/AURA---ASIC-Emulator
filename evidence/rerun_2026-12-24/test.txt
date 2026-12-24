@@ -1,0 +1,68 @@
+scripts/run.py core test_core -t core
+TESTS=8 PASS=8 FAIL=0 SKIP=0
+test_core.anchored_deadline    PASS
+test_core.four_protocols       PASS
+test_core.golden_lockstep      PASS
+test_core.isolation            PASS
+test_core.reaction_limits      PASS
+test_core.reaction_time        PASS
+test_core.spi_fastest          PASS
+test_core.uart_edge_error      PASS
+scripts/run.py core test_overlay -t overlay
+TESTS=8 PASS=8 FAIL=0 SKIP=0
+test_overlay.o1_lockstep_with_overlay             PASS
+test_overlay.o2_only_the_tagged_edge_moves        PASS
+test_overlay.o3_find_hidden_setup_time            PASS
+test_overlay.o4_open_loop_replay_baseline         PASS
+test_overlay.o5_random_window_finds_hidden_hole   PASS
+test_overlay.o6_measure_device_response           PASS
+test_overlay.o7_overtaken_edges                   PASS
+test_overlay.o8_two_tagged_pins                   PASS
+scripts/run.py core test_contract -t contract
+TESTS=9 PASS=9 FAIL=0 SKIP=0
+test_contract.t1_every_tag_every_profile   PASS
+test_contract.t2_all_delays_and_windows    PASS
+test_contract.t3_seed_repeats              PASS
+test_contract.t4_reset_during_pending      PASS
+test_contract.t5_live_table_change         PASS
+test_contract.t6_four_threads_at_once      PASS
+test_contract.t7_conflict_flag_and_clear   PASS
+test_contract.t8_long_lockstep_with_wrap   PASS
+test_contract.t9_single_edge_fires_once    PASS
+scripts/run.py core test_char -t char
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_char.e1_lockstep                                   PASS
+test_char.e2_only_the_chosen_edge_moves                 PASS
+test_char.e3_same_delays_when_the_device_changes_pace   PASS
+test_char.e4_which_bit_is_weak                          PASS
+test_char.e5_random_quality                             PASS
+scripts/run.py chip test_chip -t chip
+TESTS=10 PASS=10 FAIL=0 SKIP=0
+test_chip.h10_pad_to_pad_reaction               PASS
+test_chip.h1_identity_and_status                PASS
+test_chip.h2_four_protocols_through_the_pads    PASS
+test_chip.h3_any_pin_anywhere                   PASS
+test_chip.h4_live_delay_sweep                   PASS
+test_chip.h5_same_seed_same_pads                PASS
+test_chip.h6_queues                             PASS
+test_chip.h7_fastest_host_clock                 PASS
+test_chip.h8_programs_protected_while_running   PASS
+test_chip.h9_queue_order_and_unconnected_pads   PASS
+scripts/run.py chip test_demo -t demo
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_demo.m1_programs_talk_to_the_models   PASS
+test_demo.m2_i2c_measurement               PASS
+test_demo.m3_random_runs_are_explained     PASS
+test_demo.m4_spi_measurement               PASS
+test_demo.m5_waveform_for_the_guide        PASS
+scripts/run.py core test_programs -t programs
+TESTS=6 PASS=6 FAIL=0 SKIP=0
+test_programs.p1_uart_standard_rates                     PASS
+test_programs.p2_spi_all_modes                           PASS
+test_programs.p3_spi_peripheral                          PASS
+test_programs.p4_i2c_rate                                PASS
+test_programs.p5_i2c_peripheral_against_our_controller   PASS
+test_programs.p6_ws2812_and_onewire                      PASS
+scripts/run.py fpga test_fpga -t fpga -s icarus   (Icarus 12)
+TESTS=1 PASS=1 FAIL=0 SKIP=0
+test_fpga.b1_bridge            PASS

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use AURA, please cite it as below."
+title: "AURA: a four-thread programmable protocol emulator with an instruction-tagged timing overlay"
+type: software
+authors:
+  - alias: ruchii-prasad
+repository-code: "https://github.com/ruchii-prasad/AURA---ASIC-Emulator"
+license: Apache-2.0
+date-released: 2026-12-24
+version: "rtl-freeze-candidate"
+keywords:
+  - ASIC
+  - Verilog
+  - protocol emulation
+  - multithreading
+  - timing characterization
+  - Tiny Tapeout

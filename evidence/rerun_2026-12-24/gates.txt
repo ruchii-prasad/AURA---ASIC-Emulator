@@ -1,0 +1,8 @@
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_chip.h10_pad_to_pad_reaction               PASS
+test_chip.h1_identity_and_status                PASS
+test_chip.h4_live_delay_sweep                   PASS
+test_chip.h6_queues                             PASS
+test_chip.h9_queue_order_and_unconnected_pads   PASS
+TESTS=1 PASS=1 FAIL=0 SKIP=0
+test_demo.m1_programs_talk_to_the_models   PASS

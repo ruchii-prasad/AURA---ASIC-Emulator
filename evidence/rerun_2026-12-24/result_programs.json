@@ -1,0 +1,75 @@
+{
+ "p1_baud_and_rate_error_ppm": [
+  [
+   9600,
+   0
+  ],
+  [
+   19200,
+   0
+  ],
+  [
+   38400,
+   320
+  ],
+  [
+   57600,
+   -320
+  ],
+  [
+   115200,
+   -320
+  ],
+  [
+   230400,
+   1603
+  ],
+  [
+   460800,
+   1603
+  ],
+  [
+   921600,
+   1603
+  ],
+  [
+   3000000,
+   0
+  ]
+ ],
+ "p2_fastest_tested_clocks_per_bit": {
+  "0": 28,
+  "1": 28,
+  "2": 28,
+  "3": 28
+ },
+ "p3_works_at_clocks_per_bit": {
+  "80": true,
+  "60": true,
+  "48": false,
+  "40": false,
+  "32": false,
+  "28": false,
+  "24": false
+ },
+ "p4_i2c": {
+  "100": {
+   "Q": 147,
+   "kHz": 100.0,
+   "high ns": 5067,
+   "low ns": 4933
+  },
+  "400": {
+   "Q": 34,
+   "kHz": 361.4,
+   "high ns": 1300,
+   "low ns": 1467
+  }
+ },
+ "p5_transactions": 36,
+ "p6_ws2812_high_ns": [
+  283,
+  633
+ ],
+ "p6_onewire": "reset, presence and byte write"
+}

@@ -1,0 +1,10 @@
+version,description,logic_area_um2,flip_flops,area_after_layout_um2,slack_16p667ns,slack_9ns,provenance
+baseline,Freeze candidate EXT=1,123916,1345,208444,7.12,0.29,logs in evidence/
+R1,Pin edges computed from stored samples,118031,1233,198813,7.58,0.00,project report; sources not in this repository
+R2,R1 plus edge choice one clock later,118903,1245,200546,5.75,-0.77,project report; sources not in this repository
+R3,One long carry chain instead of two,124421,1345,208781,7.28,0.30,project report; sources not in this repository
+R4,Asynchronous reset,119051,1345,208983,7.19,0.23,project report; sources not in this repository
+R5,Clock gates for storage,117607,1345,218394,7.37,0.34,project report; sources not in this repository
+R6,Queues in latches,112923,1089,200089,n/a,n/a,project report; sources not in this repository
+R1+R5,,111936,1233,207863,7.69,-0.01,project report; sources not in this repository
+R2+R5,,112425,1245,210097,7.51,-0.52,project report; sources not in this repository

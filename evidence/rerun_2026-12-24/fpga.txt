@@ -1,0 +1,4 @@
+Info: Max frequency for clock 'aura.clk': 61.48 MHz (PASS at 54.00 MHz)
+sha256 of the rebuilt aura.fs and of evidence/fpga/aura.fs:
+010d31e62525b5d299bf4239b77fa7bff30e8dcd82437af0f9c3ac40fb60bf0e
+010d31e62525b5d299bf4239b77fa7bff30e8dcd82437af0f9c3ac40fb60bf0e

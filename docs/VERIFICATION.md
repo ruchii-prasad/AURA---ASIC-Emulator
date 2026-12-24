@@ -23,8 +23,7 @@ Four levels of evidence are kept apart: **S** simulated, **P** formally proved, 
 | Counter limits and wraparound | Proof uses full-width reference counters and any clock count; `t8` wraps the 16-bit count | S, P |
 | Clash flag raised for every shortened delay | `t7`; contract proof | S, P |
 | Exactly one edge in single-edge mode | `e2`, `t9`; proof | S, P |
-| Pin map, queues, host port | `h1`-`h9` | S |
-
+| Pin map, queues, host port | `h1`-`h10` | S |
 | Standard UART rates, SPI modes 0-3, I2C both roles, 1-Wire, WS2812 | `p1`-`p6` | S |
 | Freeze edits keep behaviour | `scripts/equiv_module.sh` on overlay and GPIO; equality to Version 7 repeated | P |
 
@@ -38,3 +37,22 @@ Both hold by construction in `aura_core.v`. The proofs cover the overlay module,
 ## What each proof run must also show
 
 Seven deliberately wrong versions are checked in the same run, and each must fail. They are listed in `formal/prove.sh`.
+
+A planted bug that no longer matches the source stops the run with an error, so an unchanged circuit cannot pass as a broken one.
+
+## Last rerun
+
+24 December 2026, on the RTL of `rtl-freeze-candidate`, in a fresh environment. Logs are in `evidence/rerun_2026-12-24/`.
+
+| Command | Result |
+|---|---|
+| `make test` | 53 of 53 pass |
+| `make prove` | Contract proved, 7 of 7 wrong versions rejected |
+| `make equiv` | Equal to Version 7 with the extension off and idle; the planted bug is found |
+| `make mutate` | 18 of 18 bugs caught |
+| `make synth` | Same areas as the saved reports |
+| `make gates` | 6 of 6 pass |
+| `make fpga`, fast build | Bitstream identical to the saved one |
+| `make lint` | Three unused-signal warnings, exit code 1 |
+
+Not repeated: the slow bitstream, the trial layouts and `make long` (16 million clocks). Their saved logs stand as recorded.

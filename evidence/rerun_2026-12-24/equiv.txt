@@ -1,0 +1,13 @@
+scripts/equiv.sh off; scripts/equiv.sh idle; ! scripts/equiv.sh break
+No selected unproven $equiv cells found in eq.
+Proved 0 previously unproven $equiv cells.
+  Of those cells 304 are proven and 0 are unproven.
+  Equivalence successfully proven!
+No selected unproven $equiv cells found in eq.
+Proved 0 previously unproven $equiv cells.
+  Of those cells 304 are proven and 0 are unproven.
+  Equivalence successfully proven!
+Proved 0 previously unproven $equiv cells.
+ERROR: Found 7 unproven $equiv cells in 'equiv_status -assert'.
+  Of those cells 297 are proven and 7 are unproven.
+Found a total of 7 unproven $equiv cells.
