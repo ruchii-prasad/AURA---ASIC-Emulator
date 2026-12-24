@@ -4,7 +4,7 @@
 // history, and WEV anchors T to the edge itself. All pin writes go through the timing overlay.
 // PADSYNC=1: the first synchroniser stage is outside, at the pads.
 `default_nettype none
-module aura_core #(parameter AW=9, GAP=1, PADSYNC=0) (
+module aura_core #(parameter AW=9, GAP=1, PADSYNC=0, EXT=1) (
   input wire ov_we, input wire [2:0] ov_addr, input wire [5:0] ov_base, ov_mask,
   output wire ov_clash,
   input wire clk, rst, run,
@@ -44,7 +44,7 @@ module aura_core #(parameter AW=9, GAP=1, PADSYNC=0) (
   wire go = live[tid];
   reg [7:0] rxh [0:3]; assign rxd = {rxh[3],rxh[2],rxh[1],rxh[0]};
   wire [3:0] flags = go ? rs : 4'd0;
-  aura_overlay ovl(.clk(clk),.rst(rst),.run(run),.go(go),.tid(tid),.ph(ph),.now(now),.ir(ir),
+  aura_overlay #(.EXT(EXT)) ovl(.clk(clk),.rst(rst),.run(run),.go(go),.tid(tid),.ph(ph),.now(now),.ir(ir),
     .pm(pm),.om(om),.pv(pv),.ov(ov),.ov_we(ov_we),.ov_addr(ov_addr),.ov_base(ov_base),.ov_mask(ov_mask),
     .po(po),.oe(oe),.clash(ov_clash));
   wire [1:0] hsel = 2'd3 - r1[1:0];

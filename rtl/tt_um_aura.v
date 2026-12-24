@@ -1,7 +1,7 @@
 // AURA top level for Tiny Tapeout. Rename the module to include your GitHub user name before submission.
 //   ui[4] host CSn   ui[5] host SCK   ui[6] host MOSI   uo[7] host MISO   all other pins go through the GPIO map
 `default_nettype none
-module tt_um_aura (
+module tt_um_aura #(parameter EXT=1) (
   input wire [7:0] ui_in, output wire [7:0] uo_out, input wire [7:0] uio_in, output wire [7:0] uio_out, uio_oe,
   input wire ena, clk, rst_n);
   reg [1:0] rs; always @(posedge clk) rs <= {rs[0],rst_n}; wire rst = !rs[1];
@@ -17,7 +17,7 @@ module tt_um_aura (
     aura_fifo tx(.clk(clk),.rst(cr),.push(tx_push[g]),.pop(txp[g]),.d(hb),.q(txd[8*g +: 8]),.full(tx_full[g]),.empty(tx_empty[g]),.level(tx_level[3*g +: 3]));
     aura_fifo rx(.clk(clk),.rst(cr),.push(rxp[g]),.pop(rx_pop[g]),.d(rxd[8*g +: 8]),.q(rx_q[8*g +: 8]),.full(rx_full[g]),.empty(),.level(rx_level[3*g +: 3]));
   end endgenerate
-  aura_core #(.PADSYNC(1)) core(.clk(clk),.rst(cr),.run(run),.iwe(iwe),.iwa(iwa),.iwd(iwd),
+  aura_core #(.PADSYNC(1),.EXT(EXT)) core(.clk(clk),.rst(cr),.run(run),.iwe(iwe),.iwa(iwa),.iwd(iwd),
     .ov_we(ov_we),.ov_addr(ov_addr),.ov_base(ov_base),.ov_mask(ov_mask),.ov_clash(clash),
     .pin_in(pin),.po(po),.oe(oe),.txd(txd),.txv(~tx_empty),.txp(txp),.rxd(rxd),.rxp(rxp),.rxr(~rx_full),.now(now));
   aura_gpio gpio(.clk(clk),.rst(rst),.we(map_we),.wa(map_a),.wd(map_d),.po(po),.oe(oe),.pin(pin),

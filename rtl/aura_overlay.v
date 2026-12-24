@@ -9,10 +9,17 @@
 // No write is lost, order on a pin is kept, and `clash` records that a delay was cut short.
 //
 // Table port (ov_addr): 0 seed {base,mask}, only while run=0      1-3 delay profile: base clocks, mask[2:0] = window size code
-//   4 profile choice for tags 1-6, two bits each, tag 1 lowest    5 profile choice for tag 7      6 clear the clash flag      7 unused
+//   4 profile choice for tags 1-6, two bits each, tag 1 lowest    5 profile choice for tag 7      6 clear the clash flag
+//   7 experiment control, EXT=1 only: {mask[1:0],base} edge number N, mask[4] per-draw random, mask[5] single-edge mode
 // Window size code: 0,1,2,3,4,5+ = 0,1,3,7,15,31 clocks. Profile choice 0 = this tag is not delayed.
+//
+// EXT=1 adds two experiment modes. With both off (reset state) the circuit behaves exactly like Version 7.
+//   Single-edge mode: of all writes that use profile 1, only number N after the address-7 write is delayed (0 = the next one).
+//     The others go through the exact slot. Profiles 2 and 3 are not affected. Writing address 7 again re-arms it.
+//   Per-draw random: the generator advances four steps for each random delay it supplies, and not with the clock, so draw k
+//     after a seed depends only on the seed and k. The seed may then be written while programs run. Use one thread for random delays.
 `default_nettype none
-module aura_overlay (
+module aura_overlay #(parameter EXT=1) (
   input wire clk, rst, run, go, input wire [1:0] tid, ph, input wire [15:0] now, ir,
   input wire [3:0] pm, om, pv, ov,
   input wire ov_we, input wire [2:0] ov_addr, input wire [5:0] ov_base, ov_mask,
@@ -21,10 +28,10 @@ module aura_overlay (
   // ---- tag of the instruction in the execute stage: SETP [11:9], OUT [6:4]
   wire [2:0] tag = ir[15:12]==4'd0 ? ir[11:9] : ir[15:12]==4'd1 ? ir[6:4] : 3'd0;
   // ---- random bits: 13-bit Galois register, period 8191
-  reg [12:0] lf;
+  reg [12:0] lf; wire step, seedok;
   always @(posedge clk)
-    if (run) lf <= {1'b0,lf[12:1]} ^ (lf[0] ? 13'h1C80 : 13'd0);
-    else if (ov_we && ov_addr==0) lf <= {1'b1,ov_base,ov_mask};
+    if (ov_we && ov_addr==0 && seedok) lf <= {1'b1,ov_base,ov_mask};
+    else if (step) lf <= {1'b0,lf[12:1]} ^ (lf[0] ? 13'h1C80 : 13'd0);
   wire [4:0] rnd = {lf[12],lf[9],lf[6],lf[3],lf[0]};
   // ---- three profiles {window code, base} and the choice of profile for each tag
   reg [8:0] prof [1:3]; reg [13:0] map;
@@ -39,10 +46,27 @@ module aura_overlay (
     endcase
   wire [15:0] m8 = {map,2'b00};
   wire [1:0] sel = m8[{tag,1'b0} +: 2];
-  wire slow = sel!=0;
   wire [8:0] en_ = sel==2'd1 ? prof[1] : sel==2'd2 ? prof[2] : sel==2'd3 ? prof[3] : 9'd0;
   wire [5:0] base = en_[5:0];
   wire [2:0] wc = en_[8:6];
+  // ---- experiment modes
+  wire wr = go && |(pm|om);
+  wire gate_off;                                     // profile 1 write that is not the chosen one
+  wire slow = sel!=0 && !gate_off;
+  generate if (EXT) begin: ext
+    reg [8:0] n; reg one, dm; reg [1:0] c;           // n counts down and stops below zero
+    wire draw = dm && wr && slow && wc!=0;
+    assign gate_off = one && sel==2'd1 && n!=0;
+    assign step = dm ? draw || c!=0 : run; assign seedok = dm || !run;
+    always @(posedge clk)
+      if (rst) begin n<=9'h1FF; one<=0; dm<=0; c<=0; end
+      else begin
+        c <= draw ? 2'd3 : c!=0 ? c-1'b1 : 2'd0;
+        if (ov_we && ov_addr==0 && seedok) c <= 0;
+        if (ov_we && ov_addr==7) begin n<={1'b0,ov_mask[1:0],ov_base}; dm<=ov_mask[4]; one<=ov_mask[5]; end
+        else if (wr && sel==2'd1 && !n[8]) n <= n-1'b1;
+      end
+  end else begin: noext assign gate_off=0; assign step=run; assign seedok=!run; end endgenerate
   wire [4:0] mask = {wc>4, wc>3, wc>2, wc>1, wc>0};
   // ---- landing time: now + 1 + phase + base + random
   wire [6:0] when_ = now[6:0] + {1'b0,base} + {2'b0,rnd & mask} + {5'd0,ph} + 7'd1;

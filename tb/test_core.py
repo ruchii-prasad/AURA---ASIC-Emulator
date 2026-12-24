@@ -15,7 +15,7 @@ class Bench:
     """One loop drives inputs and samples outputs. Device models are called once per clock."""
     def __init__(s,d,p,lock=False,table=None,seed=1):
         s.table,s.seed=table or {},seed
-        s.d,s.p=d,full(p); s.pin=0xffff; s.dev=[]; s.n=0; s.po,s.oe=0xffff,0
+        s.d,s.p=d,full(p); s.cfg=s.cfgq=None; s.live_cfg=0; s.pin=0xffff; s.dev=[]; s.n=0; s.po,s.oe=0xffff,0
         s.tx=[[] for _ in S]; s.rx=[[] for _ in S]; s.rxr=15; s.txv_mask=15
         s.gm=Model(s.p,PHASE,table=s.table,seed=s.seed,ver=VER) if lock else None
     async def boot(s):
@@ -42,7 +42,7 @@ class Bench:
             await RisingEdge(d.clk); await ReadOnly(); s.n+=1
             s.po,s.oe=int(d.po.value),int(d.oe.value); tp,rp,rd=int(d.txp.value),int(d.rxp.value),int(d.rxd.value); s.now=int(d.now.value)
             if s.gm:
-                want=s.gm.step(s.n,s.now,*s.cur); got=(s.po,s.oe,tp,rp,rd)
+                want=s.gm.step(s.n,s.now,*s.cur,cfg=s.cfgq); got=(s.po,s.oe,tp,rp,rd)
                 if VER: assert int(d.ov_clash.value)==s.gm.clash,f"clock {s.n}: clash {d.ov_clash.value} model {s.gm.clash}"
                 assert got==want,f"clock {s.n}: core {[hex(x) for x in got]} model {[hex(x) for x in want]}"
             for i in range(4):
@@ -53,6 +53,8 @@ class Bench:
             for i in range(4):
                 if s.tx[i] and s.txv_mask>>i&1: v|=1<<i; w|=s.tx[i][0]<<8*i
             await NextTimeStep(); s.cur=(s.pin,1,w,v,s.rxr)
+            if s.cfg: d.ov_we.value=1; d.ov_addr.value,d.ov_base.value,d.ov_mask.value=s.cfg; s.cfgq=s.cfg; s.cfg=None
+            elif s.live_cfg: d.ov_we.value=0; s.cfgq=None
             d.pin_in.value=s.pin; d.txv.value=v; d.txd.value=w; d.rxr.value=s.rxr
 def setpin(b,i,v): b.pin=b.pin&~(1<<i)|v<<i
 async def new(dut,p,lock=False,table=None,seed=1):

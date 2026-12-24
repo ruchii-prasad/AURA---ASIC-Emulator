@@ -48,3 +48,16 @@ always @* if (q) begin
   if (un && age<=lph) assert(fpend);
   if (age<=3) assert(now[1:0] == jk + 2'd1 + age[1:0]);
 end
+// single-edge mode: exactly write number N after arming is delayed; other profiles and untagged writes are never affected
+reg [8:0] idx; reg [7:0] tgt; reg armed;
+always @(posedge clk)
+  if (rst) begin idx<=0; tgt<=0; armed<=0; end
+  else if (ov_we && ov_addr==7) begin idx<=0; tgt<={ov_mask[1:0],ov_base}; armed<=1; end
+  else if (wr && sel==2'd1 && idx!=9'h1FF) idx<=idx+1'b1;
+always @* if (q) begin
+  assert(ext.n == (armed && idx<={1'b0,tgt} ? {1'b0,tgt}-idx : 9'h1FF));
+  assert(!ext.one || armed);
+  if (sel==0) assert(!slow);
+  if (sel>1 || (sel==1 && !ext.one)) assert(slow);
+  if (sel==1 && ext.one) assert(slow == (idx=={1'b0,tgt}));
+end

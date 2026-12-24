@@ -9,3 +9,5 @@ sed "s/((slow \&\& |m) || |(m \& sm\[k\]))/(slow \&\& |m)/" $O > build/b1.v; one
 sed "s/fm\[k\] <= slow ? 4'd0 : m;/fm[k] <= m;/" $O > build/b2.v; one MUST_FAIL_tagged_also_exact "" build/b2.v
 sed "s/+ 7'd1;/+ 7'd2;/" $O > build/b3.v; one MUST_FAIL_lands_late "" build/b3.v
 sed "s/else if (|cut) clash<=1;//" $O > build/b4.v; one MUST_FAIL_silent_cut "" build/b4.v
+sed "s/else if (wr \&\& sel==2'd1/else if (wr/" $O > build/b5.v; one MUST_FAIL_counts_other_profiles "" build/b5.v
+sed "s/one \&\& sel==2'd1 \&\& n!=0/one \&\& n!=0/" $O > build/b6.v; one MUST_FAIL_gates_other_profiles "" build/b6.v

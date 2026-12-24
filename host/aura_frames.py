@@ -21,3 +21,13 @@ def send(thread,data): return bytes([0x40|thread])+bytes(data)
 def receive(thread,n): return bytes([0x50|thread])+bytes(n+1)     # reply[1] = number waiting, then data
 def status(thread=0): return bytes([0x60|thread,0,0,0,0])
 def parse_status(r): return dict(rx_waiting=r[1]>>4,tx_full=r[1]&15,tx_level=r[2]>>4&7,rx_level=r[2]&7,run=r[3]&1,clash=r[3]>>1&1,tx_dropped=r[3]>>2&1,id=r[4])
+def experiment(edge=None,per_draw=False): 
+    """edge=N: delay only write number N (from this frame on) of those using profile 1. per_draw: random delays follow the seed, not the clock."""
+    n=edge or 0; assert 0<=n<256; return bytes([0x27,n&63,n>>6|per_draw<<4|(edge is not None)<<5])
+def random_delays(seedval,count,base,window):
+    """The delays the chip will use, in order, after seed(seedval) in per-draw mode."""
+    l=0x1000|seedval&0xfff; o=[]
+    for _ in range(count):
+        o.append(base+(((l>>12&1)<<4|(l>>9&1)<<3|(l>>6&1)<<2|(l>>3&1)<<1|(l&1))&window))
+        for _ in range(4): l=(l>>1)^(0x1C80 if l&1 else 0)
+    return o
