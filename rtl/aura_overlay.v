@@ -24,7 +24,7 @@ module aura_overlay #(parameter EXT=1) (
   input wire [3:0] pm, om, pv, ov,
   input wire ov_we, input wire [2:0] ov_addr, input wire [5:0] ov_base, ov_mask,
   output wire [15:0] po, oe, output reg clash);
-  integer i,k;
+  integer i,k,c,e;                                  // one loop variable per block
   // ---- tag of the instruction in the execute stage: SETP [11:9], OUT [6:4]
   wire [2:0] tag = ir[15:12]==4'd0 ? ir[11:9] : ir[15:12]==4'd1 ? ir[6:4] : 3'd0;
   // ---- random bits: 13-bit Galois register, period 8191
@@ -54,15 +54,15 @@ module aura_overlay #(parameter EXT=1) (
   wire gate_off;                                     // profile 1 write that is not the chosen one
   wire slow = sel!=0 && !gate_off;
   generate if (EXT) begin: ext
-    reg [8:0] n; reg one, dm; reg [1:0] c;           // n counts down and stops below zero
+    reg [8:0] n; reg one, dm; reg [1:0] dc;          // n counts down and stops below zero
     wire draw = dm && wr && slow && wc!=0;
     assign gate_off = one && sel==2'd1 && n!=0;
-    assign step = dm ? draw || c!=0 : run; assign seedok = dm || !run;
+    assign step = dm ? draw || dc!=0 : run; assign seedok = dm || !run;
     always @(posedge clk)
-      if (rst) begin n<=9'h1FF; one<=0; dm<=0; c<=0; end
+      if (rst) begin n<=9'h1FF; one<=0; dm<=0; dc<=0; end
       else begin
-        c <= draw ? 2'd3 : c!=0 ? c-1'b1 : 2'd0;
-        if (ov_we && ov_addr==0 && seedok) c <= 0;
+        dc <= draw ? 2'd3 : dc!=0 ? dc-1'b1 : 2'd0;
+        if (ov_we && ov_addr==0 && seedok) dc <= 0;
         if (ov_we && ov_addr==7) begin n<={1'b0,ov_mask[1:0],ov_base}; dm<=ov_mask[4]; one<=ov_mask[5]; end
         else if (wr && sel==2'd1 && !n[8]) n <= n-1'b1;
       end
@@ -74,21 +74,21 @@ module aura_overlay #(parameter EXT=1) (
   wire o = |om; wire [3:0] m = go ? (pm|om) : 4'd0; wire [3:0] x = o ? ov : pv;
   reg [3:0] fm[0:3], fx[0:3], sm[0:3], sx[0:3]; reg [1:0] fp[0:3]; reg [6:0] st[0:3]; reg [3:0] fo, so;
   reg [3:0] ff, sf, me, cut;
-  always @* for (k=0;k<4;k=k+1) begin
-    me[k]  = tid==k;
-    ff[k]  = fp[k] == now[1:0]-k[1:0]-2'd1;
-    cut[k] = me[k] && ((slow && |m) || |(m & sm[k])) && |sm[k] && st[k]!=now[6:0];
-    sf[k]  = st[k]==now[6:0] || cut[k];
+  always @* for (c=0;c<4;c=c+1) begin
+    me[c]  = tid==c[1:0];
+    ff[c]  = fp[c] == now[1:0]-c[1:0]-2'd1;
+    cut[c] = me[c] && ((slow && |m) || |(m & sm[c])) && |sm[c] && st[c]!=now[6:0];
+    sf[c]  = st[c]==now[6:0] || cut[c];
   end
   always @(posedge clk) begin
     if (rst) clash<=0; else if (|cut) clash<=1; else if (ov_we && ov_addr==6) clash<=0;
-    for (k=0;k<4;k=k+1) begin
-      if (rst) begin fm[k]<=0; sm[k]<=0; end
+    for (e=0;e<4;e=e+1) begin
+      if (rst) begin fm[e]<=0; sm[e]<=0; end
       else begin
-        if (sf[k]) sm[k]<=0;
-        if (me[k]) begin
-          fm[k] <= slow ? 4'd0 : m; fx[k]<=x; fo[k]<=o; fp[k]<=ph;
-          if (slow && |m) begin sm[k]<=m; sx[k]<=x; so[k]<=o; st[k]<=when_; end
+        if (sf[e]) sm[e]<=0;
+        if (me[e]) begin
+          fm[e] <= slow ? 4'd0 : m; fx[e]<=x; fo[e]<=o; fp[e]<=ph;
+          if (slow && |m) begin sm[e]<=m; sx[e]<=x; so[e]<=o; st[e]<=when_; end
         end
       end
     end

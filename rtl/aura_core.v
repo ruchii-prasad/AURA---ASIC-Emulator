@@ -64,7 +64,7 @@ module aura_core #(parameter AW=9, GAP=1, PADSYNC=0, EXT=1) (
       txp <= 0; rxp <= 0;
       if (go) begin txp[tid]<=pop; rxp[tid]<=push; if (push) rxh[tid]<=isr; end
       for (k=0;k<4;k=k+1) begin
-        pend[k] <= (pend[k] & ~((go && tid==k) ? ec : 12'd0)) | {flags, fall[4*k+:4], rise[4*k+:4]};
+        pend[k] <= (pend[k] & ~((go && tid==k[1:0]) ? ec : 12'd0)) | {flags, fall[4*k+:4], rise[4*k+:4]};
       end
     end
 endmodule
