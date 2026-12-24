@@ -169,35 +169,3 @@ async def o8_two_tagged_pins(dut):
         if dl==0: z=(t0,t1)
         out[dl]=[t0-z[0],t1-z[1],int(dut.ov_clash.value)]
     note("o8_requested: [first moved, second moved, clash]",out)
-@cocotb.test(skip=C.VER>3)
-async def x1_original_wraps(dut):
-    """Largest table entry of the original: base 63, mask 63. Compare where the edge lands with what was asked for."""
-    clock(dut); bad=n=0; ex=[]
-    for sd in range(1,41):
-        got=[]
-        for tab in ({},{1:(63,0)},{1:(63,63)}):
-            b=await new(dut,prog(S[1],[pull(),wdl(43),setp(1,0,tag=1),wdl(300),'e',jmp('e')]),table=tab,seed=sd*977&0xffff); tr=[]
-            b.dev=[lambda b: tr.append(b.po>>4&1)]; b.tx[1]=[1]; await b.run(260); got.append(tr.index(0))
-        n+=1; short=got[2]-got[0]<63; bad+=short; ex+= [got[2]-got[0]] if short else []
-    note("x1_wrapped",{"seeds":n,"landed earlier than the 63-clock minimum":bad,"examples":ex[:4]})
-@cocotb.test(skip=C.VER not in (9,10))
-async def f1_half_clock(dut):
-    """Both clock edges are sampled. Every half-clock step from -0.5 to 39 clocks on SPI data; SCK, CS and UART must not move."""
-    from cocotb.triggers import FallingEdge, RisingEdge, ReadOnly
-    clock(dut); base=None; n=0; log=[]
-    async def watch():
-        t=0
-        while True:
-            await RisingEdge(dut.clk); await ReadOnly(); log.append(int(dut.po.value) if dut.po.value.is_resolvable else 0)
-            await FallingEdge(dut.clk); await ReadOnly(); log.append(int(dut.po.value) if dut.po.value.is_resolvable else 0)
-    w=cocotb.start_soon(watch())
-    for d2 in [0]+list(range(-1,79)):
-        C.Bench.half=d2&1; d=(d2+1)//2
-        b=await new(dut,{**uart_tx(S[0],87),**spi_tagged(S[2],48)},table={TAGD:(d,0)}); b.dev=[SpiTarget(8,[0x3C]*2)]; b.tx=[[0x5A],[],[0xA5,0x96],[]]
-        log.clear(); await b.run(2600); L=list(log); C.Bench.half=0
-        e={p:[(i,x>>p&1) for i,(x,y) in enumerate(zip(L[1:],L),1) if (x^y)>>p&1] for p in (0,8,9,11)}
-        if base is None: base=e
-        else:
-            for p in e:
-                want=[(i+(d2 if p==9 else 0),v) for i,v in base[p]]; assert e[p]==want,(d2,p,e[p][:4],want[:4]); n+=len(want)
-    w.cancel(); note("f1_half_clock",f"80 settings, {n} edges, all on the requested half clock")

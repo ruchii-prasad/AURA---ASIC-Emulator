@@ -13,8 +13,16 @@ always @(posedge clk) begin
   else if (age!=7) age<=age+1'b1;
 end
 wire spend = sm[jk][ji] && so[jk]==jo, fpend = fm[jk][ji] && fo[jk]==jo;
-always @* begin assume(rst == !started); assume(tid == now[1:0]); assume(!(|pm && |om)); end
-reg q=0; always @(posedge clk) q <= started && !rst;
+always @* begin if (!started) assume(rst); assume(tid == now[1:0]); assume(!(|pm && |om)); end
+// delay contract of a tagged write: full-width reference, no wrap
+reg [7:0] want, el, lo, hi; reg wcut;
+always @(posedge clk) begin
+  wcut <= !rst && |cut;
+  if (rst) begin want<=0; el<=0; lo<=0; hi<=0; end
+  else if (hitw) begin want <= base + (rnd & mask) + ph; lo <= base + ph; hi <= base + mask + ph; el<=0; end
+  else if (spend) el <= el + 1'b1;
+end
+reg q=0; always @(posedge clk) q <= started || rst;
 always @* if (q) begin
 `ifndef BREAK
   // untagged write: old value up to its landing clock, new value from then on, whatever the overlay does
@@ -24,6 +32,16 @@ always @* if (q) begin
 `endif
   // tagged write: either still waiting with the old value on the pin, or landed. Never lost.
   if (!un) assert(spend ? (pin==prv && sx[jk][ji]==lv) : pin==lv);
+  // tagged write: lands exactly want clocks after an undelayed one would at phase 0, inside its window, unless cut short
+  if (spend) begin
+    assert(st[jk] - now[6:0] == want[6:0] - el[6:0]);
+    assert(el <= want);
+    if (sf[jk] && !cut[jk]) assert(el == want);
+    if (el == want) assert(sf[jk]);
+  end
+  assert(lo <= want && want <= hi && hi <= 97);
+  // every shortened delay raises the flag
+  if (wcut) assert(clash);
   // facts the induction needs
   assert(!(un && spend));
   if (fpend) assert(un && age<=3 && fx[jk][ji]==lv && fp[jk]==lph);

@@ -6,7 +6,7 @@ from asm import *
 from model import Model
 TAG=os.environ.get("TAG","rtl"); PHASE=int(os.environ.get("PHASE","1")); FULL=os.environ.get("FULL","1")=="1"
 SEEDS=int(os.environ.get("SEEDS","5" if FULL else "1")); LOCK=int(os.environ.get("LOCK","20000" if FULL else "3000"))
-VER=int(os.environ.get("OVERLAY","1"))
+VER=int(os.environ.get("OVERLAY","7"))
 S=[k*128 for k in range(4)]; RES={}
 def note(k,v):
     RES[k]=v; os.makedirs("build",exist_ok=True); json.dump(RES,open(f"build/result_{TAG}.json","w"),indent=1); cocotb.log.info(f"RESULT {k} = {v}")
@@ -20,11 +20,11 @@ class Bench:
         s.gm=Model(s.p,PHASE,table=s.table,seed=s.seed,ver=VER) if lock else None
     async def boot(s):
         d=s.d
-        for sig,v in ((d.rst,1),(d.run,0),(d.iwe,0),(d.iwa,0),(d.iwd,0),(d.txv,0),(d.txd,0),(d.rxr,15),(d.ov_we,0),(d.ov_tag,0),(d.ov_base,0),(d.ov_mask,0),(d.seed,1),(d.pin_in,0xffff)): sig.value=v
+        for sig,v in ((d.rst,1),(d.run,0),(d.iwe,0),(d.iwa,0),(d.iwd,0),(d.txv,0),(d.txd,0),(d.rxr,15),(d.ov_we,0),(d.ov_addr,0),(d.ov_base,0),(d.ov_mask,0),(d.pin_in,0xffff)): sig.value=v
         for _ in range(8): await RisingEdge(d.clk)
         for a,w in s.p.items():
             d.iwe.value=1; d.iwa.value=a; d.iwd.value=w; await RisingEdge(d.clk)
-        d.iwe.value=0; d.seed.value=s.seed
+        d.iwe.value=0
         for _ in range(4): await RisingEdge(d.clk)
         d.rst.value=0
         W={0:0,1:1,3:2,7:3,15:4,31:5}
@@ -32,9 +32,9 @@ class Bench:
             pr=sorted(set(s.table.values())); assert len(pr)<=3; mp=sum((pr.index(v)+1)<<2*(k-1) for k,v in s.table.items())
             w=[(i+1,lo,W[mk]|(getattr(s,"half",0)<<3)) for i,(lo,mk) in enumerate(pr)]+[(4,mp&63,mp>>6&63),(5,mp>>12,0),(0,s.seed>>6&63,s.seed&63)]
         else: w=[(tg,*s.table.get(tg,(0,0))) for tg in range(8)]; w=[(g,lo,W[mk]) for g,lo,mk in w] if VER==5 else w
-        w+=[(6 if VER>=6 else 0,0,0)]*(8-len(w))      # same number of set-up clocks for every version
+        w+=[(6,0,0)]*(8-len(w))
         for g,lo,mk in w:
-            d.ov_we.value=1; d.ov_tag.value=g; d.ov_base.value=lo; d.ov_mask.value=mk; await RisingEdge(d.clk)
+            d.ov_we.value=1; d.ov_addr.value=g; d.ov_base.value=lo; d.ov_mask.value=mk; await RisingEdge(d.clk)
         d.ov_we.value=0; await RisingEdge(d.clk); await NextTimeStep(); d.run.value=1; s.cur=(0xffff,1,0,0,15)
     async def run(s,cycles):
         d=s.d

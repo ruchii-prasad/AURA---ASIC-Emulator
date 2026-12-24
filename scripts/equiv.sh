@@ -2,7 +2,7 @@
 # Proves that rtl/aura_overlay.v behaves exactly like Version 7 of the overlay study (baseline/overlay_slot.v).
 # The only intended difference, clearing the clash flag through address 6, is patched into the baseline copy first.
 Y=${YOSYS:-yowasp-yosys}; mkdir -p build
-sed "s/if (rst) clash<=0; else if (|cut)/if (rst || (ov_we \&\& ov_tag==6)) clash<=0; else if (|cut)/" baseline/overlay_slot.v > build/gold.v
+sed "s/else if (|cut) clash<=1;/else if (|cut) clash<=1; else if (ov_we \&\& ov_tag==6) clash<=0;/" baseline/overlay_slot.v > build/gold.v
 [ "$1" = break ] && sed "s/7'd1;/7'd2;/" rtl/aura_overlay.v > build/gate.v || cp rtl/aura_overlay.v build/gate.v
 $Y -p "
 read_verilog -sv build/gold.v; chparam -set WCODE 1 -set MAP 1 -set L13 1 overlay_slot; hierarchy -top overlay_slot; proc; memory_map; flatten; opt_clean; rename -top gold

@@ -17,7 +17,7 @@ module aura_overlay (
   input wire [3:0] pm, om, pv, ov,
   input wire ov_we, input wire [2:0] ov_addr, input wire [5:0] ov_base, ov_mask,
   output wire [15:0] po, oe, output reg clash);
-  integer i,k; genvar g;
+  integer i,k;
   // ---- tag of the instruction in the execute stage: SETP [11:9], OUT [6:4]
   wire [2:0] tag = ir[15:12]==4'd0 ? ir[11:9] : ir[15:12]==4'd1 ? ir[6:4] : 3'd0;
   // ---- random bits: 13-bit Galois register, period 8191
@@ -57,7 +57,7 @@ module aura_overlay (
     sf[k]  = st[k]==now[6:0] || cut[k];
   end
   always @(posedge clk) begin
-    if (rst || (ov_we && ov_addr==6)) clash<=0; else if (|cut) clash<=1;
+    if (rst) clash<=0; else if (|cut) clash<=1; else if (ov_we && ov_addr==6) clash<=0;
     for (k=0;k<4;k=k+1) begin
       if (rst) begin fm[k]<=0; sm[k]<=0; end
       else begin
