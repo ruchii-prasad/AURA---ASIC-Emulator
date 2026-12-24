@@ -11,7 +11,7 @@ if o.gates: src=[o.gates,"ihp/sg13cmos5l_udp.v","build/cells_zero_delay.v","ihp/
 from cocotb_tools.runner import get_runner
 vl=os.environ.get("VERILATOR_BIN","/home/claude/tools/mamba/envs/vl/bin")
 if o.s=="verilator" and os.path.isdir(vl): os.environ["PATH"]=vl+":"+os.environ["PATH"]
-r=get_runner(o.s); sys.path.insert(0,str(R/"tb"))
+r=get_runner(o.s); sys.path[:0]=[str(R/"tb"),str(R/"host")]
 args=["-g2012"]+(["-DFUNCTIONAL"] if o.gates else []) if o.s=="icarus" else ["--Wno-fatal","-Wno-WIDTH","-O3","--x-assign","fast"]
 r.build(sources=[R/s for s in src],hdl_toplevel=top,build_dir=B/o.s,build_args=args,timescale=("1ns","1ps"),always=True,log_file=B/"build.log")
 os.environ.update(TAG=T,COCOTB_TEST_FILTER=o.k)
