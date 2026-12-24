@@ -93,7 +93,7 @@ async def e4_which_bit_is_weak(dut):
         tries=0; g=await limit(dv,None); T1+=tries                                 # all edges together: only the worst limit
         tries=0; per=[await limit(dv,k) for k in range(8)]; T2+=tries
         L=[z-p for z,p in zip(Z,per)]; got=max(range(8),key=lambda k:L[k]); ok+=got==bit and L[got]==weak and all(L[k]==need for k in range(8) if k!=bit); glob+=Z[bit]-g==weak
-    note("e4",{"devices":12,"all edges together: worst limit found":glob,"tries each":T1/12,"single-edge: bit and both limits exact":ok,"tries each ":T2/12}); assert ok==12
+    note("e4",{"devices":12,"all edges together: worst limit found":glob,"tries each":round(T1/12,1),"single-edge: bit and both limits exact":ok,"tries each ":round(T2/12,1)}); assert ok==12
 @cocotb.test()
 async def e5_random_quality(dut):
     """Per-draw generator, all 4096 seeds, 64 draws each: spread and dependence between neighbours. No simulation of the core needed."""

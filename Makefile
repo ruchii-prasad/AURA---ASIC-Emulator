@@ -1,0 +1,28 @@
+SHELL=/bin/bash
+.PHONY: setup ihp test prove equiv mutate synth layout gates fpga long all
+setup:   ; pip install -r requirements.txt
+ihp:     ; scripts/fetch_ihp.sh
+test:              ## every simulation, Verilator, about 6 minutes
+	scripts/run.py core test_core -t core
+	scripts/run.py core test_overlay -t overlay
+	scripts/run.py core test_contract -t contract
+	scripts/run.py core test_char -t char
+	scripts/run.py chip test_chip -t chip
+	scripts/run.py chip test_demo -t demo
+	scripts/run.py fpga test_fpga -t fpga -s icarus
+long:              ## 16 million clocks against the golden model
+	LONG=500000 LSEEDS=16 scripts/run.py core test_contract -t long_contract -k t8
+	LONG=500000 LSEEDS=16 scripts/run.py core test_char -t long_char -k e1
+prove:   ; formal/prove.sh
+equiv:   ; scripts/equiv.sh off; scripts/equiv.sh idle; ! scripts/equiv.sh break
+mutate:  ; python3 scripts/mutate.py
+synth:             ## identical settings for every version
+	scripts/synth_all.sh
+layout:            ## needs OpenROAD, see docs/BUILD.md
+	scripts/layout_all.sh
+gates: synth
+	python3 scripts/cells_for_icarus.py
+	scripts/run.py chip test_chip -s icarus --gates build/chip_ext.nl.v -t gates_chip -k "h1|h4|h6|h9"
+	scripts/run.py chip test_demo -s icarus --gates build/chip_ext.nl.v -t gates_demo -k m1
+fpga:    ; fpga/build.sh; fpga/build.sh slow
+all: test prove equiv mutate synth gates fpga

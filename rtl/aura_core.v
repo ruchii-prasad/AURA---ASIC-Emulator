@@ -28,9 +28,9 @@ module aura_core #(parameter AW=9, GAP=1, PADSYNC=0, EXT=1) (
   // edge age for the selected pin event 
   reg [3:0] eh; wire [1:0] age; reg [15:0] rh [0:3]; reg [15:0] fh [0:3];
   wire [3:0] ridx = {tn, ird[1:0]};
-  integer k;
+  integer k, h;
   always @(posedge clk) begin
-    rh[0]<=rise; fh[0]<=fall; for (k=1;k<4;k=k+1) begin rh[k]<=rh[k-1]; fh[k]<=fh[k-1]; end
+    rh[0]<=rise; fh[0]<=fall; for (h=1;h<4;h=h+1) begin rh[h]<=rh[h-1]; fh[h]<=fh[h-1]; end
     eh <= ird[3] ? 4'd0 : ird[2] ? {fh[3][ridx],fh[2][ridx],fh[1][ridx],fh[0][ridx]}
                                  : {rh[3][ridx],rh[2][ridx],rh[1][ridx],rh[0][ridx]};
   end

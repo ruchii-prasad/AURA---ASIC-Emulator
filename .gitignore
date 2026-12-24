@@ -2,3 +2,6 @@ build/
 ihp/
 __pycache__/
 results.xml
+fpga/build/
+host/__pycache__/
+*.csv

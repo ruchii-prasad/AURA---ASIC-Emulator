@@ -10,7 +10,7 @@ M=[(O,"phase lost","+ {5'd0,ph} + 7'd1","+ 7'd1","core","test_char","e1_"),(O,"t
 (H,"read loses a byte when aborted","if (shown) rx_pop[th]<=1;","rx_pop[th]<=1;","chip","test_chip","h6"),(H,"program writable while running","iwe<=!run && !run_q;","iwe<=1;","chip","test_chip","h8"),
 (H,"run starts in any phase","if (slot==2'd0 || core_rst) run","if (1'b1) run","chip","test_chip","h5"),(H,"drop flag dead","if (tx_full[th]) drop<=1;","","chip","test_chip","h6"),
 (G,"input map ignores enable","if (m[i][4] && m[i][3:0]==v[3:0] && !p[i])","if (m[i][3:0]==v[3:0] && !p[i])","chip","test_chip","h9"),(G,"ui7 wired to ui3","{ui,uio_in}","{ui[3],ui[3:0],uio_in}","chip","test_chip","h3"),
-(G,"push-pull bit ignored","(drv[i] || oe[m[i][3:0]])","oe[m[i][3:0]]","chip","test_chip","h3"),(P,"overfull queue overwrites","push && !full","push","chip","test_chip","h9")]]
+(G,"push-pull bit ignored","(drv[i] || oe[m[i][3:0]])","oe[m[i][3:0]]","chip","test_chip","h3"),(P,"overfull queue overwrites","push && !full","push","chip","test_chip","h9")]
 M=[m for m in M if m[4]]; ok=0; pathlib.Path("build/mut").mkdir(parents=True,exist_ok=True)
 for i,(f,n,a,b,top,mod,k) in enumerate(M):
     s=open("rtl/"+f).read(); assert a in s,n; g=f"build/mut/{i}_{f}"; open(g,"w").write(s.replace(a,b))
