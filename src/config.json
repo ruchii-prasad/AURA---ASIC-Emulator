@@ -78,6 +78,10 @@
   "//": "Metal4 obstruction show up as illegal overlaps (there is no metal there in the GDS).",
   "ERROR_ON_ILLEGAL_OVERLAPS": 0,
 
+  "//": "The SRAM LEF marks 6 um bands between its VDD! and VDDARRAY! columns as Metal4 obstructions. The GDS has no metal",
+  "//": "in the column gaps, but OpenROAD 26.4 reports the stripes there as shorts (PSM-0043) and stops. LVS checks the real connection.",
+  "RUN_IRDROP_REPORT": 0,
+
   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
 
   "//": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",

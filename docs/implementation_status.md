@@ -42,6 +42,14 @@ As of 25 December 2026, tag `rtl-freeze-candidate`. The RTL is complete and simu
 | 5 | `rtl/aura_host.v` uses `ld2` above its declaration | Icarus 13 refuses the file. Icarus 12, Verilator and Yosys accept it. Tiny Tapeout's `test` job uses Icarus 12; its `gl_test` job uses 13, but simulates the netlist, not this file |
 | 6 | 186 nets had antenna violations in the layout rehearsal | No repair step was run there. The official flow has one |
 
+## Official build log
+
+| Run | Commit | Result |
+|---|---|---|
+| gds #1, 25 December 2026 | `8c98a1d` | `test` and `docs` passed. `gds` stopped with PSM-0069 on VPWR. The same error appears here with OpenROAD 26.4.post6, for this SRAM and for the 256x16 SRAM of Tiny Tapeout's example. The stripes cross Metal4 obstruction bands in the LEF, and the GDS has no metal there. With only those bands removed from the LEF, OpenROAD reports both supply nets of this run's own layout as fully connected. The IR-drop report is therefore switched off in `src/config.json`. LVS stays on |
+
+Reached in run #1 before the stop, from its logs: setup slack +4.17 ns (slow corner) and hold slack +0.089 ns (fast corner) at 16.6 ns, no violation in the three corners. 0 routing errors, 0 antenna violations, 1,593 hold buffers. One maximum-load warning: `A_DOUT[1]` of the SRAM drives 0.077 pF with a limit of 0.064 pF. The flow does not fail on it. Not reached: LVS, GDS, precheck, gate-level test.
+
 ## Open work
 
 1. Run the official flow: layout, precheck, gate-level test.

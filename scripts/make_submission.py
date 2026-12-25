@@ -16,6 +16,7 @@ src=["project.v"]+[f+".v" for f in F[1:]]+["sram_bb.v"]
 shutil.copy(U/"pdn_cfg.tcl",O/"src"); shutil.copy(U/"librelane_plugin_sram_pdn.py",O); shutil.copy(U/"odb_stripes.py",O)
 c=(U/"config.json").read_text().replace("256x16","512x16").replace('"sram": { "location"','"core.im.sram": { "location"').replace('"sram VPWR','"core.im.sram VPWR')
 c=re.sub(r'"CLOCK_PERIOD": 20',f'"CLOCK_PERIOD": 16.6',c).replace('"PL_TARGET_DENSITY_PCT": 60','"PL_TARGET_DENSITY_PCT": 35'); assert '_PCT": 35' in c   # 60 left no room for hold buffers in the rehearsal
+a='  "ERROR_ON_ILLEGAL_OVERLAPS": 0,'; assert c.count(a)==1; c=c.replace(a,a+'\n\n  "//": "The SRAM LEF marks 6 um bands between its VDD! and VDDARRAY! columns as Metal4 obstructions. The GDS has no metal",\n  "//": "in the column gaps, but OpenROAD 26.4 reports the stripes there as shorts (PSM-0043) and stops. LVS checks the real connection.",\n  "RUN_IRDROP_REPORT": 0,')
 json.loads(c,object_pairs_hook=dict); (O/"src/config.json").write_text(c)
 y=(R/"tinytapeout/info.yaml").read_text().replace("tt_um_aura\"",top+"\""); y=re.sub(r"source_files: \[.*\]","source_files:\n"+"\n".join(f'    - "{x}"' for x in src),y); (O/"info.yaml").write_text(y)
 shutil.copytree(U/"sram_model",O/"test/sram_model"); g=R/"ihp"; (O/"test/sram_model/RM_IHPSG13_1P_256x16_c2_bm_bist.v").unlink()

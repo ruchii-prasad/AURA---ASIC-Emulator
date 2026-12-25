@@ -22,7 +22,7 @@ If Verilator is not on PATH, set `VERILATOR_BIN` to its **folder** for `make tes
 
 ## Trial layout
 
-`make layout` needs OpenROAD on PATH, or its path in `OPENROAD`. The saved runs used the litex-hub conda build of February 2024 (`micromamba create -n or -c litex-hub -c conda-forge openroad`). It also needs the files that `scripts/fetch_layout.sh` downloads.
+`make layout` needs OpenROAD on PATH, or its path in `OPENROAD`. The saved runs used the litex-hub conda build of March 2022 (`openroad-2.0_3175_gf12e2f474`) (`micromamba create -n or -c litex-hub -c conda-forge openroad`). It also needs the files that `scripts/fetch_layout.sh` downloads.
 
 ## Tiny Tapeout folder
 
