@@ -1,7 +1,7 @@
-# Draft for the Tiny Tapeout IHP template. Fill in the empty fields, and rename the top module to include your GitHub user name.
+# Tiny Tapeout project data. The top module name is set by make_submission.py.
 project:
   title:        "AURA protocol emulator with timing overlay"
-  author:       ""
+  author:       "Ruchi Prasad"
   discord:      ""
   description:  "Four-thread programmable protocol emulator that can shift chosen output edges without changing firmware"
   language:     "Verilog"

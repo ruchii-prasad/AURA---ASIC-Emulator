@@ -26,6 +26,6 @@ If Verilator is not on PATH, set `VERILATOR_BIN` to its **folder** for `make tes
 
 ## Tiny Tapeout folder
 
-    make submission TOP=tt_um_<name>_aura
+    make submission
 
-This writes `../aura-submission`, the folder that Tiny Tapeout's own GitHub jobs harden. Fill in `author` in `tt/info.yaml` first.
+This writes a fresh copy to `build/submission`. The committed project is at the top level (`info.yaml`, `src/`, `test/`). `make check-src` compares the two.

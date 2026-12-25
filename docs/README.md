@@ -17,7 +17,8 @@
 
 | Evidence and process | |
 |---|---|
-| [Verification](VERIFICATION.md) | Requirement by requirement |
+| [Verification write-up](VERIFICATION_REPORT.md) | Method, results, known defects |
+| [Verification table](VERIFICATION.md) | Requirement by requirement |
 | [Research and optimization](research_and_optimization.md) | What was tried, kept and rejected |
 | [Repository audit](audit.md) | Findings of the review before publication |
 | [Freeze](FREEZE.md), [Rollback](ROLLBACK.md), [Sources](SOURCES.md) | Change control |

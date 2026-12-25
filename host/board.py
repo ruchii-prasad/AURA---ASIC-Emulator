@@ -2,7 +2,7 @@
 """Talk to AURA on the Tang Nano 9K through its serial bridge.   pip install pyserial
   board.py PORT id                          read status
   board.py PORT uart  [--pin uo0]           send test bytes from thread 1 (check with a CP2102 or the logic analyser)
-  board.py PORT eeprom [--addr 0]           random read of a 24C02-style EEPROM (SCL uio0, SDA uio1)
+  board.py PORT eeprom [--addr 0] [--dev 0xA0]           random read of an EEPROM, two address bytes; --abytes 1 for a 24C02 (SCL uio0, SDA uio1)
   board.py PORT i2c-map  --out file.csv     global limit, per-edge limits and failure counts for the EEPROM
   board.py PORT flash                       read the SPI flash identity (SCK uo1, MOSI uo2, MISO ui1, CS uo3)
   board.py PORT spi-map  --out file.csv     limits for the eight command bits
@@ -38,24 +38,24 @@ class Board:
         s.frames(table); s.xfer(F.control(1))
 I2C={(0,0):"uio0",(0,1):"uio1"}; SPI={(2,0):"uo1",(2,1):"uo2",(2,2):"ui1",(2,3):"uo3"}
 def main():
-    a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("port"); a.add_argument("cmd"); a.add_argument("--pin",default="uo0"); a.add_argument("--addr",type=int,default=0); a.add_argument("--out",default="aura.csv")
+    a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("port"); a.add_argument("cmd"); a.add_argument("--pin",default="uo0"); a.add_argument("--addr",type=lambda x:int(x,0),default=0); a.add_argument("--dev",type=lambda x:int(x,0),default=0xA0); a.add_argument("--abytes",type=int,default=2); a.add_argument("--out",default="aura.csv")
     a.add_argument("--slow",action="store_true",help="board runs the 3.375 MHz build"); a.add_argument("--khz",type=float,default=400); a.add_argument("--tries",type=int,default=50); a.add_argument("--delay",type=int,default=20); a.add_argument("--edge",type=int,default=0); o=a.parse_args(); b=Board(o.port,62500 if o.slow else 1000000)
     global CLK
     if o.slow: CLK=54e6/16; o.khz=min(o.khz,20)
     if o.cmd=="id": print(F.parse_status(b.xfer(F.status()))); return
     if o.cmd=="uart":
         b.load(uart_tx(128,round(CLK/(9600 if o.slow else 115200))),{(1,0):o.pin}); b.run(K.transact(1,b"AURA\r\n",0)); print("sent at",9600 if o.slow else 115200,"baud on",o.pin); return
-    Q=round(CLK/(o.khz*1e3)/4); READ=[0xA0,o.addr,0xA1]; H=12 if not o.slow else 20; CMD=[0x9F,0,0,0]
-    b.load({**i2c_read(0,Q),**spi_frame(256,H,4)},{**I2C,**SPI},F.choose({DATA:1})); b.xfer(F.profile(1,0)); b.xfer(F.experiment(None)); time.sleep(.01)
+    Q=round(CLK/(o.khz*1e3)/4); READ=[o.dev]+([o.addr>>8] if o.abytes==2 else [])+[o.addr&255,o.dev|1]; AK=(1<<len(READ))-1; H=12 if not o.slow else 20; CMD=[0x9F,0,0,0]
+    b.load({**i2c_read(0,Q,o.abytes),**spi_frame(256,H,4)},{**I2C,**SPI},F.choose({DATA:1})); b.xfer(F.profile(1,0)); b.xfer(F.experiment(None)); time.sleep(.01)
     if o.cmd in("eeprom","i2c-map","edges"):
-        r=[b.run(K.transact(0,READ,2)) for _ in range(20)]; print("acknowledge bits",r[0][0]&7,"(0 = all good)  data",hex(r[0][1]),"  20 reads equal:",len({(x[0]&7,x[1]) for x in r})==1)
+        r=[b.run(K.transact(0,READ,2)) for _ in range(20)]; print("acknowledge bits",r[0][0]&AK,"(0 = all good)  data",hex(r[0][1]),"  20 reads equal:",len({(x[0]&AK,x[1]) for x in r})==1)
         if o.cmd=="eeprom": return
-        if r[0][0]&7: sys.exit("The part does not answer without any delay. Check wiring, pull-ups and address first.")
-        good=[(0,7),r[0][1]]
+        if r[0][0]&AK: sys.exit("The part does not answer without any delay. Check wiring, pull-ups and address first.")
+        good=[(0,AK),r[0][1]]
         if o.cmd=="edges":
             b.xfer(F.profile(1,o.delay))
             while True: b.xfer(F.experiment(o.edge)); b.run(K.transact(0,READ,2)); time.sleep(.02)
-        th,data,edges=0,READ,range(24)
+        th,data,edges=0,READ,range(8*len(READ))
     else:
         r=b.run(K.transact(2,CMD,4)); print("identity",[hex(x) for x in r[1:]]); 
         if o.cmd=="flash": return

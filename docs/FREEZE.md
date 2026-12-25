@@ -8,7 +8,7 @@ Tag `rtl-freeze-candidate` marks the design. It becomes the freeze when blockers
 |---|---|---|---|
 | 1 | Official Tiny Tapeout flow never run | `gds`, `precheck` and `gl_test` jobs are green for the submission repository | Author, needs a GitHub repository |
 | 2 | Nothing has run on an FPGA | Steps 1 to 5 of `FPGA_GUIDE.md` pass | Author, needs the board |
-| 3 | Final top module name and author fields | `make submission TOP=tt_um_<name>_aura` run, `info.yaml` filled in | Author |
+| 3 | Final top module name and author fields | **Done:** `tt_um_ruchii_prasad_aura`, Ruchi Prasad | Author |
 
 Before submission, not before freeze: gate-level tests on the routed netlist with real delays, sweeps on two real parts, write-up with AI-use section.
 

@@ -5,7 +5,7 @@ import aura_frames as F, characterize as K
 from aura_asm import *
 class Eeprom:
     """Random read and byte write at address 0xA0. need_r / need_f: clocks of data setup needed for rising / falling SDA."""
-    def __init__(s,need_r=6,need_f=6): s.nr,s.nf=need_r,need_f; s.mem=[(7*i+3)&255 for i in range(256)]; s.sc=s.sd=1; s.old=1; s.ch=-999; s.pull=0; s.on=0; s.setup=[]; s.ptr=0
+    def __init__(s,need_r=6,need_f=6,abytes=1): s.ab=abytes; s.nr,s.nf=need_r,need_f; s.mem=[(7*i+3+(i>>8)*29)&255 for i in range(32768 if abytes==2 else 256)]; s.sc=s.sd=1; s.old=1; s.ch=-999; s.pull=0; s.on=0; s.setup=[]; s.ptr=0
     def __call__(s,b):
         low=(b.oe&~b.po); scl=int(not low&1); sda=int(not low>>1&1 and not s.pull)
         if sda!=s.sd: s.old=s.sd; s.ch=b.n
@@ -22,7 +22,7 @@ class Eeprom:
             elif s.n==8:
                 a=1
                 if s.byte==0: a=s.v>>1==0x50; s.dir=s.v&1
-                elif s.byte==1: s.ptr=s.v
+                elif s.byte<=s.ab: s.ptr=((s.ptr<<8|s.v) if s.byte>1 else s.v)%len(s.mem)
                 else: s.mem[s.ptr]=s.v
                 s.pull=int(a)
                 if not a: s.on=0
@@ -99,3 +99,18 @@ async def m5_waveform_for_the_guide(dut):
         c.log=[]; tr=[]; g=lambda b:tr.append(b.pin&3); c.dev.append(g); await run(c,K.transact(0,READ,2)); c.dev.remove(g); c.log=None
         k=next(i for i,v in enumerate(tr) if v&1 and not v>>1); out[name]=tr[k-40:k+1700]
     json.dump(out,open("build/wave.json","w")); note("m5","saved")
+@cocotb.test()
+async def m6_two_byte_address_campaign(dut):
+    """The bench experiment on a model of an AT24C256: write one byte, read it, baseline, delay sweep on each edge, seeded random, repeat."""
+    import json, experiment as X
+    MEM=0x1234; ee,fl=Eeprom(14,6,2),Flash(); c=start(dut,4); await c.boot(); pads={(0,0):"uio0",(0,1):"uio1"}
+    await c.load(i2c_write(0,Q,2),pads,wired=(0,1)); await c.step(50); c.dev=[ee]; r=await run(c,K.transact(0,[0xA0,MEM>>8,MEM&255,0x5A],1)); assert r[0]&15==0 and ee.mem[MEM]==0x5A
+    c.dev=[]; await c.xfer(F.control(0,1)); await c.xfer(F.control(0)); await c.load(i2c_read(0,Q,2),pads,wired=(0,1),table=F.choose({DATA:1})); await c.step(50); c.dev=[ee]
+    log=[]; data=X.read_cmd(0xA0,MEM); await run(c,X.campaign(0,data,0x5A,log.append,"model",edges=(0,1,2,3,8,11,24),delays=range(0,45,4),tries=1,seeds=range(12),window=15,base=10,baseline=5))
+    base=[x for x in log if x["phase"]=="baseline"]; assert base[0]["fail"]==0 and base[0]["tries"]==5
+    assert not any(x["conflict"] for x in log); lim=X.limits(log)
+    r1={x["seed"]:x["fail"] for x in log if x["phase"]=="random" and x["pass"]==1}; r2={x["seed"]:x["fail"] for x in log if x["phase"]=="random" and x["pass"]==2}
+    assert r1==r2 and 0<sum(r1.values())<12,(r1,r2)
+    bits=[x>>(7-i)&1 for x in data for i in range(8)]
+    rise={lim[e] for e in lim if e%8 and bits[e]>bits[e-1]}; fall={lim[e] for e in lim if e%8 and bits[e]<bits[e-1]}; assert (rise,fall)==({20},{28}),lim     # needs are 14 and 6 clocks: 8 apart
+    open("build/m6_log.jsonl","w").write("\n".join(map(json.dumps,log))+"\n"); note("m6",{"limits":lim,"random failures":sum(r1.values()),"lines":len(log),"same twice":True})

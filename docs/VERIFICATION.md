@@ -16,7 +16,7 @@ Four levels of evidence are kept apart: **S** simulated, **P** formally proved, 
 | All threads writing at once | `t6`: 2,056 edges counted and timed | S |
 | Several tagged writes, conflicts, flag | `t7` 204 cases, `o7`, `o8` | S, P |
 | Same pin from different threads | Cannot happen: each thread owns its four pins, and a pad follows one thread pin | By structure |
-| Thread isolation | `isolation`, `e2` (UART thread unchanged) | S |
+| Thread isolation | `isolation`, `e2`, `test_threads`; proof for any programs (`prove_iso.sh`) | S, P |
 | No lost or repeated edges | `t6`, `o7`; proof: every write reaches its pin | S, P |
 | Untagged edges keep their clocks | `o2`, `h4`; contract proof | S, P |
 | No edge early | Contract proof: lands exactly at base + random, unless the flag is raised | P |
@@ -32,7 +32,7 @@ Four levels of evidence are kept apart: **S** simulated, **P** formally proved, 
 - The thread number follows the two low bits of the clock count, and both reset together.
 - One instruction never writes values and enables at once.
 
-Both hold by construction in `aura_core.v`. The proofs cover the overlay module, not the whole chip.
+Both are now proved in the whole chip by `formal/prove_adv.sh`. See [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md).
 
 ## What each proof run must also show
 
@@ -46,7 +46,7 @@ A planted bug that no longer matches the source stops the run with an error, so 
 
 | Command | Result |
 |---|---|
-| `make test` | 52 of 52 pass |
+| `make test` | 53 of 53 pass |
 | `make prove` | Contract proved, 7 of 7 wrong versions rejected |
 | `make equiv` | Equal to Version 7 with the extension off and idle; the planted bug is found |
 | `make mutate` | 18 of 18 bugs caught |

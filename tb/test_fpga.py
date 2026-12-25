@@ -22,7 +22,7 @@ class Ser:
         r,s.rx=s.rx[:len(f)],s.rx[len(f):]; assert len(r)==len(f),r; return bytes(r)
 @cocotb.test()
 async def b1_bridge(dut):
-    """Reset, identity, loading in split frames, UART loop from uo0 through the pad map, all over the serial line."""
+    """Reset, identity, loading in split frames, then one UART byte checked bit by bit at uo0."""
     import board
     cocotb.start_soon(Clock(dut.clk27,18,"ns").start()); dut.btn_n.value=1; dut.usb_rx.value=1; dut.ext_rx.value=1; dut.ui.value=31; await ClockCycles(dut.clk27,66500); s=Ser(dut)
     r=F.parse_status(await s.xfer(F.status())); assert r["id"]==0xA1,r
@@ -32,6 +32,11 @@ async def b1_bridge(dut):
         def xfer(b,f): assert len(f)<=255; log.append(bytes(f)); return bytes(len(f))
     B().load({**uart_tx(128,60),**i2c_read(0,34)},{(1,0):"uo0"})
     for f in log: await s.xfer(f)
-    await s.xfer(F.send(1,[0x5A])); n=0
-    await FallingEdge(dut.uo[0]) if 0 else None
+    got=[]
+    async def listen():
+        while int(dut.uo.value)&1: await ClockCycles(dut.clk27,1)
+        await ClockCycles(dut.clk27,90); v=0
+        for i in range(8): v|=(int(dut.uo.value)&1)<<i; await ClockCycles(dut.clk27,60)
+        got.append((v,int(dut.uo.value)&1))
+    cocotb.start_soon(listen()); await s.xfer(F.send(1,[0x5A])); await ClockCycles(dut.clk27,1200); assert got==[(0x5A,1)],got
     r=F.parse_status(await s.xfer(F.status(1))); assert r["run"] and r["tx_level"]==0; note("b1",{"frames":len(log)+3})

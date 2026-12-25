@@ -16,7 +16,7 @@ Review of the whole repository before publication, 24 December 2026, starting fr
 | Simulation | 8 test groups in `tb/`, reference model | 52 tests |
 | Formal | `formal/` | Overlay only |
 | FPGA | `fpga/` | Builds, never run |
-| ASIC | `tt/`, `scripts/layout*`, `scripts/make_submission.py` | Trial layout only |
+| ASIC | `tinytapeout/`, `scripts/layout*`, `scripts/make_submission.py` | Trial layout only |
 | Synthesis and area reports | `evidence/` | Reproducible |
 | Optimization study | None | Report exists, sources missing |
 

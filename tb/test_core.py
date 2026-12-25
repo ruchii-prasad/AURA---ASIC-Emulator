@@ -224,7 +224,7 @@ async def isolation(dut):
         ref=ref or tr; assert tr==ref,f"trial {trial}"
     assert len(set(ref))==2; note("isolation",f"{T} random program sets, 1900 clocks each, identical")
 def word(a,flags=False):
-    op=random.choice([0,1,2,3,3,4,5,6,7,8,9,10,12]+([11] if flags else [])); r=random.randrange(4096); base=a&~127
+    op=random.choice([0,1,2,3,3,4,5,6,7,8,9,10,12]*2+[13,14,15]+([11]*2 if flags else [])); r=random.randrange(4096); base=a&~127
     if op in(6,7): return op<<12|base|random.randrange(128)
     if op==8: return op<<12|random.randrange(8)<<9|base|random.randrange(128)
     if op==3: return op<<12|random.randrange(40)

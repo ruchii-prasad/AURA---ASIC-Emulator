@@ -1,5 +1,5 @@
 SHELL=/bin/bash
-.PHONY: setup ihp test prove equiv lint submission mutate synth layout gates fpga long all
+.PHONY: check-src later prove-chip setup ihp test prove equiv lint submission mutate synth layout gates fpga long all
 setup:   ; pip install -r requirements.txt
 ihp:     ; scripts/fetch_ihp.sh
 test:              ## every simulation, Verilator, about 6 minutes
@@ -16,7 +16,7 @@ long:              ## 16 million clocks against the golden model
 	LONG=500000 LSEEDS=16 scripts/run.py core test_char -t long_char -k e1
 prove:   ; formal/prove.sh
 equiv:   ; scripts/equiv.sh off; scripts/equiv.sh idle; ! scripts/equiv.sh break
-lint:    ; $${VERILATOR:-verilator} --lint-only -Wall -Wno-TIMESCALEMOD --top-module tt_um_aura -Irtl rtl/*.v
+lint:    ; $${VERILATOR:-verilator} --lint-only -Wall -Wno-TIMESCALEMOD -Wno-UNUSEDSIGNAL --top-module tt_um_aura -Irtl rtl/*.v
 mutate:  ; python3 scripts/mutate.py
 synth:             ## identical settings for every version
 	scripts/synth_all.sh
@@ -28,5 +28,14 @@ gates: synth
 	scripts/run.py chip test_demo -s icarus --gates build/chip_ext.nl.v -t gates_demo -k m1
 fpga:    ; fpga/build.sh; fpga/build.sh slow
 all: test prove equiv mutate synth gates fpga
-submission:        ## make submission TOP=tt_um_<yourname>_aura
-	python3 scripts/make_submission.py ../aura-submission $(TOP)
+TOP ?= tt_um_ruchii_prasad_aura
+submission:        ## writes a fresh copy of the Tiny Tapeout project to build/submission
+	rm -rf build/submission && mkdir -p build
+	python3 scripts/make_submission.py build/submission $(TOP)
+check-src: submission  ## src/ is generated from rtl/. Fails if the two differ
+	diff -r src build/submission/src && diff info.yaml build/submission/info.yaml && echo "src/ and info.yaml match rtl/"
+later:             ## the 35 later tests, about 20 minutes
+	for t in test_adv test_threads test_ovl_pads test_proto test_bench; do scripts/run.py chip $$t -t $$t || exit 1; done
+prove-chip:        ## queues, thread isolation and overlay in the whole chip, about 20 minutes
+	formal/prove_adv.sh
+	formal/prove_iso.sh

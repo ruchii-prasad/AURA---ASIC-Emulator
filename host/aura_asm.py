@@ -43,15 +43,19 @@ _SP=lambda Q:[setp(2,2,1),wdl(Q),setp(1,0,1),wev(RISE),wdl(2*Q),setp(2,0,1),wdl(
 def i2c_probe(b,Q):
     """Send one address byte. Reply: one byte, bit 0 = 0 if the part answered."""
     return prog(b,[setp(3,0),'s',pull(),clr(RISE)]+_ST(Q)+_sb('a',Q)+_SP(Q)+[push(),jmp('s')])
-def i2c_read(b,Q):
-    """EEPROM random read. Send: device address, memory address, device address+1. Reply: acknowledge bits (0 = all good in bits 2:0), data."""
-    return prog(b,[setp(3,0),'s',pull(),clr(RISE)]+_ST(Q)+_sb('a',Q)+[pull()]+_sb('b',Q)
-      +[setp(2,0,1),wdl(Q),setp(1,0,1),wev(RISE),wdl(2*Q)]+_ST(Q)+[pull()]+_sb('c',Q)+[push(),ldx(8),
+def i2c_read(b,Q,abytes=1):
+    """EEPROM random read. abytes = memory-address bytes: 1 for 24C02 to 24C16, 2 for 24C32 and larger such as AT24C256.
+    Send: device address, memory address (high byte first), device address+1. Reply: acknowledge bits (0 = all good in the low abytes+2 bits), data."""
+    p=[setp(3,0),'s',pull(),clr(RISE)]+_ST(Q)+_sb('a',Q)
+    for i in range(abytes): p+=[pull()]+_sb(f'b{i}',Q)
+    return prog(b,p+[setp(2,0,1),wdl(Q),setp(1,0,1),wev(RISE),wdl(2*Q)]+_ST(Q)+[pull()]+_sb('c',Q)+[push(),ldx(8),
       'r',wdl(Q),setp(1,0,1),wev(RISE),wdl(Q),inp(1,1),wdl(Q),setp(1,1,1),wdl(Q),djnz('r'),push(),
       wdl(Q),setp(1,0,1),wev(RISE),wdl(2*Q),setp(1,1,1),wdl(Q)]+_SP(Q)+[jmp('s')])
-def i2c_write(b,Q):
-    """EEPROM byte write. Send: device address, memory address, data. Reply: acknowledge bits. Then wait 5 ms before the next access."""
-    return prog(b,[setp(3,0),'s',pull(),clr(RISE)]+_ST(Q)+_sb('a',Q)+[pull()]+_sb('b',Q)+[pull()]+_sb('c',Q)+_SP(Q)+[push(),jmp('s')])
+def i2c_write(b,Q,abytes=1):
+    """EEPROM byte write. Send: device address, memory address (high byte first), data. Reply: acknowledge bits. Then wait 5 ms before the next access."""
+    p=[setp(3,0),'s',pull(),clr(RISE)]+_ST(Q)+_sb('a',Q)
+    for i in range(abytes+1): p+=[pull()]+_sb(f'b{i}',Q)
+    return prog(b,p+_SP(Q)+[push(),jmp('s')])
 def spi_frame(b,H,n):
     """n bytes in one chip-select frame, mode 0. Send n bytes, reply n bytes."""
     p=[setp(1,0),'s',pull(),setp(8,0,tag=SELECT),wdl(H)]
@@ -91,3 +95,19 @@ def onewire(b,us):
 def ws2812(b,clk):
     """Addressable LEDs on pin 0, most significant bit first. Keep the queue filled; a gap over 50 us latches the colours."""
     n=lambda ns: round(clk*ns*1e-9); return prog(b,[setp(1,0),'s',pull(),ldx(8),'l',setp(1,1),wdl(n(350)),out(0,1,tag=DATA),wdl(n(350)),setp(1,0),wdl(n(550)),djnz('l'),jmp('s')])
+# ---- added in sprint 2: firmware only, no RTL change
+def uart_rx_checked(b,B):
+    """UART receiver that ignores start pulses shorter than half a bit and drops bytes with a low stop bit (then waits for the line to go high)."""
+    return prog(b,['s',clr(FALL),wev(FALL),wait(B//2),jpin(0,1,'s'),ldx(8),'l',wait(B),inp(0),djnz('l'),wait(B),jpin(0,0,'x'),push(),jmp('s'),'x',jpin(0,0,'x'),jmp('s')])
+def swd_id(b,H):
+    """ARM serial wire debug: line reset, JTAG-to-SWD switch, line reset, then one register read. Pins 0=SWCLK 1=SWDIO.
+    Send: 0x9E, 0xE7, 0x00, request (0xA5 reads the identity). Reply: 5 bytes = turnaround bit, 3 ACK bits, 32 data bits, parity, 3 idle bits, all least significant first."""
+    hi=lambda l: [setp(2,2),ldx(60),l,wdl(H),setp(1,1),wdl(H),setp(1,0),djnz(l)]
+    by=lambda l: [pull(),ldx(8),l,out(1),wdl(H),setp(1,1),wdl(H),setp(1,0),djnz(l)]
+    rd=lambda l: [ldx(8),l,wdl(H),inp(1),setp(1,1),wdl(H),setp(1,0),djnz(l),push()]
+    p=[setp(1,0),setp(1,1,1),'s',pull(),setp(2,2,1)]+hi('a')+by('b')[1:]+by('c')+hi('d')+by('e')+by('f')+[setp(2,0,1)]
+    for i in range(5): p+=rd(f'r{i}')
+    return prog(b,p+[jmp('s')])
+def swd_parse(r):
+    """-> (ack, value, parity is right). ack 1 = OK"""
+    v=sum(x<<8*i for i,x in enumerate(r)); d=v>>4&0xffffffff; return v>>1&7,d,bin(d).count("1")%2==v>>36&1

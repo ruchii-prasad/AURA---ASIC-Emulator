@@ -4,7 +4,7 @@
 
 AURA is an open-source digital chip design in Verilog, aimed at the IHP 130 nm CMOS process through [Tiny Tapeout](https://tinytapeout.com). Serial protocols such as UART, SPI and I²C are short programs that run on it, not fixed hardware blocks. A timing overlay between the programs and the pins can delay selected edges by an exact number of clocks, so that you can measure how much timing error a real device tolerates.
 
-> **Status, 24 December 2026: freeze candidate.** Simulated, and the timing overlay is formally proved. FPGA bitstreams build. **Nothing has run on an FPGA board, and the official chip flow has not been run.** See [implementation status](docs/implementation_status.md).
+> **Status, 25 December 2026: freeze candidate, prepared for the official Tiny Tapeout flow.** Simulated, with formal proofs of the timing overlay, the queues and thread isolation. FPGA bitstreams build. **Nothing has run on an FPGA board, and the official chip flow has not been run.** See [implementation status](docs/implementation_status.md).
 
 ## Why build this
 
@@ -24,7 +24,7 @@ The second problem is timing margin. A datasheet says how early data must be rea
 | Single-edge mode | Exactly one chosen edge moves; all others stay | Proved, simulated |
 | Repeatable random delays | A failing seed can be replayed, and the host can compute the delays that were used | Simulated |
 | Constant reaction time | 14 clocks from input pad to output pad when a thread is already waiting | Simulated, gate level |
-| Four isolated threads | Several protocols at once from one 512-word memory | Simulated |
+| Four isolated threads | Several protocols at once from one 512-word memory. No program can disturb another thread, with the two experiment modes off | Proved, simulated |
 
 The individual ideas (programmable I/O engines, hardware threads, programmable delays) have prior art. No claim of being first is made here.
 
@@ -73,7 +73,7 @@ flowchart LR
 | Programmable GPIO | Any of 16 thread pins can go to any of 20 pads, push-pull or open drain | [GPIO and protocols](docs/gpio_and_protocols.md) |
 | SPI host interface | Loads programs, moves data, sets delays and reads status | [Host frames](docs/ISA.md#host-frames-spi-mode-0-msb-first-sck-at-most-clk8) |
 | Timing overlay | Holds tagged pin writes back by a programmed number of clocks | [Timing overlay](docs/timing_overlay.md) |
-| Queues | Eight 4-byte queues, one each way per thread, with overflow flag | [Architecture](docs/architecture.md#queues) |
+| Queues | Eight 4-byte queues, one each way per thread, with overflow flag ([known defect](docs/implementation_status.md#known-issues)) | [Architecture](docs/architecture.md#queues) |
 
 ## Supported protocols
 
@@ -84,10 +84,11 @@ All of these are programs in [`host/aura_asm.py`](host/aura_asm.py). Results are
 | UART | Transmit, receive | 9,600 to 921,600 baud and 3 Mbaud, rate error at most 0.16% | Bit periods of 8 to 11 clocks fail |
 | SPI | Controller, modes 0 to 3 | 28 clocks per bit, 2.14 MHz | Slower settings also work |
 | SPI | Peripheral, mode 0 | 60 clocks per bit, 1 MHz | 48 clocks per bit and faster fail |
-| I²C | Controller | 100.0 kHz, and 361 kHz at the 400 kHz setting, with clock stretching | EEPROM programs send a one-byte memory address (see [known issues](docs/implementation_status.md#known-issues)) |
+| I²C | Controller | 100.0 kHz, and 361 kHz at the 400 kHz setting, with clock stretching | A bus that stays stuck stops this thread until a core reset. No arbitration |
 | I²C | Peripheral | Writes, repeated-start reads, wrong address refused | Tested against AURA's own controller |
 | WS2812 | Transmit | 24 bits decoded correctly; high times 283 ns and 633 ns | Not tested on LEDs |
 | 1-Wire | Controller | Reset, presence and byte write | |
+| SWD | Controller | Reads the identity register of an ARM debug port model. Added as a program, with no RTL change | Identity read only |
 
 10BASE-T Ethernet is out of reach, since a thread acts only once every four clocks. Low-speed USB has not been demonstrated.
 
@@ -103,9 +104,9 @@ Each result is labelled with its kind of evidence. Logs are in [`evidence/`](evi
 
 | Evidence | Result |
 |---|---|
-| Simulated | 52 of 52 tests pass, including random programs compared clock by clock with a [reference model](tb/model.py) |
+| Simulated | 53 of 53 tests in the main regression, including random programs compared clock by clock with a [reference model](tb/model.py). 35 later tests give the expected result; four of them demonstrate known defects |
 | Test quality | 18 of 18 bugs planted in the RTL are caught by the tests |
-| Proved | The overlay's timing contract holds for every program and table. 7 of 7 wrong versions are rejected |
+| Proved | For every program: the overlay's timing contract, thread isolation, and that no thread underflows or overfills a queue. All planted bugs are rejected ([write-up](docs/VERIFICATION_REPORT.md)) |
 | Synthesised | 123,916 µm² of standard cells and 1,345 flip-flops, plus the SRAM macro (IHP CMOS5L, typical corner) |
 | Gate level | 6 tests pass on the synthesised netlist, without wire delays |
 | Trial layout | +7.29 ns setup slack at 16.6 ns, slow corner, estimated wires. 24% of the core area used. **Not sign-off** |
@@ -128,7 +129,10 @@ You need Verilator 5.036 or newer and Icarus Verilog 12. [BUILD.md](docs/BUILD.m
 | Command | What it does |
 |---|---|
 | `make test` | All simulations |
+| `make later` | 35 later tests: random host traffic, four threads, overlay at the pads, protocols, bench scripts |
 | `make prove` | Overlay proof, plus seven wrong versions that must fail |
+| `make prove-chip` | Queues, thread isolation and overlay in the whole chip, for any program |
+| `make ihp check-src` | Checks that `src/` still matches `rtl/` |
 | `make equiv` | Proof that the overlay equals its baseline when the extension is off or idle |
 | `make mutate` | Plants 18 bugs and checks that the tests catch them |
 | `make ihp synth gates` | Downloads the IHP files, synthesises, runs gate-level tests |
@@ -151,11 +155,12 @@ program = prog(0, ['s', pull(),   # wait for a byte from the host
 
 | Folder | Contents |
 |---|---|
+| [`src/`](src), [`test/`](test), `info.yaml` | The Tiny Tapeout project. `src/` is generated from `rtl/`, do not edit it by hand |
 | [`rtl/`](rtl) | The chip, nine modules |
 | [`tb/`](tb), [`formal/`](formal) | cocotb tests, reference model, proofs |
-| [`host/`](host) | Assembler, host frames, characterization library, PC tool for the board |
+| [`host/`](host) | Assembler and programs, host frames, characterization library, PC tools: `board.py`, `bench.py`, `experiment.py`, `demo.py` |
 | [`fpga/`](fpga) | Tang Nano 9K wrapper, pin constraints, build script |
-| [`tt/`](tt) | Tiny Tapeout project data and upstream files |
+| [`tinytapeout/`](tinytapeout) | Tiny Tapeout project data and upstream files |
 | [`scripts/`](scripts) | Test runner, synthesis, equivalence, trial layout, submission builder |
 | [`experiments/`](experiments/rtl_optimization/README.md) | RTL optimization study |
 | [`baseline/`](baseline), [`study/`](study) | Earlier overlay versions and size probes, kept for comparison. Not part of the chip |
@@ -182,4 +187,4 @@ AI was used to accelerate development, not replace engineering understanding or 
 
 ## Licence
 
-[Apache License 2.0](LICENSE). Files in `tt/upstream/` come from Tiny Tapeout and the IHP Open PDK, also under Apache-2.0. To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). To cite AURA, use [CITATION.cff](CITATION.cff).
+[Apache License 2.0](LICENSE). Files in `tinytapeout/upstream/` come from Tiny Tapeout and the IHP Open PDK, also under Apache-2.0. To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). To cite AURA, use [CITATION.cff](CITATION.cff).

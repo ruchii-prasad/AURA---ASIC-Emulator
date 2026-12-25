@@ -27,7 +27,8 @@ Build: `fpga/build.sh` and `fpga/build.sh slow`. Load: `openFPGALoader -b tangna
 | GND | GND | All boards and the analyser |
 
 - Power the EEPROM from 3.3 V. Many modules carry pull-ups to VCC, so never give them 5 V here.
-- **Tie the EEPROM's WP pin to 3.3 V.** A failed transaction can look like a write to the part.
+- **Tie the EEPROM's WP pin to 3.3 V, except for the one `experiment.py prepare` step (WP to GND).** A disturbed read can look like a write to the part.
+- The AT24C256 takes two memory-address bytes. That is the default of `board.py` and `experiment.py`. Use `--abytes 1` only for 24C02 to 24C16 parts.
 - Do not use FPGA pins 79-86. They are 1.8 V.
 
 ## Steps and expected results
@@ -36,10 +37,10 @@ Build: `fpga/build.sh` and `fpga/build.sh slow`. Load: `openFPGALoader -b tangna
 |---|---|---|
 | 1 | `python host/board.py PORT id` | `id: 161` |
 | 2 | `board.py PORT uart` with CP2102 on uo0, terminal at 115200 | `AURA` |
-| 3 | `board.py PORT eeprom` | Acknowledge bits 0, 20 equal reads |
+| 3 | WP to GND, `experiment.py PORT prepare`, WP to 3.3 V, then `board.py PORT eeprom --addr 0x1234` | `data 0x5a`, acknowledge bits 0, 20 equal reads |
 | 4 | `board.py PORT flash` | Three identity bytes that match the part's datasheet |
 | 5 | Slow build: `board.py PORT --slow edges --delay 24 --edge 3` | One SDA edge 24 clocks (7.11 us) late, SCL unchanged. See `expected_edge_move.png` |
-| 6 | `board.py PORT i2c-map --out i2c.csv` | A limit for each edge |
+| 6 | `experiment.py PORT run --device at24c256-A --out a.jsonl`, then `plot_experiment.py a.jsonl -o a.png` | Clean baseline, a limit for each edge, mostly equal failing seeds in both random passes |
 | 7 | `board.py PORT spi-map --out spi.csv` | A limit for each command bit |
 
 ## Logic analyser

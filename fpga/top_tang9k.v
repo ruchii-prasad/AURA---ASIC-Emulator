@@ -1,5 +1,5 @@
 // Tang Nano 9K wrapper. The chip top is unchanged; its host port is driven by a UART-to-SPI bridge.
-// PLL: 27 MHz -> 54 MHz -> AURA. The bridge serial port is the on-board USB one (pins 17/18) at 1 Mbaud, or a CP2102 on pins 33/34.
+// PLL: 27 MHz -> 54 MHz -> AURA. The bridge serial port is the on-board USB one (pins 17/18) at 1 Mbaud, or a CP2102 on pins 48 (its TXD) and 49 (its RXD).
 `default_nettype none
 module top_tang9k (input wire clk27, btn_n, usb_rx, ext_rx, output wire usb_tx, ext_tx, output wire [5:0] led_n,
   inout wire [7:0] uio, output wire [6:0] uo, input wire [4:0] ui);

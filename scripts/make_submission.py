@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Builds a Tiny Tapeout project folder from this repository.   make_submission.py <out folder> <top module name>
-Layout set-up for the SRAM follows Tiny Tapeout's own example (Apache-2.0, commit 15ac9bc), kept in tt/upstream/."""
+Layout set-up for the SRAM follows Tiny Tapeout's own example (Apache-2.0, commit 15ac9bc), kept in tinytapeout/upstream/."""
 import sys,shutil,pathlib,re,json
 R=pathlib.Path(__file__).resolve().parent.parent; O=pathlib.Path(sys.argv[1]); top=sys.argv[2]; assert re.fullmatch(r"tt_um_[a-z0-9_]+",top)
-U=R/"tt/upstream"; M="RM_IHPSG13_1P_512x16_c2_bm_bist"; shutil.copytree(U/"template",O); (O/"src").mkdir(exist_ok=True)
+U=R/"tinytapeout/upstream"; M="RM_IHPSG13_1P_512x16_c2_bm_bist"; shutil.copytree(U/"template",O); (O/"src").mkdir(exist_ok=True)
 F=["tt_um_aura","aura_host","aura_gpio","aura_fifo","aura_core","aura_exec","aura_overlay","pinsync","imem"]
 for f in F:
     s=(R/f"rtl/{f}.v").read_text()
@@ -17,7 +17,7 @@ shutil.copy(U/"pdn_cfg.tcl",O/"src"); shutil.copy(U/"librelane_plugin_sram_pdn.p
 c=(U/"config.json").read_text().replace("256x16","512x16").replace('"sram": { "location"','"core.im.sram": { "location"').replace('"sram VPWR','"core.im.sram VPWR')
 c=re.sub(r'"CLOCK_PERIOD": 20',f'"CLOCK_PERIOD": 16.6',c).replace('"PL_TARGET_DENSITY_PCT": 60','"PL_TARGET_DENSITY_PCT": 35'); assert '_PCT": 35' in c   # 60 left no room for hold buffers in the rehearsal
 json.loads(c,object_pairs_hook=dict); (O/"src/config.json").write_text(c)
-y=(R/"tt/info.yaml").read_text().replace("tt_um_aura\"",top+"\""); y=re.sub(r"source_files: \[.*\]","source_files:\n"+"\n".join(f'    - "{x}"' for x in src),y); (O/"info.yaml").write_text(y)
+y=(R/"tinytapeout/info.yaml").read_text().replace("tt_um_aura\"",top+"\""); y=re.sub(r"source_files: \[.*\]","source_files:\n"+"\n".join(f'    - "{x}"' for x in src),y); (O/"info.yaml").write_text(y)
 shutil.copytree(U/"sram_model",O/"test/sram_model"); g=R/"ihp"; (O/"test/sram_model/RM_IHPSG13_1P_256x16_c2_bm_bist.v").unlink()
 for n in (M,"RM_IHPSG13_1P_core_behavioral_bm_bist"): shutil.copy(g/f"{n}.v",O/"test/sram_model")
 (O/"test/Makefile").write_text((U/"test_Makefile").read_text().replace("256x16","512x16").replace("PROJECT_SOURCES = project.v sram_bb.v","PROJECT_SOURCES = "+" ".join(src)))
@@ -29,7 +29,7 @@ from test_chip import h1_identity_and_status,h4_live_delay_sweep,h6_queues,h9_qu
 from test_demo import m1_programs_talk_to_the_models
 ''')
 shutil.copytree(R/"host",O/"host",ignore=shutil.ignore_patterns("__pycache__")); (O/"docs").mkdir(exist_ok=True)
-for f in ("info.md",): shutil.copy(R/"tt"/f,O/"docs")
+for f in ("info.md",): shutil.copy(R/"tinytapeout"/f,O/"docs")
 for f in ("ISA.md","SPEC.md","VERIFICATION.md","FREEZE.md","ROLLBACK.md"): shutil.copy(R/"docs"/f,O/"docs")
-shutil.copy(R/"tt/README.md",O/"README.md")
+shutil.copy(R/"tinytapeout/README.md",O/"README.md")
 print("wrote",O,"with",len(src),"source files")

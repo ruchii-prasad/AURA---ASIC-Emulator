@@ -70,3 +70,15 @@ Tag 0 is never delayed. Profile 0 means not delayed.
 Pads: 0-7 uio, 8-14 uo0-uo6, 15-18 ui0-ui3, 19 ui7. Fixed: ui4 CSn, ui5 SCK, ui6 MOSI, uo7 MISO.
 
 Start order: control 2, control 0, program, pin map, table, seed, control 1.
+
+## Known corner cases (added after verification, 25 December 2026)
+
+1. **T starts at 0.** Set it with `PULL`, `WEV`, or `RAISE` and `WEV` on an own flag before the first `WDL`.
+2. **A deadline more than 32,767 clocks old** looks like one in the future. `WDL` then waits up to 32,768 clocks. The same cure applies after a long stall in `PUSH`.
+3. **A gap over 65,535 clocks** is reported modulo 65,536.
+4. **Connecting a pad that is low** makes a falling-edge event. `CLR` it, or do a core reset afterwards.
+5. **An event older than 4 clocks** sets T to the time of service. Matching edges less than 4 clocks apart may count as one.
+6. **The drop flag** can be set although the byte was accepted. Check the queue level before sending.
+7. **Stopping is not pausing.** T keeps running. Use a core reset between experiments.
+8. **Core reset keeps the pad map.** Pads left from an earlier program stay connected.
+9. **Use SCK at 6 MHz or less.** clk/8 leaves less than one clock for pads and cable.
