@@ -14,7 +14,7 @@ async def z1_serve(dut):
             await base(1)
             for a,i,_ in W: c.pin=c.pin&~(1<<i)|(c.uo>>a&1)<<i
     c.pads={i:b for _,i,b in W}; c.step=step; c.dev=[]
-    if os.environ.get("VB_EEPROM")=="1": c.pads.update({0:"uio0",1:"uio1"}); c.wired=(0,1); c.dev=[Eeprom(14,14,2)]
+    if os.environ.get("VB_EEPROM")=="1": c.pads.update({0:"uio0",1:"uio1"}); c.wired=(0,1); c.dev=[Eeprom(7,7,2)]
     m,s=pty.openpty(); tty.setraw(m); tty.setraw(s)
     if os.path.lexists(link): os.unlink(link)
     os.symlink(os.ttyname(s),link); buf=b""

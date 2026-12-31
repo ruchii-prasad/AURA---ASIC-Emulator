@@ -4,7 +4,7 @@
 
 AURA is an open-source digital chip design in Verilog, aimed at the IHP 130 nm CMOS process through [Tiny Tapeout](https://tinytapeout.com). Serial protocols such as UART, SPI and I²C are short programs that run on it, not fixed hardware blocks. A timing overlay between the programs and the pins can delay selected edges by an exact number of clocks, so that you can measure how much timing error a real device tolerates.
 
-> **Status, 25 December 2026: freeze candidate, prepared for the official Tiny Tapeout flow.** Simulated, with formal proofs of the timing overlay, the queues and thread isolation. FPGA bitstreams build. **Nothing has run on an FPGA board, and the official chip flow has not been run.** See [implementation status](docs/implementation_status.md).
+> **Status, 31 December 2026: freeze candidate. The official Tiny Tapeout flow passes, and the timing overlay is measured on an FPGA board at 27 MHz.** Simulated, with formal proofs of the timing overlay, the queues and thread isolation. The FPGA numbers are timed by AURA itself; a logic analyser has not confirmed them yet, and there is no silicon. See [implementation status](docs/implementation_status.md).
 
 ## Why build this
 
@@ -20,8 +20,8 @@ The second problem is timing margin. A datasheet says how early data must be rea
 
 | Feature | What it gives you | Evidence today |
 |---|---|---|
-| Instruction-tagged timing overlay | Delay of 0 to 94 clocks on tagged edges, set live by the host | Proved, simulated |
-| Single-edge mode | Exactly one chosen edge moves; all others stay | Proved, simulated |
+| Instruction-tagged timing overlay | Delay of 0 to 94 clocks on tagged edges, set live by the host | Proved, simulated, delays 0 to 63 measured on FPGA |
+| Single-edge mode | Exactly one chosen edge moves; all others stay | Proved, simulated, measured on FPGA |
 | Repeatable random delays | A failing seed can be replayed, and the host can compute the delays that were used | Simulated |
 | Constant reaction time | 14 clocks from input pad to output pad when a thread is already waiting | Simulated, gate level |
 | Four isolated threads | Several protocols at once from one 512-word memory. No program can disturb another thread, with the two experiment modes off | Proved, simulated |
@@ -110,9 +110,9 @@ Each result is labelled with its kind of evidence. Logs are in [`evidence/`](evi
 | Synthesised | 123,916 µm² of standard cells and 1,345 flip-flops, plus the SRAM macro (IHP CMOS5L, typical corner) |
 | Gate level | 6 tests pass on the synthesised netlist, without wire delays |
 | Trial layout | +7.29 ns setup slack at 16.6 ns, slow corner, estimated wires. 24% of the core area used. **Not sign-off** |
-| FPGA build | 61.5 MHz reported by the tools for a 54 MHz target on the Tang Nano 9K. **Not run on a board** |
-| FPGA measured | None yet |
-| Official chip flow | Not run yet |
+| FPGA build | Tang Nano 9K at 27 MHz, 55.2 MHz limit reported by the tools |
+| FPGA measured | At 27 MHz, timed by AURA itself: all 2,560 readings exact over delay steps 0 to 63 on both edges; only the chosen edge moves; 1,600 bytes from four threads at once without an error; 20 of 20 resets recovered. **54 MHz builds give wrong delays on this board**, although the tools pass them ([details](evidence/fpga_board_2026-12-31/README.md)) |
+| Official chip flow | `gds`, `precheck`, `gl_test` and `viewer` pass (run #2, commit `ba27265`). The IR-drop report is switched off, see the [build log](docs/implementation_status.md#official-build-log) |
 
 ## Quick start
 
@@ -136,7 +136,7 @@ You need Verilator 5.036 or newer and Icarus Verilog 12. [BUILD.md](docs/BUILD.m
 | `make equiv` | Proof that the overlay equals its baseline when the extension is off or idle |
 | `make mutate` | Plants 18 bugs and checks that the tests catch them |
 | `make ihp synth gates` | Downloads the IHP files, synthesises, runs gate-level tests |
-| `make fpga` | Two Tang Nano 9K bitstreams |
+| `make fpga` | Two Tang Nano 9K bitstreams, 27 MHz and 3.375 MHz |
 | `make layout` | Trial placement and routing, needs OpenROAD |
 
 A UART transmitter at 115,200 baud, as the assembler helpers express it:
@@ -158,7 +158,7 @@ program = prog(0, ['s', pull(),   # wait for a byte from the host
 | [`src/`](src), [`test/`](test), `info.yaml` | The Tiny Tapeout project. `src/` is generated from `rtl/`, do not edit it by hand |
 | [`rtl/`](rtl) | The chip, nine modules |
 | [`tb/`](tb), [`formal/`](formal) | cocotb tests, reference model, proofs |
-| [`host/`](host) | Assembler and programs, host frames, characterization library, PC tools: `board.py`, `bench.py`, `experiment.py`, `demo.py` |
+| [`host/`](host) | Assembler and programs, host frames, characterization library, PC tools: `board.py`, `bench.py`, `compare_clocks.py`, `experiment.py`, `demo.py` |
 | [`fpga/`](fpga) | Tang Nano 9K wrapper, pin constraints, build script |
 | [`tinytapeout/`](tinytapeout) | Tiny Tapeout project data and upstream files |
 | [`scripts/`](scripts) | Test runner, synthesis, equivalence, trial layout, submission builder |
@@ -171,15 +171,13 @@ The source folders stay flat because every build script refers to them by path.
 
 ## Next steps
 
-1. Run the official Tiny Tapeout flow and fix what it reports.
-2. Load the FPGA build and capture one moved edge with a logic analyser.
+1. Capture one moved edge with a logic analyser.
+2. Run the FPGA tests that need jumper wires.
 3. Measure the timing limits of real EEPROMs.
 
 The full list is in [implementation status](docs/implementation_status.md#open-work).
 
 ## AI use
-
-## AI Use
 
 AI tools (Claude) were used as development assistants for research, code review, debugging, and documentation. The architecture, design direction, engineering decisions, and evaluation of trade-offs were led by me. I independently studied the underlying concepts, reviewed and refined generated RTL, designed validation requirements, and evaluated results through simulation, formal verification, and physical-design experiments.
 

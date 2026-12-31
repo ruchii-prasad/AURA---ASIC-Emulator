@@ -11,10 +11,19 @@ Frames: one length byte, then the SPI frame; the same number of bytes comes back
 import argparse,csv,sys,time
 import aura_frames as F, characterize as K
 from aura_asm import *
-CLK=54e6
+CLK=27e6
 class Board:
-    def __init__(s,port,baud=1000000):
-        import serial; s.p=serial.Serial(port,baud,timeout=2); s.p.reset_input_buffer()
+    def __init__(s,port,baud=115200):
+        import serial; s.p=serial.Serial(port,baud,timeout=2); s.drain()
+    def drain(s,quiet=.5,limit=20):
+        """The board's USB chip can hold old bytes from an earlier design. Read until the line has been quiet for a while."""
+        n=0; end=time.time()+limit; last=time.time()
+        while time.time()-last<quiet:
+            k=len(s.p.read(s.p.in_waiting)) if s.p.in_waiting else 0; n+=k
+            if k: last=time.time()
+            if time.time()>end: raise IOError("the port keeps sending data: load the AURA bitstream again")
+            time.sleep(.01)
+        s.drained=n
     def xfer(s,f):
         f=bytes(f); s.p.write(bytes([len(f)])+f); r=s.p.read(len(f))
         if len(r)!=len(f): raise IOError("no reply from the bridge: check port, baud rate and reset")
@@ -39,9 +48,9 @@ class Board:
 I2C={(0,0):"uio0",(0,1):"uio1"}; SPI={(2,0):"uo1",(2,1):"uo2",(2,2):"ui1",(2,3):"uo3"}
 def main():
     a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("port"); a.add_argument("cmd"); a.add_argument("--pin",default="uo0"); a.add_argument("--addr",type=lambda x:int(x,0),default=0); a.add_argument("--dev",type=lambda x:int(x,0),default=0xA0); a.add_argument("--abytes",type=int,default=2); a.add_argument("--out",default="aura.csv")
-    a.add_argument("--slow",action="store_true",help="board runs the 3.375 MHz build"); a.add_argument("--khz",type=float,default=400); a.add_argument("--tries",type=int,default=50); a.add_argument("--delay",type=int,default=20); a.add_argument("--edge",type=int,default=0); o=a.parse_args(); b=Board(o.port,62500 if o.slow else 1000000)
+    a.add_argument("--slow",action="store_true",help="board runs the 3.375 MHz build"); a.add_argument("--khz",type=float,default=400); a.add_argument("--tries",type=int,default=50); a.add_argument("--delay",type=int,default=20); a.add_argument("--edge",type=int,default=0); o=a.parse_args(); b=Board(o.port)
     global CLK
-    if o.slow: CLK=54e6/16; o.khz=min(o.khz,20)
+    if o.slow: CLK=27e6/8; o.khz=min(o.khz,20)
     if o.cmd=="id": print(F.parse_status(b.xfer(F.status()))); return
     if o.cmd=="uart":
         b.load(uart_tx(128,round(CLK/(9600 if o.slow else 115200))),{(1,0):o.pin}); b.run(K.transact(1,b"AURA\r\n",0)); print("sent at",9600 if o.slow else 115200,"baud on",o.pin); return

@@ -1,6 +1,6 @@
 # Verification plan and results
 
-Four levels of evidence are kept apart: **S** simulated, **P** formally proved, **F** measured on FPGA, **A** measured on the ASIC. Today there is no F and no A result.
+Four levels of evidence are kept apart: **S** simulated, **P** formally proved, **F** measured on FPGA, **A** measured on the ASIC. F results exist for the tests that need no wires, at 27 MHz ([results](../evidence/fpga_board_2026-12-31/README.md)). There is no A result.
 
 ## Requirement by requirement
 
@@ -52,7 +52,7 @@ A planted bug that no longer matches the source stops the run with an error, so 
 | `make mutate` | 18 of 18 bugs caught |
 | `make synth` | Same areas as the saved reports |
 | `make gates` | 6 of 6 pass |
-| `make fpga`, fast build | Bitstream identical to the saved one |
+| `make fpga` | On 24 December the rebuilt bitstream was identical to the saved one. Since 31 December a rebuild matches the saved one only when the sources are read from the same folder path |
 | `make lint` | Three unused-signal warnings, exit code 1 |
 
 Not repeated: the slow bitstream, the trial layouts and `make long` (16 million clocks). Their saved logs stand as recorded.

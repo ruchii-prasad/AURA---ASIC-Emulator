@@ -24,10 +24,10 @@ async def n1_bench_predictions(dut):
     assert res["uart_loopback"]["wrong"]==[] and not any(res["spi_loopback"]["wrong_frames_per_mode"].values())
 @cocotb.test()
 async def n2_demo_rehearsal(dut):
-    """demo.py on the simulated chip with an EEPROM model and the two wires."""
+    """demo.py on the simulated chip with an EEPROM model and the two wires. demo.py assumes 27 MHz, so the model needs 7 clocks (259 ns)."""
     import demo
     from test_demo import Eeprom
-    c=start(dut); await c.boot(); base=c.step; ee=Eeprom(14,14,2); ee.mem[0x1234]=0x5A; res={}
+    c=start(dut); await c.boot(); base=c.step; ee=Eeprom(7,7,2); ee.mem[0x1234]=0x5A; res={}
     async def step(n=1):
         for _ in range(n):
             await base(1)

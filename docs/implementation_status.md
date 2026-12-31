@@ -1,6 +1,6 @@
 # Implementation status
 
-As of 25 December 2026, tag `rtl-freeze-candidate`. The RTL is complete and simulated. Hardware evidence is still missing.
+As of 31 December 2026. The RTL is unchanged since tag `rtl-freeze-candidate`. The official flow passes, and part of the design is measured on an FPGA at 27 MHz.
 
 ## Evidence levels
 
@@ -12,24 +12,24 @@ As of 25 December 2026, tag `rtl-freeze-candidate`. The RTL is complete and simu
 | Gate level | Simulated after synthesis, no wire delays | **Done**, 6 tests |
 | Trial layout | Placed and routed locally | **Done**, not sign-off |
 | FPGA built | Bitstream exists and meets timing in the tools | **Done** |
-| FPGA measured | Seen on a real board | **Not started** |
-| Signed off | Passed the official Tiny Tapeout flow | **Not started** |
+| FPGA measured | Seen on a real board | **Partly**: tests without wires pass at 27 MHz ([results](../evidence/fpga_board_2026-12-31/README.md)). 54 MHz is not reliable on this board |
+| Signed off | Passed the official Tiny Tapeout flow | **Done**, run #2, with the IR-drop report off |
 | Silicon | Measured on a chip | **Not started** |
 
 ## By component
 
 | Component | RTL | Simulated | Proved | FPGA measured | Signed off |
 |---|---|---|---|---|---|
-| Thread ring and pipeline | Yes | Yes | Isolation and turn order | No | No |
-| Decode and execute | Yes | Yes | No | No | No |
-| Instruction memory | Yes | Yes | No | No | No |
-| Timing overlay | Yes | Yes | **Yes** | No | No |
-| Single-edge mode | Yes | Yes | **Yes** | No | No |
-| Per-draw random | Yes | Yes | Delay stays inside the window | No | No |
-| Edge-gap measurement | Yes | Yes | No | No | No |
-| GPIO map | Yes | Yes | No | No | No |
-| Host SPI port | Yes | Yes | No | No | No |
-| Queues | Yes | Yes | **Yes** | No | No |
+| Thread ring and pipeline | Yes | Yes | Isolation and turn order | Yes | Flow passed |
+| Decode and execute | Yes | Yes | No | Partly | Flow passed |
+| Instruction memory | Yes | Yes | No | Yes, as FPGA block RAM | Flow passed |
+| Timing overlay | Yes | Yes | **Yes** | Yes, delays 0 to 63 | Flow passed |
+| Single-edge mode | Yes | Yes | **Yes** | Yes | Flow passed |
+| Per-draw random | Yes | Yes | Delay stays inside the window | No | Flow passed |
+| Edge-gap measurement | Yes | Yes | No | Yes, against simulation | Flow passed |
+| GPIO map | Yes | Yes | No | Partly | Flow passed |
+| Host SPI port | Yes | Yes | No | Yes | Flow passed |
+| Queues | Yes | Yes | **Yes** | Yes | Flow passed |
 
 ## Known issues
 
@@ -47,14 +47,15 @@ As of 25 December 2026, tag `rtl-freeze-candidate`. The RTL is complete and simu
 | Run | Commit | Result |
 |---|---|---|
 | gds #1, 25 December 2026 | `8c98a1d` | `test` and `docs` passed. `gds` stopped with PSM-0069 on VPWR. The same error appears here with OpenROAD 26.4.post6, for this SRAM and for the 256x16 SRAM of Tiny Tapeout's example. The stripes cross Metal4 obstruction bands in the LEF, and the GDS has no metal there. With only those bands removed from the LEF, OpenROAD reports both supply nets of this run's own layout as fully connected. The IR-drop report is therefore switched off in `src/config.json`. LVS stays on |
+| gds #2, 25 December 2026 | `ba27265` | `gds`, `precheck`, `gl_test` and `viewer` passed, with the IR-drop report switched off |
 
-Reached in run #1 before the stop, from its logs: setup slack +4.17 ns (slow corner) and hold slack +0.089 ns (fast corner) at 16.6 ns, no violation in the three corners. 0 routing errors, 0 antenna violations, 1,593 hold buffers. One maximum-load warning: `A_DOUT[1]` of the SRAM drives 0.077 pF with a limit of 0.064 pF. The flow does not fail on it. Not reached: LVS, GDS, precheck, gate-level test.
+Reached in run #1 before the stop, from its logs: setup slack +4.17 ns (slow corner) and hold slack +0.089 ns (fast corner) at 16.6 ns, no violation in the three corners. 0 routing errors, 0 antenna violations, 1,593 hold buffers. One maximum-load warning: `A_DOUT[1]` of the SRAM drives 0.077 pF with a limit of 0.064 pF. The flow does not fail on it. Run #1 did not reach LVS, GDS, precheck or the gate-level test. Run #2 did.
 
 ## Open work
 
-1. Run the official flow: layout, precheck, gate-level test.
-2. Run the FPGA steps in [FPGA_GUIDE.md](FPGA_GUIDE.md).
-3. Decide on the drop-flag repair after the official flow is green.
+1. Capture one moved edge with a logic analyser, on the 3.375 MHz build.
+2. Run the FPGA steps that need wires, see [FPGA_GUIDE.md](FPGA_GUIDE.md).
+3. Decide on the drop-flag repair. The official flow is green, so nothing blocks this.
 4. Measure real devices: EEPROM and SPI flash.
 5. Add one directed test per instruction, and a proof for the pin map.
-6. Freeze the RTL once steps 1 and 2 pass. See [FREEZE.md](FREEZE.md).
+6. Freeze the RTL once steps 1 to 3 are closed. See [FREEZE.md](FREEZE.md).

@@ -2,7 +2,7 @@
 
 This is the summary. [VERIFICATION.md](VERIFICATION.md) lists the evidence requirement by requirement.
 
-This describes the submitted RTL in `src/`. Four levels are kept apart: **S** simulated, **P** formally proved, **F** measured on an FPGA, **A** measured on the chip. **There is no F and no A result yet.**
+This describes the submitted RTL in `src/`. Four levels are kept apart: **S** simulated, **P** formally proved, **F** measured on an FPGA, **A** measured on the chip. **F results exist for the tests that need no wires, at 27 MHz ([results](../evidence/fpga_board_2026-12-31/README.md)). There is no A result yet.**
 
 ## Approach
 

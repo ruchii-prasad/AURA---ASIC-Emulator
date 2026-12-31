@@ -66,7 +66,7 @@ def resets(rep):
         ok+=not a["run"] and a["tx_level"]==a["rx_level"]==0 and not a["tx_dropped"] and len(b)==2
     return dict(good=ok,of=rep)
 def uart_loopback(rep):
-    """Thread 1 sends on uo5, thread 3 receives on ui2, 115,200 baud at 54 MHz, all 256 byte values."""
+    """Thread 1 sends on uo5, thread 3 receives on ui2, 469 clocks per bit (57,600 baud at 27 MHz), all 256 byte values."""
     yield from load({**uart_tx(B[1],469),**uart_rx_checked(B[3],469)},{(1,0):"uo5",(3,0):"ui2"}); bad=[]
     for i in range(0,256,4): d=list(range(i,i+4)); yield F.send(1,d); g=yield from take(3,4); bad+=d if g!=d else []
     return dict(bytes=256,wrong=bad)
@@ -79,6 +79,7 @@ def spi_loopback(rep):
         o[str(m)]=bad
     return dict(wrong_frames_per_mode=o)
 TESTS=[identity,overlay_delay,single_edge,pulse_width,four_threads,resets,uart_loopback,spi_loopback]
+NO_WIRES=[identity,overlay_delay,single_edge,four_threads,resets]
 def main():
     if sys.argv[1:2]==["compare"]:
         a,b=(json.load(open(x)) for x in sys.argv[2:4]); print(a["name"],a["bitstream_sha256"][:8],"against",b["name"],b["bitstream_sha256"][:8]); bad=0
@@ -86,8 +87,8 @@ def main():
         for k in a["results"]: same=a["results"][k]==b["results"].get(k); bad+=not same; print(f"{k:15}","identical" if same else f"DIFFERENT\n   {a['results'][k]}\n   {b['results'].get(k)}")
         sys.exit(bad>0)
     from board import Board
-    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("port"); p.add_argument("cmd",choices=["run"]); p.add_argument("--name",required=True); p.add_argument("--bitstream",required=True); p.add_argument("--out",required=True); p.add_argument("--slow",action="store_true"); p.add_argument("--repeat",type=int,default=20); o=p.parse_args()
-    b=Board(o.port,62500 if o.slow else 1000000); R={}
-    for t in TESTS: R[t.__name__]=b.run(t(o.repeat)); print(t.__name__,str(R[t.__name__])[:150])
-    json.dump(dict(name=o.name,bitstream_sha256=hashlib.sha256(open(o.bitstream,"rb").read()).hexdigest(),time=time.strftime("%Y-%m-%d %H:%M:%S"),slow=o.slow,repeat=o.repeat,results=R),open(o.out,"w"),indent=1); print("saved",o.out)
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("port"); p.add_argument("cmd",choices=["run"]); p.add_argument("--name",required=True); p.add_argument("--bitstream",required=True); p.add_argument("--out",required=True); p.add_argument("--slow",action="store_true"); p.add_argument("--no-wires",action="store_true",help="only the tests that need no jumper wires"); p.add_argument("--repeat",type=int,default=20); o=p.parse_args()
+    b=Board(o.port); R={}
+    for t in (NO_WIRES if o.no_wires else TESTS): R[t.__name__]=b.run(t(o.repeat)); print(t.__name__,str(R[t.__name__])[:150])
+    json.dump(dict(name=o.name,bitstream_sha256=hashlib.sha256(open(o.bitstream,"rb").read()).hexdigest(),time=time.strftime("%Y-%m-%d %H:%M:%S"),slow=o.slow,no_wires=o.no_wires,repeat=o.repeat,results=R),open(o.out,"w"),indent=1); print("saved",o.out)
 if __name__=="__main__": main()

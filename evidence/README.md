@@ -1,6 +1,6 @@
 # Evidence
 
-Saved output of the project's own scripts. Nothing here was measured on hardware.
+Saved output of the project's own scripts. Only `fpga_board_2026-12-31/` was measured on hardware.
 
 | Path | Contents | Kind |
 |---|---|---|
@@ -13,7 +13,8 @@ Saved output of the project's own scripts. Nothing here was measured on hardware
 | `probes.txt` | Size of rejected features | Synthesised |
 | `layout_all.txt`, `layout/` | Trial layouts at 16.667 ns and 9 ns. First slack is setup, second is hold | Trial layout, not sign-off |
 | `freeze/rehearsal*.txt` | Rehearsal with the submission floorplan | Trial layout, not sign-off |
-| `fpga/` | Two Tang Nano 9K bitstreams and the timing report | FPGA build, not run |
+| `fpga/` | The two Tang Nano 9K bitstreams that were measured, 27 MHz and 3.375 MHz, and the timing report | FPGA build |
+| `fpga_board_2026-12-31/` | First run on a board, at three clock speeds | **Measured on FPGA** |
 | `freeze/repro_*.txt`, `freeze/fr_*.txt` | First reproduction at the freeze candidate | As named |
 
 Two saved proof logs, `proofs.txt` and `freeze/repro_prove.txt`, list seven rejected versions. At the freeze commit the script no longer planted two of them. It has been repaired, and `rerun_2026-12-24/prove.txt` is the log to rely on.

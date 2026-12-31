@@ -55,7 +55,7 @@ def main():
     a.add_argument("--abytes",type=int,default=2); a.add_argument("--khz",type=float,default=400); a.add_argument("--tries",type=int,default=20); a.add_argument("--step",type=int,default=1); a.add_argument("--baseline",type=int,default=1000); a.add_argument("--seeds",type=int,default=100); a.add_argument("--window",type=int,default=15,choices=(1,3,7,15,31)); a.add_argument("--base",type=int,default=0,help="random part: lowest edge limit minus half the window gives a useful mix of passes and failures")
     a.add_argument("--edges",default="all",help="for example 9-16, or none to repeat only the random part")
     a.add_argument("--slow",action="store_true"); a.add_argument("--out",default="experiment.jsonl"); o=a.parse_args()
-    clk=54e6/16 if o.slow else 54e6; khz=min(o.khz,20) if o.slow else o.khz; Q=round(clk/(khz*1e3)/4); b=B.Board(o.port,62500 if o.slow else 1000000); pads={(0,0):"uio0",(0,1):"uio1"}
+    clk=27e6/8 if o.slow else 27e6; khz=min(o.khz,20) if o.slow else o.khz; Q=round(clk/(khz*1e3)/4); b=B.Board(o.port); pads={(0,0):"uio0",(0,1):"uio1"}
     if o.cmd=="prepare":
         b.load(i2c_write(0,Q,o.abytes),pads); r=b.run(K.transact(0,read_cmd(o.dev,o.mem,o.abytes)[:-1]+[o.value],1)); time.sleep(.01)
         if r[0]&((1<<o.abytes+2)-1): sys.exit(f"write not acknowledged ({r[0]:08b}): check WP, address and pull-ups")

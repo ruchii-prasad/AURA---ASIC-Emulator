@@ -9,7 +9,7 @@ import sys,time
 import aura_frames as F
 from aura_asm import *
 from bench import B,load,take
-CLK=54e6
+CLK=27e6
 def q(khz): return round(CLK/(khz*1e3)/4)
 PADS={(0,0):"uio0",(0,1):"uio1",(1,0):"uo0",(2,0):"uo1",(2,1):"uo2",(2,2):"ui1",(2,3):"uo3",(3,0):"ui0"}
 def together(rounds=50,mem=0x1234,baud=115200):

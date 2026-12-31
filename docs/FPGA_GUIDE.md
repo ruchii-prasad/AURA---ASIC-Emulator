@@ -1,6 +1,6 @@
 # Tang Nano 9K guide
 
-Nothing below has been run on hardware yet. The bitstreams were built with open tools and the wrapper was simulated.
+Step 1 and the tests without wires pass on a board at 27 MHz ([results](../evidence/fpga_board_2026-12-31/README.md)). Steps 2 to 7 need wires and have not been run on hardware yet.
 
 **FPGA results are not ASIC results.** The FPGA proves behaviour in whole clocks. Its clock limit, pin delays and pin drive say nothing about the chip.
 
@@ -8,12 +8,16 @@ Nothing below has been run on hardware yet. The bitstreams were built with open 
 
 | File | AURA clock | One clock | Serial port | Use |
 |---|---|---|---|---|
-| `aura_slow.fs` | 3.375 MHz | 296 ns | 62,500 baud | Check with a logic analyser that edges move by exact clocks |
-| `aura.fs` | 54 MHz | 18.5 ns | 1,000,000 baud | Measure real parts |
+| `aura_slow.fs` | 3.375 MHz | 296 ns | 115,200 baud | Check with a logic analyser that edges move by exact clocks |
+| `aura.fs` | 27 MHz | 37 ns | 115,200 baud | Everything else |
 
-Tool report for `aura.fs`: 61.5 MHz limit against 54 MHz needed; 3,266 LUTs, 1,289 flip-flops, 3 memory blocks.
+Tool report for `aura.fs`: 55.2 MHz limit against 27 MHz needed.
 
-Build: `fpga/build.sh` and `fpga/build.sh slow`. Load: `openFPGALoader -b tangnano9k fpga/build/aura.fs`.
+Build: `fpga/build.sh` and `fpga/build.sh slow`. Load: `openFPGALoader -b tangnano9k evidence/fpga/aura.fs`.
+
+The files in `evidence/fpga/` are the exact ones that were measured. A rebuild has the same logic but may be placed differently, because Yosys lets the folder path of the sources influence its result. Run the test below again after a rebuild.
+
+**Do not use 54 MHz.** `fpga/build.sh fast` still builds it, and the tools report enough margin, but on the tested board the delays came out wrong. The board's USB chip also does not pass 500,000 or 1,000,000 baud, so every build uses 115,200.
 
 ## Wiring (3.3 V only)
 
@@ -36,6 +40,7 @@ Build: `fpga/build.sh` and `fpga/build.sh slow`. Load: `openFPGALoader -b tangna
 | # | Command | Expect |
 |---|---|---|
 | 1 | `python host/board.py PORT id` | `id: 161` |
+| - | `python host/bench.py PORT run --no-wires --name first --bitstream evidence/fpga/aura.fs --out first.json` | Delay readings 15, 16, 17 ... 78, one each; 36 only for the chosen edge; `wrong_groups` 0; all resets good |
 | 2 | `board.py PORT uart` with CP2102 on uo0, terminal at 115200 | `AURA` |
 | 3 | WP to GND, `experiment.py PORT prepare`, WP to 3.3 V, then `board.py PORT eeprom --addr 0x1234` | `data 0x5a`, acknowledge bits 0, 20 equal reads |
 | 4 | `board.py PORT flash` | Three identity bytes that match the part's datasheet |
@@ -52,4 +57,4 @@ Build: `fpga/build.sh` and `fpga/build.sh slow`. Load: `openFPGALoader -b tangna
 5. Pass: SCL edges agree within one sample, and only the fourth data edge moves, by 7.11 us plus or minus one sample (42 ns at 24 MHz).
 6. Repeat for edges 0, 1 and 2, and delays 1, 2, 12 and 30. The other bits of 0xA0 do not change the line, so they have no edge to see.
 
-At 54 MHz one clock is 18.5 ns. A 24 MHz analyser samples every 42 ns and cannot confirm single clocks, so use the fast build for part limits only.
+At 27 MHz one clock is 37 ns. A 24 MHz analyser samples every 42 ns and cannot confirm single clocks, so use the slow build for captures.

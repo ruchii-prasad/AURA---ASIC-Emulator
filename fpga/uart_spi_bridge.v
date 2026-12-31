@@ -13,8 +13,8 @@ module uart_spi_bridge #(parameter DIV=54) (input wire clk, rst, rx, output reg 
       else if (rb<=9) rs<={r[1],rs[7:1]};
       else begin rb<=0; if (r[1]) begin rd<=rs; rv<=1; end end end
   end
-  // input bytes wait in a 256-byte memory; the reply uses a second one, so the serial line may be slower or faster than SPI
-  reg [7:0] im[0:255], om[0:255]; reg [7:0] iw, ir, ow, orr, left, iq, oq; reg [7:0] sh; reg [3:0] st; reg [2:0] bc; reg [3:0] pc;
+  // queues are 16 bytes of plain registers: SPI is faster than the serial line, so they stay almost empty. No block RAM
+  (* ram_style="logic", mem2reg *) reg [7:0] im[0:15]; (* ram_style="logic", mem2reg *) reg [7:0] om[0:15]; reg [3:0] iw, ir, ow, orr; reg [7:0] left, iq, oq; reg [7:0] sh; reg [3:0] st; reg [2:0] bc; reg [3:0] pc;
   always @(posedge clk) begin if (rv) im[iw]<=rd; iq<=im[ir]; oq<=om[orr]; end
   reg wr; reg [7:0] wd; always @(posedge clk) if (wr) om[ow]<=wd;
   always @(posedge clk) begin wr<=0; if (wr) ow<=ow+1'b1; if (rv) iw<=iw+1'b1;
@@ -27,7 +27,7 @@ module uart_spi_bridge #(parameter DIV=54) (input wire clk, rst, rx, output reg 
       4: if (iw!=ir) st<=5;                               // wait for the next byte of the frame
       5: st<=6;
       6: begin sh<=iq; mosi<=iq[7]; ir<=ir+1'b1; bc<=0; pc<=0; st<=7; end
-      7: begin pc<=pc+1'b1; if (pc==7) sck<=1; if (pc==14) sh<={sh[6:0],miso};
+      7: begin pc<=pc+1'b1; if (pc==7) begin sck<=1; sh<={sh[6:0],miso}; end  // sample as SCK rises (mode 0); AURA may change MISO 6 clocks later
            if (pc==15) begin sck<=0; mosi<=sh[7]; bc<=bc+1'b1; if (bc==7) begin wd<=sh; wr<=1; left<=left-1'b1; st<=(left==1)?8:4; end end end
       8: begin pc<=pc+1'b1; if (pc==15) begin csn<=1; st<=9; end end
       9: begin pc<=pc+1'b1; if (pc==15) st<=0; end
