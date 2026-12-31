@@ -1,5 +1,5 @@
 SHELL=/bin/bash
-.PHONY: check-src later prove-chip setup ihp test prove equiv lint submission mutate synth layout gates fpga long all
+.PHONY: protocols check-src later prove-chip setup ihp test prove equiv lint submission mutate synth layout gates fpga long all
 setup:   ; pip install -r requirements.txt
 ihp:     ; scripts/fetch_ihp.sh
 test:              ## every simulation, Verilator, about 6 minutes
@@ -39,3 +39,6 @@ later:             ## the 35 later tests, about 20 minutes
 prove-chip:        ## queues, thread isolation and overlay in the whole chip, about 20 minutes
 	formal/prove_adv.sh
 	formal/prove_iso.sh
+protocols:         ## ten added protocols, read by sigrok's decoders, about 5 minutes
+	scripts/run.py core test_protocols -s icarus -t protocols
+	scripts/run.py chip test_protocols_chip -s icarus -t protocols_chip
