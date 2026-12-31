@@ -69,3 +69,20 @@ async def last_two(dut):
     got = await play(c, {0: (i2s(0, 400), {0: "uo0", 1: "uo1", 2: "uo2"}, [x for v in s for x in (v >> 8, v & 255)], [], [ri]), 1: (ps2_echo(128, 200), {0: "uio0", 1: "uio1"}, codes("ps2", "k"), ["uio0", "uio1"], [rp])}, 36000)
     out = [int(x.split(": ")[2], 16) for x in decode(ri, "chip_i2s", CLK, "i2s:sck=0:ws=1:sd=2") if "channel" in x]; assert out == s[:-1], out
     rp.d = rp.d + b"\3" * 500 + b"\2" * 500; assert words(decode(rp, "chip_ps2", CLK, "ps2:clk=0:data=1"), "Data:", "Parity") == [f"Data: {codes('ps2', 'k')[0]:02x}", "Parity OK"]; note("chip_two", "I2S PS/2")
+@cocotb.test()
+async def usb_sd_nes(dut):
+    """Third set: USB on two threads, SD card and game pad on the other two, together."""
+    from protocols2 import usb_pair, usb_token, usb_lines, sd_command, sd_token, nes_pad
+    from test_protocols2 import SdCard, edges, text
+    CLK = 60e6; c = start(dut); await c.boot(); x, y = usb_lines(usb_token(0xD, 5, 1), 5); u = bytearray(); k = SdCard(5); rs = Record(lambda b: k.bus, po(0)); g = {"v": 0xff, "c": 1}
+    def pad(b):
+        l, q = b.po & 1, b.po >> 1 & 1
+        if l: g["v"] = 0x6F
+        elif q and not g["c"]: g["v"] = (g["v"] << 1 | 1) & 255
+        g["c"] = q; setpin(b, 2, g["v"] >> 7)
+    w = usb_pair(0, 40, 5); await c.load({**w, **sd_command(256, 60), **nes_pad(384, CLK)}, {(0, 0): "uo0", (1, 0): "uo1", (2, 0): "uo2", (2, 1): "uio0", (3, 0): "uo3", (3, 1): "uo4", (3, 2): "ui0"}, run=0)
+    c.dev = [lambda _: u.append((c.po & 1) | (c.po >> 4 & 1) << 1), lambda _: (k(View(c, 2)), rs(View(c, 2))), lambda _: pad(View(c, 3))]; await c.xfer(F.control(1)); t = sd_token(0x48, 0x1AA)
+    await c.xfer(F.send(1, y[:4])); await c.xfer(F.send(2, t[:4])); await c.xfer(F.send(3, [1])); await c.xfer(F.send(0, x[:4])); await c.xfer(F.send(1, y[4:])); await c.xfer(F.send(0, x[4:])); await c.send(2, t[4:]); assert await c.recv(2, 6) == sd_token(8, 0x1AA) and await c.recv(3, 1) == [0x6F]
+    r = Record(); r.d = u; p, m = edges(u, 0), edges(u, 1); d = [i for i in range(len(u)) if u[i] != 2 and i > 0]; both = [i for i in p if i in m]; assert len(both) >= 20
+    o = text(decode(r, "chip_usb", CLK, "usb_signalling:dp=0:dm=1:signalling=low-speed,usb_packet:signalling=low-speed", "usb_packet")); assert "SETUP ADDR 5 EP 1" in o, o
+    assert any("Reply: R7" in x for x in decode(rs, "chip_sd", CLK, "sdcard_sd:cmd=0:clk=1")); note("chip_third_set", "USB SD NES")

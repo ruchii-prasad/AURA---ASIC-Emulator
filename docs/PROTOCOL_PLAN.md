@@ -1,8 +1,8 @@
-# Ten added protocols
+# Twenty added protocols
 
-The RTL has not changed since 25 December 2026. These ten were written on 1 January 2027 and are programs only. The frozen design held no circuit, program or test for any of them.
+The RTL has not changed since 25 December 2026. These twenty were written on 1 January 2027 and are programs only. The frozen design held no circuit, program or test for any of them.
 
-**All results are simulations.** [`tb/test_protocols.py`](../tb/test_protocols.py) runs each on the core. [`tb/test_protocols_chip.py`](../tb/test_protocols_chip.py) runs all ten on the whole chip through its pins, up to four at a time. The signals are read by sigrok's decoders, which this project did not write. The device models (JTAG port, Ethernet PHY, DHT22, second CAN and LIN node) are this project's own. None has met a real device yet.
+**All results are simulations.** [`tb/test_protocols.py`](../tb/test_protocols.py) and [`tb/test_protocols2.py`](../tb/test_protocols2.py) run each on the core. [`tb/test_protocols_chip.py`](../tb/test_protocols_chip.py) runs the first ten, and USB, SD card and the game pad, on the whole chip through its pins, up to four at a time. The signals are read by sigrok's decoders, which this project did not write. The device models (JTAG port, Ethernet PHY, DHT22, second CAN and LIN node, SD card, CEC player, game pad) are this project's own. None has met a real device yet.
 
 | # | Protocol | Family | Thread pins | What AURA does | What the computer does | State |
 |---|---|---|---|---|---|---|
@@ -17,7 +17,24 @@ The RTL has not changed since 25 December 2026. These ten were written on 1 Janu
 | 9 | I2S | Audio | SCK, WS, SD | Continuous stereo stream | Samples | Tested |
 | 10 | LIN | Car, low cost | Line, marker | Break, sync, bytes. A second thread listens | Identifier parity, checksum | Tested |
 
-Reserve: DShot (motors), if one of these fails.
+## Third set: chosen for what the program has to do
+
+These are established protocols, not new ones. The point is that five different mechanisms, none of which has its own hardware, all fit into the same 13 instructions.
+
+| # | Protocol | Mechanism | What AURA does | What the computer does |
+|---|---|---|---|---|
+| 11 | Low-speed USB, sending | **Two threads act as one differential pair** | D+ and D- change in the same clock. The overlay can then delay D- alone | Stuffing, NRZI, CRC |
+| 12 | SD card command line | Decides on the answer | Clocks until the card's start bit appears, after 2 to 64 clocks, then reads 6 bytes | CRC |
+| 13 | HDMI-CEC, initiator | Handshake inside a bit | Shared wire, reads the other side's acknowledge | Splits blocks |
+| 14 | Wiegand | The data picks the wire | Pulses D0 or D1 | Parity |
+| 15 | NES game pad | Polls a peripheral | Latch, clock, read | Names the buttons |
+| 16 | USB Power Delivery, sending | Line-code engine | 600 k half bits per second | 4b5b, CRC, biphase code |
+| 17 | Qi wireless charging packet | Line-code engine | 4 k half bits per second | Biphase code, checksum |
+| 18 | NFC type A, reader to card | Line-code engine | Pauses in the field | Miller code, parity |
+| 19 | FlexRay, sending | Line-code engine | 2.5 Mbit/s, 24 clocks per bit | Two CRCs |
+| 20 | EM4100 RFID tag | Line-code engine | 125 kHz / 64 | Manchester code, parity |
+
+Numbers 16 to 20 are **one program** (`line`, 9 words at its shortest) fed with ready-made symbols. They show the timing, not five separate programs. Digital levels only: no radio, no USB transceiver, no charger coil.
 
 ## Checks for each protocol
 
@@ -36,6 +53,9 @@ A protocol counts as done after checks 1, 2 and 4, plus 3 for programs that carr
 - I2S: at 60 MHz the fastest is 40 clocks per bit, 46.9 kHz stereo at 16 bits. If the queue runs empty, the clock pauses.
 - NEC, DMX512, LIN and DALI need one spare `uio` pad to read a value back.
 - DHT22 waits for ever if no sensor answers. The computer needs a time limit and a core reset.
+- USB: sends only, at low speed, up to 13 bytes on each wire per packet. It does not receive, so it is not a working USB host. A pin change at the end of a packet affects one wire only, as USB requires.
+- USB PD, FlexRay and NFC send only, and use the computer for coding.
+- SD card: command line only, no data lines. Without a card the clock runs for ever.
 - DALI sends forward frames only. It does not read answers.
 
 ## Rules learned while preparing
@@ -46,5 +66,7 @@ A protocol counts as done after checks 1, 2 and 4, plus 3 for programs that carr
 - The board's USB link runs at 115,200 baud and the queue holds 4 bytes. Gapless CAN at 250 kbit/s and I2S cannot be fed that fast on the FPGA board. Test them slower there. The chip's own SPI port is fast enough.
 - The broken-version check removes a stuff bit, flips a checksum, takes a wrong path or turns edges round. sigrok must then disagree.
 - A program has 128 words before it reaches the next thread's start address.
+
+Rough speed limit of the line engine: 24 clocks per symbol, 2.5 M symbols per second at 60 MHz.
 
 Run: `make protocols` (needs `sigrok-cli` 0.7 and Icarus Verilog 12).

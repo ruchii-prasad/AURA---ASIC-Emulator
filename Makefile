@@ -39,6 +39,7 @@ later:             ## the 35 later tests, about 20 minutes
 prove-chip:        ## queues, thread isolation and overlay in the whole chip, about 20 minutes
 	formal/prove_adv.sh
 	formal/prove_iso.sh
-protocols:         ## ten added protocols, read by sigrok's decoders, about 5 minutes
+protocols:         ## twenty added protocols, read by sigrok's decoders, about 7 minutes
 	scripts/run.py core test_protocols -s icarus -t protocols
+	scripts/run.py core test_protocols2 -s icarus -t protocols2
 	scripts/run.py chip test_protocols_chip -s icarus -t protocols_chip
