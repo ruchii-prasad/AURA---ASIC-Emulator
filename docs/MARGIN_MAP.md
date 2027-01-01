@@ -2,7 +2,7 @@
 
 How late may each signal edge be before a real device fails? AURA talks to the device with an unchanged program, delays one chosen edge, and looks for the delay at which the answer goes wrong.
 
-> **Status, 1 January 2027:** one real EEPROM module measured on the FPGA, at one pull-up value. Data in `evidence/margin_map`. Everything else here is simulation.
+> **Status, 1 January 2027:** one real EEPROM module measured on the FPGA, with five pull-up circuits. Data in `evidence/margin_map`. Everything else here is simulation.
 
 ## One command
 
@@ -76,6 +76,20 @@ After a wrong answer: undelayed transactions until one is right. After a hang, o
 | Only SDA weak | **limit shrinks by r** | limit unchanged |
 
 With both lines weak the clock is late as well, so the two effects cancel for rising data.
+
+### The same on hardware
+
+Extra 10 kOhm resistors on the AT24C256 module, 27 MHz. One AURA clock is 37 ns.
+
+| Extra resistors | Rising data passes up to | Falling data passes up to |
+|---|---|---|
+| none | 12 clocks | 17 clocks |
+| one on SCL | 12 | 16 |
+| two on SCL | **11** | 15 to 16 |
+| three on SCL | 11 | 15 |
+| two on SCL, one on SDA | **12** | 16 |
+
+A faster clock line takes margin away, a faster data line gives the margin of rising data back. The analyser saw SCL rise 30, 46 and 52 ns earlier with one, two and three resistors. Three runs carried a wrong note about the circuit, and the measurements showed it each time. Data, wrong predictions and corrections: `evidence/margin_map`.
 
 ## Acceptance
 

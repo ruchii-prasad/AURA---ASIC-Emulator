@@ -1,0 +1,920 @@
+{
+ "schema": "aura-margin-map/1",
+ "evidence": "hardware",
+ "created": "2027-01-01T21:37:52+05:30",
+ "device": "AT24C256 no. 1",
+ "notes": "RUN 4: two extra 10k on SCL, one on SDA, analyser connected",
+ "bitstream": {
+  "file": "aura_v2.fs",
+  "sha256": "3792f68951a905aaf44d0bc9302c50f49b9e3be4529fdffa92ac50046b5603e5"
+ },
+ "tools": {
+  "commit": null,
+  "files_sha256": "075f0b321a075b0135ebae4ec05855b925f087f181d8dad7d0f2265a2cc9de5c"
+ },
+ "config": {
+  "target": "i2c-eeprom",
+  "protocol": "I2C controller",
+  "options": {
+   "dev": 160,
+   "mem": 4660,
+   "value": 90,
+   "address_bytes": 2,
+   "khz": 400
+  },
+  "clk_hz": 27000000.0,
+  "pads": {
+   "0.0": "uio0",
+   "0.1": "uio1"
+  },
+  "stimulus": [
+   160,
+   18,
+   52,
+   161
+  ],
+  "program_sha256": "4894bf54e2d33970a208c8928048ff698b93c2eb7b1caebc7194ffce8f178b57",
+  "quarter_bit_clocks": 17
+ },
+ "answer_learned": false,
+ "spec": {
+  "device": "AT24C256C",
+  "source": "Atmel-8568F-SEEPROM-AT24C256C-Datasheet, 01/2015, AC characteristics (read through components101.com, not from the maker's site)",
+  "conditions": "-40 to +85 C, CL = 100 pF, pull-up 10 kOhm at 1.7 V and 1.3 kOhm at 2.5 V and 5.5 V, input rise and fall times up to 50 ns, timing reference 0.5 VCC",
+  "parameters": {
+   "tSU.DAT": {
+    "meaning": "data setup before SCL rises",
+    "min_ns": 100
+   }
+  },
+  "verified_for_this_device": false,
+  "note": "Set verified_for_this_device only after reading the marking on the chip and the maker's own datasheet for that exact part."
+ },
+ "settings": {
+  "rounds": 3,
+  "tries": 10,
+  "confirm": 20,
+  "baseline": 1000,
+  "stress": 50,
+  "stress_repeats": 3
+ },
+ "status": "stopped: device lost",
+ "baseline": {
+  "kind": "baseline",
+  "seq": 1,
+  "edge": null,
+  "injected_clocks": 0,
+  "window_clocks": 0,
+  "seed": null,
+  "tries": 1000,
+  "fails": 0,
+  "reasons": {},
+  "recovery": 0,
+  "conflict": 0
+ },
+ "edges": [
+  {
+   "edge": {
+    "index": 0,
+    "label": "device address, bit 7",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 0,
+     "passes": 11,
+     "open": false,
+     "fails_all_from": 12,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "12": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    },
+    {
+     "edge": 0,
+     "passes": 11,
+     "open": false,
+     "fails_all_from": 12,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "12": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 11,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 1,
+    "label": "device address, bit 6",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 1,
+     "passes": 16,
+     "open": false,
+     "fails_all_from": 17,
+     "curve": {
+      "15": [
+       0,
+       20
+      ],
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "17": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    },
+    {
+     "edge": 1,
+     "passes": 16,
+     "open": false,
+     "fails_all_from": 17,
+     "curve": {
+      "15": [
+       0,
+       20
+      ],
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "17": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 16,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 2,
+    "label": "device address, bit 5",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 2,
+     "passes": 11,
+     "open": false,
+     "fails_all_from": 12,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "12": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    },
+    {
+     "edge": 2,
+     "passes": 11,
+     "open": false,
+     "fails_all_from": 12,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "12": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 11,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 11,
+    "label": "memory address, high, bit 4",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 11,
+     "passes": 11,
+     "open": false,
+     "fails_all_from": 12,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "12": {
+       "no acknowledge": 19,
+       "wrong data": 1
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 11,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 12,
+    "label": "memory address, high, bit 3",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 12,
+     "passes": 16,
+     "open": false,
+     "fails_all_from": 17,
+     "curve": {
+      "15": [
+       0,
+       20
+      ],
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "17": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 16,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 14,
+    "label": "memory address, high, bit 1",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 14,
+     "passes": 11,
+     "open": false,
+     "fails_all_from": 12,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "12": {
+       "no acknowledge": 19,
+       "wrong data": 1
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 11,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 15,
+    "label": "memory address, high, bit 0",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 15,
+     "passes": 16,
+     "open": false,
+     "fails_all_from": 17,
+     "curve": {
+      "15": [
+       0,
+       20
+      ],
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "17": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 16,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 16,
+    "label": "memory address, low, bit 7",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 16,
+     "passes": 16,
+     "open": false,
+     "fails_all_from": 17,
+     "curve": {
+      "15": [
+       0,
+       20
+      ],
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "17": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 16,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 18,
+    "label": "memory address, low, bit 5",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 18,
+     "passes": 11,
+     "open": false,
+     "fails_all_from": 12,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "12": {
+       "no acknowledge": 19,
+       "wrong data": 1
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 11,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 20,
+    "label": "memory address, low, bit 3",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 20,
+     "passes": 16,
+     "open": false,
+     "fails_all_from": 17,
+     "curve": {
+      "15": [
+       0,
+       20
+      ],
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "17": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 16,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 21,
+    "label": "memory address, low, bit 2",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 21,
+     "passes": 11,
+     "open": false,
+     "fails_all_from": 12,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "12": {
+       "no acknowledge": 19,
+       "wrong data": 1
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 11,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 22,
+    "label": "memory address, low, bit 1",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 22,
+     "passes": 16,
+     "open": false,
+     "fails_all_from": 17,
+     "curve": {
+      "15": [
+       0,
+       20
+      ],
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "17": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 16,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 24,
+    "label": "device address, read, bit 7",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 24,
+     "passes": 11,
+     "open": false,
+     "fails_all_from": 12,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "12": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 11,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 25,
+    "label": "device address, read, bit 6",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 25,
+     "passes": 16,
+     "open": false,
+     "fails_all_from": 17,
+     "curve": {
+      "15": [
+       0,
+       20
+      ],
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "17": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 16,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 26,
+    "label": "device address, read, bit 5",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 26,
+     "passes": 11,
+     "open": false,
+     "fails_all_from": 12,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "12": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 11,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 27,
+    "label": "device address, read, bit 4",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 27,
+     "passes": 16,
+     "open": false,
+     "fails_all_from": 17,
+     "curve": {
+      "15": [
+       0,
+       20
+      ],
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "17": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 16,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 31,
+    "label": "device address, read, bit 0",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 31,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "reasons": {
+      "13": {
+       "no acknowledge": 20
+      }
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 12,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  }
+ ],
+ "stress": [],
+ "replays": [],
+ "physical": [],
+ "recoveries": [],
+ "blind": [
+  {
+   "index": 3,
+   "label": "device address, bit 4",
+   "bit": 0,
+   "direction": "falling",
+   "moves": true,
+   "nominal_clocks": 13,
+   "reference": "SCL released by AURA"
+  },
+  {
+   "index": 8,
+   "label": "memory address, high, bit 7",
+   "bit": 0,
+   "direction": "falling",
+   "moves": true,
+   "nominal_clocks": 13,
+   "reference": "SCL released by AURA"
+  }
+ ],
+ "error": "no right answer without delay after three resets (first failure: no acknowledge). Switch the device off and on, check the wiring",
+ "transactions": 4299
+}
