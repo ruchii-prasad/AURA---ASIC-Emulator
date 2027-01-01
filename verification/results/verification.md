@@ -7,7 +7,7 @@
 | SPI mode 3 | PASS | yes | - | yes | yes | yes | sigrok, second_decoder |
 | I2C controller, 100 kHz | PASS | yes | - | - | yes | - | sigrok |
 | 1-Wire | PASS | yes | - | - | - | - | sigrok |
-| WS2812 | KNOWN FAIL | **no** | - | yes | **no** | - | sigrok, second_decoder |
+| WS2812 | PASS | yes | - | yes | yes | - | sigrok, second_decoder |
 | S/PDIF 48 kHz | PASS | yes | yes | - | - | - | sigrok, waveform |
 | RC-5 infrared, envelope | PASS | yes | yes | - | - | - | sigrok, waveform |
 | RC-6 infrared, envelope | PASS | yes | yes | - | - | - | sigrok, waveform |
@@ -19,7 +19,6 @@
 | FlexRay 5 Mbit/s | PASS | yes | yes | - | - | - | sigrok, waveform |
 | DSI lighting | KNOWN FAIL | **no** | - | - | - | - | sigrok |
 
-- **WS2812:** low time at byte ends is over 1000 ns and sigrok misreads a bit; fix proposed, not applied limit pulses: low 1167 ns
 - **DSI lighting:** sigrok reads the bits inverted; the line polarity is not settled from a specification
 
-16 pass, 2 known failures, 0 unexpected.
+17 pass, 1 known failures, 0 unexpected.

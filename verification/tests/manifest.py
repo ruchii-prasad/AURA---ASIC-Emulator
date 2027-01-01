@@ -28,7 +28,7 @@ add('I2C controller, 100 kHz', clk=60e6, prog=lambda: i2c_write(0, 146), tx=[0xA
 add('1-Wire', clk=4e6, prog=lambda: onewire(0, 4), tx=[0, 0xCC, 0x44], dev='ow_present', rec=[bus(0)], run=4 * 2600, dec='onewire_link:owr=0,onewire_network', ann='onewire_link=reset:presence,onewire_network', want=['Reset', 'Presence: true', "ROM command: 0xcc 'Skip ROM'", 'Data: 0x44'], loose=1, bad=dict(dev='ow_absent'))
 LED = [0x12, 0x34, 0x56, 0xFF, 0x00, 0x80]
 add('WS2812', clk=60e6, prog=lambda: ws2812(0, 60e6), tx=LED, rec=[po(0)], run=10000, dec='rgb_led_ws281x:din=0', ann='rgb_led_ws281x=rgb', want=['#341256', '#00ff80'], second=lambda d, clk: ref.read_ws2812(d, 0, clk) == LED,
-    limits=dict(pulses=lambda d, clk: ref.widths(d, 0, clk, dict(high=(250, 950), low=(300, 1000)), ignore_low_over=40000)), known='low time at byte ends is over 1000 ns and sigrok misreads a bit; fix proposed, not applied', bad=dict(tx=[0x12, 0x35] + LED[2:]))
+    limits=dict(pulses=lambda d, clk: ref.widths(d, 0, clk, dict(high=(250, 950), low=(580, 1000)), ignore_low_over=40000)), bad=dict(tx=[0x12, 0x35] + LED[2:]))
 # ================ new on the frozen hardware
 S = [(0x123456 + i, 0x0ABCDE - i) for i in range(6)]
 add('S/PDIF 48 kHz', clk=49.152e6, prog=lambda: txk(0, 8, 0), tx=lambda: pack(spdif(S), 0), rec=[po(0)], run=8 * 8 * 100, dec='spdif:data=0', ann=None, want=['Audio 0xabcde', 'Audio 0x123457', 'Audio 0xabcdd', 'Audio 0x123458', 'Audio 0xabcdc'], trim=8, loose=1,
