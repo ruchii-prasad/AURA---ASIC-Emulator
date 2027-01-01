@@ -1,5 +1,6 @@
 // AURA core: one execute stage, four thread states rotating in a ring.
-// R0 sends pc to memory, R1 receives the instruction, R2 executes, R3 closes the loop.
+// R3 sends pc to memory, R0 receives the word into a register, R1 decodes early (deadline sums, event choice), R2 executes.
+// A thread still has one instruction in flight and one slot every four clocks; only the work per stage has moved.
 // Sub-slot timing: pin writes land 0..3 clocks after the slot, pin reads come from a 4-sample
 // history, and WEV anchors T to the edge itself. All pin writes go through the timing overlay.
 // PADSYNC=1: the first synchroniser stage is outside, at the pads.
@@ -19,8 +20,13 @@ module aura_core #(parameter AW=9, GAP=1, PADSYNC=0, EXT=1) (
   always @(posedge clk) if (rst) now <= 0; else now <= now + 1'b1;
   reg [SW-1:0] r0,r1,r2,r3; reg [1:0] tid; reg [3:0] live; // tid = thread now in R2
   wire [1:0] tn = tid + 2'd1;   // thread now in R1; explicit 2-bit wrap (8*(tid+1) would widen)
-  wire [15:0] ird; reg [15:0] ir;
-  imem #(AW) im(clk, iwe, iwa, iwd, r0[SW-1 -: AW], ird);
+  wire [15:0] mq; reg [15:0] ird, ir;                       // memory output, then one register right behind it, then the execute stage
+  imem #(AW) im(clk, iwe, iwa, iwd, r3[SW-1 -: AW], mq);
+  always @(posedge clk) ird <= mq;
+  // R1: deadline of a WDL and the clocks still to go when it executes, one clock from now
+  wire [15:0] t1 = r1[SW-AW-1 -: 16], tg1 = t1 + {4'b0,ird[11:0]}, lf1 = tg1 - now - 1'b1;
+  reg [15:0] tgt; reg [1:0] lft; reg late, due;
+  always @(posedge clk) begin tgt <= tg1; lft <= lf1[1:0]; late <= lf1[15]; due <= lf1[15] || lf1[15:2]==0; end
   reg [11:0] pend [0:3]; reg [11:0] evp; reg [7:0] txq; reg txvq, rxrq; reg [15:0] hist [0:3]; reg [3:0] pinq;
   wire [AW-1:0] pc,npc; wire [15:0] t,nt; wire [7:0] x,osr,isr,nx,no,ni; wire [1:0] ph,nph;
   assign {pc,t,x,osr,isr,ph} = r2;
@@ -35,7 +41,7 @@ module aura_core #(parameter AW=9, GAP=1, PADSYNC=0, EXT=1) (
                                  : {rh[3][ridx],rh[2][ridx],rh[1][ridx],rh[0][ridx]};
   end
   assign age = eh[0]?2'd0 : eh[1]?2'd1 : eh[2]?2'd2 : eh[3]?2'd3 : 2'd0;
-  aura_exec #(.PW(AW),.PHASE(1),.GAP(GAP)) ex(.ir(ir),.pc(pc),.t(t),.x(x),.osr(osr),.isr(isr),.ph(ph),.now(now),
+  aura_exec #(.PW(AW),.PHASE(1),.GAP(GAP)) ex(.ir(ir),.pc(pc),.t(t),.tgt(tgt),.left(lft),.late(late),.due(due),.x(x),.osr(osr),.isr(isr),.ph(ph),.now(now),
     .pin(pinq),.evp(evp),.age(age),.txd(txq),.txv(txvq),.rxr(rxrq),
     .n_pc(npc),.n_t(nt),.n_x(nx),.n_osr(no),.n_isr(ni),.n_ph(nph),.po_m(pm),.oe_m(om),.po_v(pv),.oe_v(ov),
     .pop(pop),.push(push),.evclr(ec),.raise(rs));

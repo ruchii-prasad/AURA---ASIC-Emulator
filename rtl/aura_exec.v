@@ -5,6 +5,9 @@ module aura_exec #(parameter PW = 9, parameter PHASE = 0, parameter GAP = 0) (
   input  wire [15:0]   ir,      // instruction
   input  wire [PW-1:0] pc,
   input  wire [15:0]   t,       // deadline register
+  input  wire [15:0]   tgt,     // t + ir[11:0], summed one stage earlier
+  input  wire [1:0]    left,    // clocks still to go to tgt, valid when due and not late
+  input  wire          late, due, // deadline passed; deadline passed or inside this slot
   input  wire [7:0]    x, osr, isr,
   input  wire [1:0]    ph,      // sub-slot phase (PHASE=1 only)
   input  wire [15:0]   now,     // free-running clock count
@@ -25,11 +28,6 @@ module aura_exec #(parameter PW = 9, parameter PHASE = 0, parameter GAP = 0) (
   localparam SETP=0, OUT=1, IN=2, WDL=3, WEV=4, LDX=5, DJNZ=6, JMP=7,
              JPIN=8, PULL=9, PUSH=10, RAISE=11, CLR=12;
   wire [3:0]  op     = ir[15:12];
-  wire [15:0] target = t + {4'b0, ir[11:0]};
-  wire [15:0] left   = target - now;            // clocks still to go
-  wire        late   = left[15];
-  // PHASE=0: pass once now >= target. PHASE=1: pass if due within this slot.
-  wire        due    = PHASE ? (late || left[15:2] == 0) : (late || left == 0);
   wire        obit   = ir[2] ? osr[7] : osr[0]; // MSB or LSB first
   wire [15:0] edge_t = PHASE ? now - {14'b0, age} : now;
   wire [15:0] gap    = edge_t - t;               // edge time minus last deadline
@@ -47,8 +45,8 @@ module aura_exec #(parameter PW = 9, parameter PHASE = 0, parameter GAP = 0) (
       end
       IN:   n_isr = ir[2] ? {isr[6:0],pin[ir[1:0]]} : {pin[ir[1:0]],isr[7:1]};
       WDL:  if (due) begin
-              n_t = target;
-              n_ph = (PHASE && !late) ? left[1:0] : 2'd0;
+              n_t = tgt;
+              n_ph = (PHASE && !late) ? left : 2'd0;
             end else n_pc = pc;
       WEV:  if (evp[ir[3:0]]) begin
               evclr = 12'b1 << ir[3:0];
