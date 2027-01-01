@@ -297,7 +297,7 @@
   "result": "PASS"
  },
  "WS2812": {
-  "words": 11,
+  "words": 17,
   "checks": {
    "all_sent": {
     "ok": true
@@ -306,24 +306,23 @@
     "ok": true
    },
    "limit pulses": {
-    "ok": false,
+    "ok": true,
     "seen": {
      "high": [
-      283,
-      633
+      350,
+      750
      ],
      "low": [
-      617,
-      1167
+      583,
+      983
      ]
-    },
-    "why": "low 1167 ns"
+    }
    },
    "sigrok": {
-    "ok": false,
+    "ok": true,
     "seen": [
      "#341256",
-     "#00fe80"
+     "#00ff80"
     ]
    }
   },
@@ -331,9 +330,9 @@
    "sigrok",
    "second_decoder"
   ],
-  "pass": false,
-  "known": "low time at byte ends is over 1000 ns and sigrok misreads a bit; fix proposed, not applied",
-  "result": "KNOWN FAIL"
+  "pass": true,
+  "known": null,
+  "result": "PASS"
  },
  "S/PDIF 48 kHz": {
   "words": 19,

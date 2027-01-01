@@ -344,7 +344,7 @@
   "i2c_write": 69,
   "i2c_target": 65,
   "onewire": 36,
-  "ws2812": 11,
+  "ws2812": 17,
   "swd_id": 91,
   "can_stream": 14,
   "nec": 16,
