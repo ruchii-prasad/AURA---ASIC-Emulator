@@ -36,6 +36,20 @@ These are established protocols, not new ones. The point is that five different 
 
 Numbers 16 to 20 are **one program** (`line`, 9 words at its shortest) fed with ready-made symbols. They show the timing, not five separate programs. Digital levels only: no radio, no USB transceiver, no charger coil.
 
+## Fourth set: seven more, firmware only
+
+Written on 1 January 2027 in [`host/protocols4.py`](../host/protocols4.py), tested in [`tb/test_protocols4.py`](../tb/test_protocols4.py). They pass on the frozen RTL and on V2. Checks 1, 2 and 4 below; not yet run through the whole chip or on a board.
+
+| # | Protocol | Mechanism | Checked by |
+|---|---|---|---|
+| 21 | RC5 infrared | Carrier bursts in units, Manchester code from the computer | sigrok |
+| 22 | RC6 infrared | Same program, other unit | sigrok |
+| 23 | Microwire EEPROM 93C46, reading | 9-bit command, then the wire direction of interest changes | sigrok, own EEPROM model |
+| 24 | Modbus RTU on RS-485 | **Switches the line driver** around the request; a second thread receives the answer | sigrok, own device model |
+| 25 | Maple Bus (Dreamcast), sending, 1.9 Mbit/s | **The two wires take turns as clock and data** | sigrok |
+| 26 | PT2262 remote control | Three-valued bits on the line program | sigrok |
+| 27 | DShot600 motor control | Pulse width, 16 bits across two bytes without a step | Own receiver only |
+
 ## Checks for each protocol
 
 1. **Decode:** sigrok finds exactly the bytes that were sent.

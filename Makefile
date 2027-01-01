@@ -49,3 +49,4 @@ protocols:         ## twenty added protocols, read by sigrok's decoders, about 7
 	scripts/run.py core test_protocols -s icarus -t protocols
 	scripts/run.py core test_protocols2 -s icarus -t protocols2
 	scripts/run.py chip test_protocols_chip -s icarus -t protocols_chip
+	scripts/run.py core test_protocols4 -s icarus -t protocols4
