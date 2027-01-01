@@ -1,0 +1,32 @@
+{
+ "c1_gap_free_bytes_of_40": {
+  "SCK clk/8, 8 clocks per bit": 40,
+  "SCK clk/8, 12 clocks per bit": 40,
+  "SCK clk/8, 16 clocks per bit": 40,
+  "SCK clk/8, 20 clocks per bit": 40,
+  "SCK clk/10, 8 clocks per bit": 8,
+  "SCK clk/10, 12 clocks per bit": 40,
+  "SCK clk/10, 16 clocks per bit": 40,
+  "SCK clk/10, 20 clocks per bit": 40
+ },
+ "c2_host_receive": {
+  "clk/8": {
+   "bytes": 160,
+   "clocks_per_byte": 99.0
+  },
+  "clk/10": {
+   "bytes": 160,
+   "clocks_per_byte": 123.8
+  }
+ },
+ "c3_host_send": {
+  "clk/8": {
+   "clocks_per_byte": 68.1,
+   "dropped": 0
+  },
+  "clk/10": {
+   "clocks_per_byte": 85.1,
+   "dropped": 0
+  }
+ }
+}
