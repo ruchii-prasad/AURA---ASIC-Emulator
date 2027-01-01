@@ -86,10 +86,14 @@ def campaign(run, session, o, progress=print):
     progress("baseline again"); R["baseline_after"] = yield from session.baseline(o.baseline, "baseline_after"); yield from session.quiet(); run.save(recoveries=session.recoveries, transactions=session.transactions)
 
 # ---------------------------------------------------------------- logic analyser
-def record(board, session, path, channels, edge, delay, o):
+def record(board, session, path, channels, edge, delay, o, window=0, seed=None):
     """Repeats one setting while sigrok-cli records."""
     c = ["sigrok-cli", "-d", o.sigrok_driver, "--config", f"samplerate={o.rate}", "--samples", str(o.samples), "-C", ",".join(channels), "-o", str(path)]; p = subprocess.Popen(c, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); end = time.time() + o.capture_timeout
-    def one(): yield F.profile(1, delay); yield F.experiment(edge); return (yield from session.once())
+    def one():
+        yield F.profile(1, delay, window)
+        if seed is not None: yield F.experiment(None, True); yield F.seed(seed)
+        else: yield F.experiment(edge)
+        return (yield from session.once())
     while p.poll() is None:
         if time.time() > end: p.kill(); p.wait(); raise RuntimeError("the logic analyser did not finish. Unplug it, plug it in, try again")
         board.run(one())
@@ -100,10 +104,17 @@ def physical(board, session, run, o, progress=print):
     if len(names) != len(want): raise SystemExit(f"--channels needs {len(want)} names for {', '.join(want)}")
     E_ = {x["edge"]["index"]: x for x in run.res["edges"]}; rise = [i for i, x in E_.items() if x["edge"]["direction"] == "rising" and (x["limit_clocks"] or 0) >= 2]; fall = [i for i, x in E_.items() if x["edge"]["direction"] == "falling" and (x["limit_clocks"] or 0) >= 2]
     jobs = [(e, d) for g in (rise[:2], fall[:2]) for e in g for d in sorted({2, max(2, min(E_[e]["limit_clocks"], E_[e]["edge"]["nominal_clocks"] - 1))})]; (run.dir / "recordings").mkdir(exist_ok=True)
-    ref = run.dir / "recordings" / "no_delay.sr"; progress("analyser: no delay"); record(board, session, ref, names, None, 0, o); a = P.Trace.sigrok(ref, ch); base = session.t.setups(a)
+    ref = run.dir / "recordings" / "no_delay.sr"; progress("analyser: no delay"); record(board, session, ref, names, None, 0, o); a = P.Trace.sigrok(ref, ch); base_setups = session.t.setups(a)
     for e, d in jobs:
         f = run.dir / "recordings" / f"edge{e:02}_delay{d}.sr"; progress(f"analyser: edge {e}, {d} clocks"); record(board, session, f, names, e, d, o); t = P.Trace.sigrok(f, ch)
-        run.res["physical"].append(P.shift(base, session.t.setups(t), e, d, session.t.clk, t.rate, o.instrument, [ref.name, f.name])); run.save()
+        run.res["physical"].append(P.shift(base_setups, session.t.setups(t), e, d, session.t.clk, t.rate, o.instrument, [ref.name, f.name])); run.save()
+    run.res["physical_replay"] = []; w = 7; base = min([x["limit_clocks"] for x in E_.values() if x["limit_clocks"] is not None] + [x["edge"]["nominal_clocks"] for x in E_.values()]) - 1 - w
+    if base < 0: progress("no replay recording: the limits are too small for seeded delays that all pass"); return
+    for seed in (1, 2):                                          # delays that all pass: a failing transaction cannot be read bit by bit
+        q = F.random_delays(seed, session.t.draws, base, w); R = []; N = []
+        for k in "ab":
+            f = run.dir / "recordings" / f"seed{seed}_{k}.sr"; progress(f"analyser: seed {seed}, recording {k}"); record(board, session, f, names, None, base, o, w, seed); R.append(session.t.setups(P.Trace.sigrok(f, ch))); N.append(f.name)
+        run.res["physical_replay"].append(dict(seed=seed, base_clocks=base, window_clocks=w, recordings=N, instrument=o.instrument, edges=P.sequence(base_setups, *R, q, sorted(E_), session.t.clk, a.rate))); run.save()
 
 # ---------------------------------------------------------------- command line
 def span(t):

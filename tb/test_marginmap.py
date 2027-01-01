@@ -101,15 +101,21 @@ def sr(path, samples, rate):
 async def g7_instrument_side(dut):
     """Recordings of the simulated pads, sampled at 24 MHz like the real analyser, give back the injected delay without being told."""
     t = i2c(); ee = Link(5, 2, 2); c = await bring(dut, t, ee); s = E.Session(t); await run(c, s.start()); OUT.mkdir(parents=True, exist_ok=True); tr = {}
-    async def take(edge, d):
+    async def take(edge, d, seed=None, w=0, tag=""):
         L = []; f = lambda b: L.append(b.pin & 3); c.dev.append(f)
-        for _ in range(12): await c.xfer(F.profile(1, d)); await c.xfer(F.experiment(edge)); await run(c, s.once()); await c.step(random.Random(len(L)).randrange(40))
-        c.dev.remove(f); p = OUT / f"e{edge}_{d}.sr"; sr(p, [L[int(i * CLK / 24e6)] for i in range(int(len(L) * 24e6 / CLK))], 24e6); return p
+        for _ in range(12):
+            await c.xfer(F.profile(1, d, w)); await c.xfer(F.experiment(edge, seed is not None))
+            if seed is not None: await c.xfer(F.seed(seed))
+            await run(c, s.once()); await c.step(random.Random(len(L)).randrange(40))
+        c.dev.remove(f); p = OUT / f"e{edge}_{d}{tag}.sr"; sr(p, [L[int(i * CLK / 24e6)] for i in range(int(len(L) * 24e6 / CLK))], 24e6); return p
     ch = {"SCL": 0, "SDA": 1}; a = P.Trace.sigrok(await take(None, 0), ch); ref = t.setups(a); mv = {e["index"] for e in t.edges() if e["moves"]}; assert set(ref) >= mv and a.rate == 24e6, (sorted(ref), sorted(mv)); R = []
     for e, d in ((0, 3), (1, 6), (10, 7)):
         if e not in mv: e = min(mv)
         x = P.shift(ref, t.setups(P.Trace.sigrok(await take(e, d), ch)), e, d, CLK, 24e6, "simulated pads, 24 MHz"); assert x["agrees"], x; R.append((x["injected_ns"], x["measured_shift_ns"]))
-    bad = P.shift(ref, t.setups(P.Trace.sigrok(OUT / f"e{e}_{d}.sr", ch)), e, d - 2, CLK, 24e6, "x"); assert not bad["agrees"]; note("g7_injected_and_measured_ns", R)
+    bad = P.shift(ref, t.setups(P.Trace.sigrok(OUT / f"e{e}_{d}.sr", ch)), e, d - 2, CLK, 24e6, "x"); assert not bad["agrees"]
+    A, B = [t.setups(P.Trace.sigrok(await take(None, 0, 2, 7, g), ch)) for g in "ab"]; q = F.random_delays(2, t.draws, 0, 7); Q = P.sequence(ref, A, B, q, sorted(mv), CLK, 24e6); assert all(x["agrees"] for x in Q) and len(Q) == len(mv) and len({x["injected_clocks"] for x in Q}) > 3, Q
+    wrong = P.sequence(ref, A, B, F.random_delays(3, t.draws, 0, 7), sorted(mv), CLK, 24e6); assert not all(x["agrees"] for x in wrong)          # another seed is noticed
+    note("g7_replay_edges", len(Q)); note("g7_injected_and_measured_ns", R)
 @cocotb.test()
 async def g8_campaign_and_report(dut):
     """The whole campaign as the command line runs it, then the report."""

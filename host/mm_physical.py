@@ -17,8 +17,9 @@ class Trace:
     def _level(s, name, i): return s.d[i] >> s.ch[name] & 1
 
     def i2c(s, first, last):
-        """Host bits of every complete transaction: bytes of 9 clocks after a start (`first`), then a repeated start and `last` bits. -> edge -> [setup in samples]"""
-        ev = sorted([(t, "C", v) for t, v in s.edges("SCL")] + [(t, "D", v) for t, v in s.edges("SDA")]); out = {}; scl = s._level("SCL", 0); want = [sum(first), last]; seg = None; got = {}
+        """Host bits of every complete transaction: bytes of 9 clocks after a start (`first`), then a repeated start and `last` bits. -> edge -> [setup in samples]
+        Both lines in one sample: data counts as first when the clock rises. Dropping such readings would make short setups look longer than they are."""
+        ev = sorted([(t, "C", v) for t, v in s.edges("SCL")] + [(t, "D", v) for t, v in s.edges("SDA")], key=lambda e: (e[0], {("C", 0): 0, ("C", 1): 2}.get(e[1:], 1))); out = {}; scl = s._level("SCL", 0); want = [sum(first), last]; seg = None; got = {}
         for t, k, v in ev:
             if k == "D" and scl:
                 if v == 0:                                        # start
@@ -65,3 +66,11 @@ def shift(reference, delayed, edge, injected_clocks, clk_hz, rate, instrument, f
     return dict(edge=edge, injected_clocks=injected_clocks, injected_ns=round(inj, 2), measured_shift_ns=round(m, 2), standard_error_ns=round(err, 2), setup_before_ns=round(a * ns, 1),
                 setup_after_ns=round(b * ns, 1), readings=[len(reference[edge]), len(delayed[edge])], largest_shift_of_other_edges_ns=round(max(map(abs, others), default=0), 2),
                 sample_ns=round(ns, 2), agrees=abs(m - inj) <= ns and max(map(abs, others), default=0) <= ns, rule="within one sample, and no other edge moves by more than one sample", instrument=instrument, recordings=files or [])
+
+def sequence(reference, first, second, delays, edges, clk_hz, rate):
+    """One seed recorded twice: every edge has its own delay at the same time. -> per edge the injected and the two measured movements."""
+    ns = 1e9 / rate; out = []
+    for e in edges:
+        m = [(stats(reference[e])[0] - stats(r[e])[0]) * ns if e in reference and e in r else None for r in (first, second)]; inj = delays[e] * 1e9 / clk_hz
+        out.append(dict(edge=e, injected_clocks=delays[e], injected_ns=round(inj, 2), measured_ns=[None if x is None else round(x, 2) for x in m], agrees=all(x is not None and abs(x - inj) <= ns for x in m)))
+    return out
