@@ -2,7 +2,7 @@
 
 How late may each signal edge be before a real device fails? AURA talks to the device with an unchanged program, delays one chosen edge, and looks for the delay at which the answer goes wrong.
 
-> **Status, 1 January 2027: tested in simulation only.** No external device has been measured yet. A model with known limits shows that the method finds them. It says nothing about real parts.
+> **Status, 1 January 2027:** one real EEPROM module measured on the FPGA, at one pull-up value. Data in `evidence/margin_map`. Everything else here is simulation.
 
 ## One command
 
@@ -79,13 +79,15 @@ With both lines weak the clock is late as well, so the two effects cancel for ri
 
 ## Acceptance
 
-| Criterion | Simulation | Hardware |
+| Criterion | Simulation | Hardware, one AT24C256 module, 10 kOhm |
 |---|---|---|
-| Baseline works reliably | Passed | 1,000 of 1,000, before and after: **open** |
-| Injected delay confirmed by the analyser | Method gives the injected value back, 24 MHz sampling of simulated pads | Every check within one sample, no other edge moves: **open** |
-| Limits repeat | 0 clocks between rounds | At most 1 clock between three rounds: **open** |
-| Replay gives the same timing | 19 edges compared at the pads, all equal | Same seed recorded twice by the analyser: **open** |
+| Baseline works reliably | Passed | 1,000 of 1,000 before and after |
+| Injected delay confirmed by the analyser | Method gives the injected value back | 8 of 8 within one sample (41.7 ns), largest difference 5.2 ns. No other edge moved by more than 15 ns |
+| Limits repeat | 0 clocks between rounds | 0 clocks between three rounds, 17 edges |
+| Replay gives the same timing | 19 edges compared at the pads, all equal | Two seeds, each recorded twice, 17 edges each: all within one sample of the injected delay, the two recordings within 5.7 ns of each other |
 | Evidence is labelled | Tested | Tested |
+
+The limits (rising 12 clocks, falling 17) also predict which of the 50 random seeds fail: 50 of 50 right.
 
 ## Tests
 

@@ -1,0 +1,3921 @@
+{
+ "schema": "aura-margin-map/1",
+ "evidence": "hardware",
+ "created": "2027-01-01T20:18:46+05:30",
+ "device": "AT24C256 no. 1",
+ "notes": "3.3 V, module pull-ups 10k, no analyser",
+ "bitstream": {
+  "file": "aura_v2.fs",
+  "sha256": "3792f68951a905aaf44d0bc9302c50f49b9e3be4529fdffa92ac50046b5603e5"
+ },
+ "tools": {
+  "commit": null,
+  "files_sha256": "191607356b4223496a25438b21429d38f075912073c63c11c1157977ec6c1ae1"
+ },
+ "config": {
+  "target": "i2c-eeprom",
+  "protocol": "I2C controller",
+  "options": {
+   "dev": 160,
+   "mem": 4660,
+   "value": 90,
+   "address_bytes": 2,
+   "khz": 400
+  },
+  "clk_hz": 27000000.0,
+  "pads": {
+   "0.0": "uio0",
+   "0.1": "uio1"
+  },
+  "stimulus": [
+   160,
+   18,
+   52,
+   161
+  ],
+  "program_sha256": "4894bf54e2d33970a208c8928048ff698b93c2eb7b1caebc7194ffce8f178b57",
+  "quarter_bit_clocks": 17
+ },
+ "answer_learned": false,
+ "spec": {
+  "device": "AT24C256C",
+  "source": "Atmel-8568F-SEEPROM-AT24C256C-Datasheet, 01/2015, AC characteristics (read through components101.com, not from the maker's site)",
+  "conditions": "-40 to +85 C, CL = 100 pF, pull-up 10 kOhm at 1.7 V and 1.3 kOhm at 2.5 V and 5.5 V, input rise and fall times up to 50 ns, timing reference 0.5 VCC",
+  "parameters": {
+   "tSU.DAT": {
+    "meaning": "data setup before SCL rises",
+    "min_ns": 100
+   }
+  },
+  "verified_for_this_device": false,
+  "note": "Set verified_for_this_device only after reading the marking on the chip and the maker's own datasheet for that exact part."
+ },
+ "settings": {
+  "rounds": 3,
+  "tries": 10,
+  "confirm": 20,
+  "baseline": 1000,
+  "stress": 50,
+  "stress_repeats": 3
+ },
+ "status": "complete",
+ "baseline": {
+  "kind": "baseline",
+  "seq": 1,
+  "edge": null,
+  "injected_clocks": 0,
+  "window_clocks": 0,
+  "seed": null,
+  "tries": 1000,
+  "fails": 0,
+  "reasons": {},
+  "recovery": 0,
+  "conflict": 0
+ },
+ "edges": [
+  {
+   "edge": {
+    "index": 0,
+    "label": "device address, bit 7",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 0,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 0,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 0,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 12,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 1,
+    "label": "device address, bit 6",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 1,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 1,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 1,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 17,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 2,
+    "label": "device address, bit 5",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 2,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 2,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 2,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 12,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 3,
+    "label": "device address, bit 4",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 3,
+     "passes": 60,
+     "open": true,
+     "fails_all_from": null,
+     "conflict": false
+    },
+    {
+     "edge": 3,
+     "passes": 60,
+     "open": true,
+     "fails_all_from": null,
+     "conflict": false
+    },
+    {
+     "edge": 3,
+     "passes": 60,
+     "open": true,
+     "fails_all_from": null,
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 60,
+   "spread_clocks": 0,
+   "open": true,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 11,
+    "label": "memory address, high, bit 4",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 11,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 11,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 11,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 12,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 12,
+    "label": "memory address, high, bit 3",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 12,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 12,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 12,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 17,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 14,
+    "label": "memory address, high, bit 1",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 14,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 14,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 14,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 12,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 15,
+    "label": "memory address, high, bit 0",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 15,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 15,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 15,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 17,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 16,
+    "label": "memory address, low, bit 7",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 16,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 16,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 16,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 17,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 18,
+    "label": "memory address, low, bit 5",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 18,
+     "passes": 10,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "9": [
+       0,
+       20
+      ],
+      "10": [
+       0,
+       20
+      ],
+      "11": [
+       1,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 18,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 18,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 10,
+   "spread_clocks": 2,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 20,
+    "label": "memory address, low, bit 3",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 20,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 20,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 20,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 17,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 21,
+    "label": "memory address, low, bit 2",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 21,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 21,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 21,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 12,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 22,
+    "label": "memory address, low, bit 1",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 22,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 22,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 22,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 17,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 24,
+    "label": "device address, read, bit 7",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 24,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 24,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 24,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 12,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 25,
+    "label": "device address, read, bit 6",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 25,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 25,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 25,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 17,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 26,
+    "label": "device address, read, bit 5",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 26,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 26,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 26,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 12,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 27,
+    "label": "device address, read, bit 4",
+    "bit": 0,
+    "direction": "falling",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 27,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 27,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 27,
+     "passes": 17,
+     "open": false,
+     "fails_all_from": 18,
+     "curve": {
+      "16": [
+       0,
+       20
+      ],
+      "17": [
+       0,
+       20
+      ],
+      "18": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 17,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  },
+  {
+   "edge": {
+    "index": 31,
+    "label": "device address, read, bit 0",
+    "bit": 1,
+    "direction": "rising",
+    "moves": true,
+    "nominal_clocks": 13,
+    "reference": "SCL released by AURA"
+   },
+   "rounds": [
+    {
+     "edge": 31,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 31,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    },
+    {
+     "edge": 31,
+     "passes": 12,
+     "open": false,
+     "fails_all_from": 13,
+     "curve": {
+      "11": [
+       0,
+       20
+      ],
+      "12": [
+       0,
+       20
+      ],
+      "13": [
+       20,
+       20
+      ]
+     },
+     "conflict": false
+    }
+   ],
+   "limit_clocks": 12,
+   "spread_clocks": 0,
+   "open": false,
+   "conflict": false
+  }
+ ],
+ "stress": [
+  {
+   "kind": "stress",
+   "seq": 517,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 1,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    4,
+    7,
+    4,
+    9,
+    11,
+    11,
+    8,
+    4,
+    9,
+    6,
+    8,
+    11,
+    9,
+    8,
+    6,
+    6,
+    4,
+    10,
+    11,
+    10,
+    6,
+    11,
+    7,
+    8,
+    10,
+    9,
+    7,
+    10,
+    10,
+    10,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 518,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 2,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    4,
+    8,
+    4,
+    4,
+    5,
+    11,
+    6,
+    8,
+    8,
+    8,
+    9,
+    7,
+    9,
+    7,
+    10,
+    9,
+    6,
+    4,
+    8,
+    5,
+    5,
+    10,
+    8,
+    10,
+    11,
+    4,
+    8,
+    4,
+    10,
+    4,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 519,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 3,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    4,
+    11,
+    5,
+    9,
+    9,
+    5,
+    7,
+    4,
+    11,
+    11,
+    9,
+    11,
+    7,
+    11,
+    4,
+    5,
+    10,
+    4,
+    11,
+    7,
+    7,
+    6,
+    9,
+    4,
+    9,
+    8,
+    5,
+    8,
+    8,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 520,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 4,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    8,
+    8,
+    11,
+    4,
+    7,
+    8,
+    10,
+    7,
+    6,
+    4,
+    10,
+    7,
+    7,
+    7,
+    9,
+    11,
+    9,
+    5,
+    11,
+    8,
+    6,
+    11,
+    4,
+    5,
+    10,
+    8,
+    10,
+    7,
+    5,
+    8,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 521,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 5,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    8,
+    11,
+    10,
+    9,
+    11,
+    6,
+    11,
+    11,
+    5,
+    7,
+    10,
+    11,
+    9,
+    11,
+    7,
+    7,
+    5,
+    5,
+    8,
+    10,
+    4,
+    7,
+    5,
+    11,
+    8,
+    4,
+    7,
+    11,
+    7,
+    11,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 522,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 6,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    8,
+    4,
+    10,
+    4,
+    5,
+    6,
+    5,
+    7,
+    4,
+    9,
+    11,
+    7,
+    9,
+    4,
+    11,
+    8,
+    7,
+    11,
+    11,
+    5,
+    7,
+    6,
+    10,
+    9,
+    9,
+    9,
+    8,
+    5,
+    7,
+    5,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 523,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 7,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    8,
+    7,
+    11,
+    9,
+    9,
+    8,
+    4,
+    11,
+    7,
+    10,
+    11,
+    11,
+    7,
+    8,
+    5,
+    4,
+    11,
+    11,
+    8,
+    7,
+    5,
+    10,
+    11,
+    7,
+    11,
+    5,
+    5,
+    9,
+    5,
+    6,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 524,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 8,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    4,
+    10,
+    7,
+    7,
+    7,
+    9,
+    11,
+    9,
+    5,
+    11,
+    8,
+    6,
+    11,
+    4,
+    5,
+    10,
+    8,
+    10,
+    7,
+    5,
+    8,
+    6,
+    4,
+    11,
+    5,
+    4,
+    8,
+    6,
+    4,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 525,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 9,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    4,
+    9,
+    6,
+    10,
+    11,
+    7,
+    10,
+    5,
+    6,
+    8,
+    8,
+    10,
+    5,
+    8,
+    11,
+    6,
+    4,
+    10,
+    4,
+    7,
+    10,
+    10,
+    5,
+    5,
+    7,
+    8,
+    5,
+    10,
+    6,
+    4,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 526,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 10,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    4,
+    6,
+    6,
+    7,
+    5,
+    7,
+    4,
+    9,
+    7,
+    6,
+    9,
+    6,
+    5,
+    7,
+    7,
+    9,
+    6,
+    4,
+    7,
+    8,
+    9,
+    11,
+    10,
+    7,
+    6,
+    5,
+    10,
+    4,
+    6,
+    10,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 527,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 11,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    4,
+    5,
+    7,
+    10,
+    9,
+    9,
+    5,
+    5,
+    4,
+    5,
+    9,
+    10,
+    11,
+    11,
+    9,
+    5,
+    10,
+    4,
+    4,
+    10,
+    11,
+    7,
+    11,
+    9,
+    4,
+    9,
+    7,
+    8,
+    4,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 528,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 12,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    8,
+    6,
+    9,
+    7,
+    7,
+    4,
+    8,
+    6,
+    9,
+    10,
+    10,
+    6,
+    11,
+    7,
+    4,
+    11,
+    9,
+    5,
+    4,
+    5,
+    10,
+    10,
+    6,
+    8,
+    7,
+    9,
+    8,
+    7,
+    9,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 529,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 13,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    8,
+    5,
+    8,
+    10,
+    11,
+    10,
+    9,
+    10,
+    10,
+    9,
+    10,
+    10,
+    5,
+    11,
+    10,
+    7,
+    5,
+    5,
+    7,
+    7,
+    8,
+    6,
+    7,
+    6,
+    5,
+    5,
+    5,
+    11,
+    11,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 530,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 14,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    8,
+    10,
+    8,
+    7,
+    5,
+    10,
+    7,
+    6,
+    11,
+    7,
+    11,
+    6,
+    5,
+    4,
+    6,
+    8,
+    7,
+    11,
+    4,
+    8,
+    11,
+    7,
+    8,
+    4,
+    4,
+    8,
+    10,
+    5,
+    11,
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 531,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 15,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    8,
+    9,
+    9,
+    10,
+    9,
+    4,
+    6,
+    10,
+    8,
+    4,
+    11,
+    10,
+    11,
+    8,
+    8,
+    4,
+    11,
+    11,
+    7,
+    10,
+    9,
+    11,
+    9,
+    10,
+    6,
+    4,
+    7,
+    9,
+    9,
+    8,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 532,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 16,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    5,
+    4,
+    6,
+    5,
+    10,
+    9,
+    7,
+    9,
+    6,
+    6,
+    11,
+    7,
+    11,
+    10,
+    4,
+    4,
+    4,
+    6,
+    8,
+    11,
+    6,
+    5,
+    10,
+    7,
+    6,
+    7,
+    6,
+    11,
+    4,
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 533,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 17,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    5,
+    7,
+    7,
+    8,
+    6,
+    7,
+    6,
+    5,
+    5,
+    5,
+    11,
+    11,
+    5,
+    6,
+    10,
+    8,
+    8,
+    6,
+    11,
+    9,
+    4,
+    9,
+    11,
+    9,
+    4,
+    11,
+    11,
+    7,
+    6,
+    8,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 534,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 18,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    5,
+    8,
+    7,
+    5,
+    8,
+    7,
+    8,
+    9,
+    4,
+    11,
+    10,
+    7,
+    5,
+    9,
+    6,
+    7,
+    10,
+    8,
+    8,
+    6,
+    7,
+    8,
+    4,
+    11,
+    5,
+    6,
+    4,
+    9,
+    6,
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 535,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 19,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    5,
+    11,
+    6,
+    8,
+    4,
+    9,
+    9,
+    5,
+    7,
+    8,
+    10,
+    11,
+    11,
+    5,
+    8,
+    11,
+    6,
+    8,
+    11,
+    4,
+    5,
+    4,
+    5,
+    5,
+    7,
+    10,
+    9,
+    5,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 536,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 20,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    9,
+    8,
+    8,
+    5,
+    10,
+    4,
+    4,
+    6,
+    10,
+    7,
+    9,
+    7,
+    11,
+    9,
+    5,
+    5,
+    5,
+    9,
+    11,
+    11,
+    4,
+    9,
+    8,
+    4,
+    4,
+    10,
+    6,
+    10,
+    9,
+    10,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 537,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 21,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    9,
+    11,
+    9,
+    8,
+    6,
+    10,
+    5,
+    10,
+    9,
+    4,
+    9,
+    11,
+    5,
+    5,
+    11,
+    9,
+    9,
+    9,
+    8,
+    9,
+    6,
+    5,
+    9,
+    10,
+    6,
+    6,
+    11,
+    6,
+    11,
+    9,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 538,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 22,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    9,
+    4,
+    9,
+    5,
+    8,
+    10,
+    11,
+    6,
+    8,
+    10,
+    8,
+    7,
+    5,
+    10,
+    7,
+    6,
+    11,
+    7,
+    11,
+    6,
+    5,
+    4,
+    6,
+    8,
+    7,
+    11,
+    4,
+    8,
+    11,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 539,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 23,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    9,
+    7,
+    8,
+    8,
+    4,
+    4,
+    10,
+    10,
+    11,
+    9,
+    8,
+    11,
+    11,
+    6,
+    9,
+    10,
+    7,
+    7,
+    8,
+    4,
+    7,
+    8,
+    7,
+    6,
+    5,
+    7,
+    9,
+    4,
+    9,
+    4,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 540,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 24,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    5,
+    10,
+    4,
+    6,
+    10,
+    5,
+    5,
+    8,
+    9,
+    8,
+    11,
+    6,
+    7,
+    10,
+    9,
+    4,
+    4,
+    6,
+    7,
+    6,
+    10,
+    4,
+    8,
+    10,
+    11,
+    6,
+    4,
+    11,
+    8,
+    5,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 541,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 25,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    5,
+    9,
+    5,
+    11,
+    6,
+    11,
+    4,
+    4,
+    10,
+    11,
+    11,
+    10,
+    9,
+    6,
+    7,
+    8,
+    8,
+    6,
+    4,
+    4,
+    8,
+    8,
+    9,
+    4,
+    9,
+    10,
+    9,
+    7,
+    10,
+    6,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 542,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 26,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    5,
+    6,
+    5,
+    6,
+    8,
+    11,
+    10,
+    8,
+    11,
+    5,
+    10,
+    6,
+    9,
+    9,
+    11,
+    7,
+    10,
+    8,
+    7,
+    11,
+    11,
+    9,
+    6,
+    6,
+    8,
+    7,
+    6,
+    9,
+    10,
+    8,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 543,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 27,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    5,
+    5,
+    4,
+    11,
+    4,
+    5,
+    11,
+    4,
+    8,
+    6,
+    10,
+    10,
+    7,
+    5,
+    5,
+    11,
+    6,
+    8,
+    4,
+    9,
+    9,
+    5,
+    7,
+    8,
+    10,
+    11,
+    11,
+    5,
+    8,
+    11,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 544,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 28,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    9,
+    6,
+    10,
+    6,
+    10,
+    8,
+    6,
+    7,
+    5,
+    9,
+    9,
+    6,
+    7,
+    9,
+    8,
+    5,
+    5,
+    9,
+    4,
+    6,
+    8,
+    8,
+    10,
+    9,
+    9,
+    11,
+    4,
+    10,
+    5,
+    4,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 545,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 29,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    9,
+    5,
+    11,
+    11,
+    6,
+    6,
+    7,
+    11,
+    6,
+    10,
+    9,
+    10,
+    9,
+    5,
+    6,
+    9,
+    9,
+    9,
+    7,
+    4,
+    10,
+    4,
+    11,
+    7,
+    11,
+    7,
+    9,
+    6,
+    7,
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 546,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 30,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    9,
+    10,
+    11,
+    6,
+    8,
+    6,
+    9,
+    7,
+    7,
+    4,
+    8,
+    6,
+    9,
+    10,
+    10,
+    6,
+    11,
+    7,
+    4,
+    11,
+    9,
+    5,
+    4,
+    5,
+    10,
+    10,
+    6,
+    8,
+    7,
+    9,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 547,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 31,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    9,
+    9,
+    10,
+    11,
+    4,
+    8,
+    8,
+    11,
+    4,
+    7,
+    8,
+    10,
+    7,
+    6,
+    4,
+    10,
+    7,
+    7,
+    7,
+    9,
+    11,
+    9,
+    5,
+    11,
+    8,
+    6,
+    11,
+    4,
+    5,
+    10,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 548,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 32,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    4,
+    4,
+    9,
+    5,
+    7,
+    7,
+    7,
+    7,
+    10,
+    7,
+    5,
+    6,
+    7,
+    10,
+    11,
+    8,
+    11,
+    4,
+    6,
+    8,
+    9,
+    6,
+    11,
+    8,
+    4,
+    6,
+    11,
+    4,
+    10,
+    11,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 549,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 33,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    4,
+    7,
+    8,
+    8,
+    11,
+    9,
+    6,
+    11,
+    9,
+    4,
+    5,
+    10,
+    9,
+    6,
+    5,
+    4,
+    7,
+    4,
+    5,
+    10,
+    11,
+    10,
+    10,
+    6,
+    6,
+    10,
+    6,
+    8,
+    8,
+    8,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 550,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 34,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    4,
+    8,
+    8,
+    5,
+    5,
+    9,
+    8,
+    7,
+    8,
+    10,
+    4,
+    6,
+    9,
+    9,
+    9,
+    11,
+    5,
+    10,
+    6,
+    5,
+    8,
+    11,
+    5,
+    4,
+    7,
+    7,
+    9,
+    6,
+    8,
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 551,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 35,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    4,
+    11,
+    9,
+    8,
+    9,
+    7,
+    9,
+    11,
+    11,
+    9,
+    4,
+    10,
+    7,
+    5,
+    7,
+    7,
+    9,
+    10,
+    5,
+    7,
+    10,
+    7,
+    4,
+    10,
+    5,
+    11,
+    4,
+    10,
+    10,
+    5,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 552,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 36,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    8,
+    8,
+    7,
+    5,
+    7,
+    10,
+    4,
+    8,
+    6,
+    6,
+    7,
+    6,
+    7,
+    9,
+    10,
+    9,
+    10,
+    11,
+    5,
+    8,
+    11,
+    10,
+    9,
+    11,
+    6,
+    11,
+    11,
+    5,
+    7,
+    10,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 553,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 37,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    8,
+    11,
+    6,
+    8,
+    11,
+    4,
+    5,
+    4,
+    5,
+    5,
+    7,
+    10,
+    9,
+    5,
+    4,
+    5,
+    6,
+    11,
+    6,
+    10,
+    9,
+    6,
+    8,
+    5,
+    4,
+    7,
+    6,
+    9,
+    5,
+    9,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 554,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 38,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    8,
+    4,
+    6,
+    5,
+    5,
+    4,
+    11,
+    8,
+    4,
+    11,
+    6,
+    6,
+    9,
+    10,
+    8,
+    10,
+    4,
+    5,
+    5,
+    5,
+    10,
+    7,
+    7,
+    7,
+    5,
+    10,
+    9,
+    7,
+    5,
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 555,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 39,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    8,
+    7,
+    7,
+    8,
+    9,
+    10,
+    10,
+    4,
+    7,
+    8,
+    6,
+    10,
+    7,
+    6,
+    6,
+    6,
+    8,
+    5,
+    6,
+    7,
+    8,
+    11,
+    6,
+    9,
+    7,
+    6,
+    4,
+    11,
+    7,
+    4,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 556,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 40,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    4,
+    10,
+    11,
+    6,
+    7,
+    11,
+    5,
+    6,
+    5,
+    9,
+    5,
+    7,
+    11,
+    10,
+    6,
+    8,
+    11,
+    4,
+    9,
+    5,
+    5,
+    7,
+    9,
+    5,
+    9,
+    7,
+    9,
+    4,
+    6,
+    5,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 557,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 41,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    4,
+    9,
+    10,
+    11,
+    11,
+    5,
+    4,
+    10,
+    6,
+    10,
+    5,
+    11,
+    5,
+    6,
+    8,
+    4,
+    7,
+    4,
+    10,
+    7,
+    7,
+    11,
+    8,
+    11,
+    11,
+    11,
+    4,
+    8,
+    4,
+    6,
+    5
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 558,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 42,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    4,
+    6,
+    10,
+    6,
+    5,
+    5,
+    10,
+    6,
+    7,
+    4,
+    4,
+    7,
+    5,
+    9,
+    4,
+    11,
+    5,
+    10,
+    9,
+    8,
+    4,
+    10,
+    7,
+    9,
+    10,
+    6,
+    11,
+    6,
+    4,
+    8,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 559,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 43,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    4,
+    5,
+    11,
+    11,
+    9,
+    11,
+    11,
+    10,
+    4,
+    7,
+    4,
+    11,
+    11,
+    5,
+    10,
+    7,
+    9,
+    10,
+    10,
+    10,
+    6,
+    6,
+    6,
+    7,
+    8,
+    10,
+    6,
+    10,
+    6,
+    11,
+    8
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 560,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 44,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    8,
+    6,
+    5,
+    6,
+    7,
+    6,
+    6,
+    9,
+    9,
+    8,
+    7,
+    7,
+    11,
+    9,
+    7,
+    9,
+    10,
+    11,
+    10,
+    5,
+    7,
+    11,
+    11,
+    6,
+    11,
+    10,
+    9,
+    5,
+    11,
+    4,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 561,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 45,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    8,
+    5,
+    4,
+    11,
+    11,
+    8,
+    7,
+    5,
+    10,
+    11,
+    7,
+    11,
+    5,
+    5,
+    9,
+    5,
+    6,
+    11,
+    9,
+    7,
+    5,
+    7,
+    10,
+    8,
+    9,
+    6,
+    4,
+    9,
+    9,
+    7,
+    11
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 562,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 46,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    6,
+    8,
+    10,
+    4,
+    6,
+    5,
+    8,
+    9,
+    9,
+    11,
+    5,
+    6,
+    7,
+    5,
+    10,
+    5,
+    10,
+    4,
+    5,
+    10,
+    8,
+    6,
+    6,
+    5,
+    10,
+    8,
+    11,
+    11,
+    7,
+    9,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 563,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 47,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    7,
+    8,
+    9,
+    5,
+    11,
+    9,
+    6,
+    8,
+    5,
+    8,
+    6,
+    6,
+    11,
+    11,
+    6,
+    11,
+    6,
+    8,
+    5,
+    9,
+    10,
+    4,
+    10,
+    4,
+    4,
+    10,
+    7,
+    6,
+    11,
+    11,
+    10,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 564,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 48,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    5,
+    4,
+    10,
+    4,
+    10,
+    11,
+    9,
+    6,
+    6,
+    4,
+    6,
+    6,
+    11,
+    4,
+    7,
+    6,
+    7,
+    8,
+    6,
+    11,
+    11,
+    4,
+    7,
+    9,
+    10,
+    4,
+    7,
+    9,
+    6,
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 565,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 49,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    5,
+    5,
+    7,
+    11,
+    9,
+    6,
+    5,
+    8,
+    10,
+    5,
+    7,
+    6,
+    10,
+    5,
+    8,
+    9,
+    10,
+    11,
+    8,
+    5,
+    9,
+    9,
+    8,
+    6,
+    7,
+    8,
+    8,
+    10,
+    5,
+    4,
+    10,
+    6
+   ]
+  },
+  {
+   "kind": "stress",
+   "seq": 566,
+   "edge": null,
+   "injected_clocks": 4,
+   "window_clocks": 7,
+   "seed": 50,
+   "tries": 3,
+   "fails": 0,
+   "reasons": {},
+   "recovery": 0,
+   "conflict": 0,
+   "injected_sequence_clocks": [
+    4,
+    5,
+    8,
+    11,
+    4,
+    8,
+    5,
+    6,
+    6,
+    4,
+    9,
+    7,
+    6,
+    5,
+    7,
+    5,
+    5,
+    9,
+    6,
+    6,
+    6,
+    10,
+    9,
+    9,
+    5,
+    9,
+    5,
+    5,
+    11,
+    4,
+    4,
+    11
+   ]
+  }
+ ],
+ "replays": [
+  {
+   "file": "failures/edge00_delay13.json",
+   "timing": {
+    "mode": "single-edge",
+    "edge": 0,
+    "injected_clocks": 13,
+    "window_clocks": 0,
+    "seed": null,
+    "sequence_clocks": null
+   },
+   "same_sequence": true,
+   "tries": 20,
+   "fails": 20,
+   "reasons": {
+    "no acknowledge": 20
+   },
+   "was": {
+    "tries": 20,
+    "fails": 20,
+    "reasons": {},
+    "conflict": false
+   },
+   "same_outcome": true
+  },
+  {
+   "file": "failures/edge01_delay18.json",
+   "timing": {
+    "mode": "single-edge",
+    "edge": 1,
+    "injected_clocks": 18,
+    "window_clocks": 0,
+    "seed": null,
+    "sequence_clocks": null
+   },
+   "same_sequence": true,
+   "tries": 20,
+   "fails": 20,
+   "reasons": {
+    "no acknowledge": 20
+   },
+   "was": {
+    "tries": 20,
+    "fails": 20,
+    "reasons": {},
+    "conflict": false
+   },
+   "same_outcome": true
+  }
+ ],
+ "physical": [],
+ "recoveries": [
+  {
+   "after": "no acknowledge",
+   "rounds": 2
+  },
+  {
+   "after": "no acknowledge",
+   "rounds": 1
+  }
+ ],
+ "blind": [
+  {
+   "index": 8,
+   "label": "memory address, high, bit 7",
+   "bit": 0,
+   "direction": "falling",
+   "moves": true,
+   "nominal_clocks": 13,
+   "reference": "SCL released by AURA"
+  }
+ ],
+ "baseline_after": {
+  "kind": "baseline_after",
+  "seq": 569,
+  "edge": null,
+  "injected_clocks": 0,
+  "window_clocks": 0,
+  "seed": null,
+  "tries": 1000,
+  "fails": 0,
+  "reasons": {},
+  "recovery": 0,
+  "conflict": 0
+ },
+ "transactions": 12018
+}

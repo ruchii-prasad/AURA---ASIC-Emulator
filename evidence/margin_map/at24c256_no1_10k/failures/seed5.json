@@ -1,0 +1,89 @@
+{
+ "schema": "aura-margin-map/1/failure",
+ "evidence": "hardware",
+ "created": "2027-01-01T20:40:46+05:30",
+ "device": "AT24C256 no. 1",
+ "notes": "3.3 V, module pull-ups 10k, no analyser",
+ "protocol": "I2C controller",
+ "config": {
+  "target": "i2c-eeprom",
+  "protocol": "I2C controller",
+  "options": {
+   "dev": 160,
+   "mem": 4660,
+   "value": 90,
+   "address_bytes": 2,
+   "khz": 400
+  },
+  "clk_hz": 27000000.0,
+  "pads": {
+   "0.0": "uio0",
+   "0.1": "uio1"
+  },
+  "stimulus": [
+   160,
+   18,
+   52,
+   161
+  ],
+  "program_sha256": "4894bf54e2d33970a208c8928048ff698b93c2eb7b1caebc7194ffce8f178b57",
+  "quarter_bit_clocks": 17
+ },
+ "bitstream": {
+  "file": "aura_v2.fs",
+  "sha256": "3792f68951a905aaf44d0bc9302c50f49b9e3be4529fdffa92ac50046b5603e5"
+ },
+ "tools": {
+  "commit": null,
+  "files_sha256": "19abffb75d7b79cb46fe7b07e22de42c09e8c90603b42d28b73a5d34987dee84"
+ },
+ "timing": {
+  "mode": "stress",
+  "edge": null,
+  "injected_clocks": 6,
+  "window_clocks": 7,
+  "seed": 5,
+  "sequence_clocks": [
+   7,
+   10,
+   13,
+   12,
+   11,
+   13,
+   8,
+   13,
+   13,
+   7,
+   9,
+   12,
+   13,
+   11,
+   13,
+   9,
+   9,
+   7,
+   7,
+   10,
+   12,
+   6,
+   9,
+   7,
+   13,
+   10,
+   6,
+   9,
+   13,
+   9,
+   13,
+   8
+  ]
+ },
+ "observed": {
+  "tries": 3,
+  "fails": 3,
+  "reasons": {
+   "no acknowledge": 3
+  },
+  "conflict": 0
+ }
+}
