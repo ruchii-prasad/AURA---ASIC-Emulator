@@ -1,6 +1,23 @@
 # AURA V2: timing
 
-**No higher operating frequency is claimed.** The design stays constrained to 16.6 ns. The numbers below show more margin inside the chip, with estimated wires, from an older OpenROAD. Only the official flow can confirm them.
+**No higher operating frequency is claimed.** The design stays constrained to 16.6 ns.
+
+## Official Tiny Tapeout flow, 1 January 2027
+
+Run [53113066421](https://github.com/ruchii-prasad/AURA---ASIC-Emulator/actions/runs/53113066421): `gds`, `precheck`, `gl_test` and `viewer` passed. It ran on commit `b88b6a3`, which was later re-authored as `eccac76` with identical files. The IR-drop report is off, as for the frozen design.
+
+| After routing, extracted wires | Frozen (run 53026374898) | V2 |
+|---|---|---|
+| Highest frequency, slow corner | 80.4 MHz | **116.4 MHz** |
+| Setup slack at 16.6 ns, from that frequency | 4.17 ns | 8.01 ns |
+| Setup, hold, slew and load violations | none in the slow, typical and fast corners | none |
+| Layout against schematic, antennas | passed | passed |
+| Hold buffers | 1,593 | 2,014 |
+| Gate-level tests on the final netlist | 6 | 7, including four SPI ports at 30 MHz |
+
+The constraint is still 16.6 ns. The higher limit is margin, not an operating frequency that was tested.
+
+The trial layouts below use estimated wires and an older OpenROAD. They were made first, to compare the options.
 
 ## Trial layout, slow corner (1.08 V, 125 °C), 0.25 ns clock uncertainty
 

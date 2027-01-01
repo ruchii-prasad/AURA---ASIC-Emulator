@@ -1,6 +1,6 @@
 # AURA V2: implementation report
 
-Branch `aura-v2`, 1 January 2027. The frozen design on `main` is untouched. **V2 is simulated, proved in parts and laid out locally. It has not been through the official Tiny Tapeout flow or onto a board.**
+Branch `aura-v2`, 1 January 2027. The frozen design on `main` is untouched. **V2 is simulated, proved in parts, and passes the official Tiny Tapeout flow ([numbers](AURA_V2_TIMING_REPORT.md)). It has not been on a board.**
 
 ## Summary
 
@@ -9,7 +9,7 @@ Branch `aura-v2`, 1 January 2027. The frozen design on `main` is untouched. **V2
 | 1. Original performance | 60 MHz constraint. Shortest period 8.45 to 8.71 ns in trial layout. 24 to 28 clocks per bit |
 | 2. Bottlenecks | One pin action per four clocks; SRAM path; host port and queues; 60 MHz board clock; overlay sum |
 | 3. Optimizations | Pipeline rebalanced; one shift engine per thread; constants from program memory |
-| 4. New operating frequency | **Still 60 MHz.** Internal margin improved: shortest period 7.25 to 7.30 ns in trial layout, slow corner, estimated wires |
+| 4. New operating frequency | **Still 60 MHz.** Internal limit after routing in the official flow, slow corner: 116.4 MHz, frozen design 80.4 MHz |
 | 5. Throughput | SPI 2 clocks per bit instead of 28: 30 instead of 2.14 Mbit/s while the queue lasts. 240 instead of 23 bytes in 6,000 clocks. Sustained rate is still 7.5 Mbit/s, set by the host port |
 | 6. Area | +21.8% standard cells. 21% of the tile in trial layout, 29% in the rehearsal |
 | 7. Newly possible signals | See below |
@@ -76,6 +76,6 @@ V2 is slower here. The tool's limit also moves by several MHz between runs, and 
 
 ## Before this can replace the frozen design
 
-1. Push the branch, so that the official `gds`, `precheck` and `gl_test` jobs run. Read setup, hold and antenna results there.
+1. ~~Official `gds`, `precheck` and `gl_test`~~ Done, all passed.
 2. Load the 27 MHz build and repeat the board tests, then SPI loopback with `spi_fast`.
 3. Decide by about 11 January. The deadline is 18 January, and `FREEZE.md` forbids new instructions after the freeze. If anything is open then, submit `main`.
