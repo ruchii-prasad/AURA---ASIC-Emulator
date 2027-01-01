@@ -82,8 +82,8 @@ async def g4_replay_gives_the_same_timing(dut):
     note("g4", {"seeds": len(S), "failing": len(bad), "edges_compared": len(mv)})
 @cocotb.test()
 async def g5_hang_is_survived(dut):
-    """The device holds the clock line after its 2nd and 4th bad bit, so AURA's program waits for ever. The map must still be complete and right."""
-    t = i2c(); ee = Link(5, 2, freeze=(2, 4), thaw=20000); c = await bring(dut, t, ee); log = []; s = E.Session(t, log.append, polls=25); await run(c, s.start()); m = await run(c, s.margin_map({0, 1, 2}, 1, 1, 2)); n = t.q - 4
+    """The device holds the clock line after two chosen bad bits, so AURA's program waits for ever. The map must still be complete and right."""
+    t = i2c(); ee = Link(5, 2, freeze=(2, 7), thaw=20000); c = await bring(dut, t, ee); log = []; s = E.Session(t, log.append, polls=25); await run(c, s.start()); m = await run(c, s.margin_map({0, 1, 2}, 1, 1, 2)); n = t.q - 4
     assert limits(m, "rising") == [n - 5] and limits(m, "falling") == [n - 2], m; assert len(s.recoveries) == 2 and all(r["after"] == "hang" for r in s.recoveries) and any("hang" in r.get("reasons", {}) for r in log); note("g5_recoveries", s.recoveries)
 @cocotb.test()
 async def g6_dead_device_stops_the_run(dut):
