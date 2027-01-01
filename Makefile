@@ -40,6 +40,7 @@ later:             ## the 35 later tests, about 20 minutes
 xfer:              ## V2 shift engines: lockstep with the golden model, signals read by sigrok, whole chip. About 2 minutes
 	scripts/run.py core test_xfer -t xfer
 	scripts/run.py chip test_xfer_chip -t xfer_chip
+	scripts/run.py chip test_bench_xfer -t bench_xfer
 prove-ring:        ## V2 pipeline without engines equals the frozen core in every clock
 	formal/prove_ring.sh
 prove-chip:        ## queues, thread isolation and overlay in the whole chip, about 20 minutes
