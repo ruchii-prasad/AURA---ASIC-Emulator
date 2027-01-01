@@ -8,6 +8,7 @@ import aura_frames as F
 
 SCHEMA = "aura-margin-map/1"
 MAX_DELAY = 63
+STEP = 4              # clocks between two delays of the first search
 
 class Hang(Exception):
     """AURA gave no complete answer within the limit of host polls."""
@@ -114,11 +115,15 @@ class Session:
         s.emit(dict(kind="blind_edges", edges=out)); return out
 
     def threshold(s, edge, tries=10, confirm=20, rnd=1):
-        """Largest injected delay that passes, for one edge. Bisection, then every delay around the limit is tried `confirm` times.
+        """Largest injected delay that passes, for one edge. Goes up from zero in steps of `STEP` to the first failure, bisects that step, then tries every delay around the limit `confirm` times.
+        It does not start from the top: a device can fail at 20 clocks and pass again at 60, where the wrong bit happens to be harmless. Failures narrower than STEP clocks can be missed.
         Returns a dictionary; passes=None: fails even at the smallest delay tried. open=True: no failure up to the largest delay this target allows."""
         hi = min(MAX_DELAY, s.t.max_delay); bad = lambda d, n, k: s.group(k, n, edge, d, round=rnd)
-        if not (yield from bad(hi, tries, "search"))["fails"]: return dict(edge=edge, passes=hi, open=True, fails_all_from=None, conflict=False)
-        lo, up = 0, hi
+        lo, up = 0, None
+        for d in [*range(STEP, hi, STEP), hi]:
+            if (yield from bad(d, tries, "search"))["fails"]: up = d; break
+            lo = d
+        if up is None: return dict(edge=edge, passes=hi, open=True, fails_all_from=None, conflict=False)
         while up - lo > 1:
             m = (lo + up) // 2
             if (yield from bad(m, tries, "search"))["fails"]: up = m
@@ -135,7 +140,7 @@ class Session:
             d += 1
         clean = [d for d in sorted(g) if all(not g[x]["fails"] for x in g if x <= d)]
         return dict(edge=edge, passes=clean[-1] if clean else None, open=False, fails_all_from=next((d for d in sorted(g) if g[d]["fails"] == confirm), None),
-                    curve={str(d): [g[d]["fails"], confirm] for d in sorted(g)}, conflict=any(x["conflict"] for x in g.values()))
+                    curve={str(d): [g[d]["fails"], confirm] for d in sorted(g)}, reasons={str(d): g[d]["reasons"] for d in sorted(g) if g[d]["fails"]}, conflict=any(x["conflict"] for x in g.values()))
 
     def margin_map(s, edges=None, rounds=2, tries=10, confirm=20, progress=lambda t: None):
         """Limits of every edge that really changes the line, `rounds` times. Edges are taken in turn, so a slow drift shows up as a difference between rounds."""

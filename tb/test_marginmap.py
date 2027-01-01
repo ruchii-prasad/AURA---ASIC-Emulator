@@ -44,7 +44,17 @@ async def g1_known_limits_are_found(dut):
 async def g1b_blank_device_is_noticed(dut):
     """All memory cells equal, as in a new part: a wrong address reads the right value. Without the check every address edge would look perfect."""
     t = i2c(); ee = Link(5, 2); ee.mem = [VAL] * len(ee.mem); c = await bring(dut, t, ee); s = E.Session(t); await run(c, s.start()); B = await run(c, s.blind_edges()); mv = {e["index"] for e in t.edges() if e["moves"]}; assert set(B) == {i for i in mv if 8 <= i < 24}, B
-    x = await run(c, s.threshold(11, 1, 1)); assert x["open"]; note("g1b_blind", B)
+    x = await run(c, s.threshold(11, 1, 1)); assert x["passes"] > t.q - 4 - 5, x; note("g1b_blind", B)      # measured anyway, the limit would be too good
+class SecondAddress(Link):
+    """Also answers when its address is written as 0xB0, like parts with an identification page. Seen on real hardware on 1 January 2027."""
+    def __call__(s, b):
+        if s.n == 8 and s.byte == 0 and not s.rd and s.v == 0xB0: s.v = 0xA0
+        super().__call__(b)
+@cocotb.test()
+async def g1c_passing_again_is_no_proof(dut):
+    """Edge 3 very late reads as 0xB0, which this part accepts. The largest delay passes, shorter ones fail: the edge must not be reported as perfect."""
+    t = i2c(); ee = SecondAddress(5, 2); ee.n = ee.v = ee.byte = ee.rd = 0; c = await bring(dut, t, ee); s = E.Session(t); await run(c, s.start()); x = await run(c, s.group("search", 2, 3, t.max_delay)); assert x["fails"] == 0, x
+    x = await run(c, s.threshold(3, 1, 2)); assert not x["open"] and t.q - 4 - 2 <= x["passes"] <= t.q - 4 and x["reasons"], x; B = await run(c, s.blind_edges()); assert B == [3, 8], B; note("g1c", x)
 @cocotb.test()
 async def g2_slow_pullup_shows(dut):
     """Same device, slower rising lines. Both pull-ups weak: the clock rises late as well, so rising data keeps its limit and falling data gains the rise time.
@@ -72,8 +82,8 @@ async def g4_replay_gives_the_same_timing(dut):
     note("g4", {"seeds": len(S), "failing": len(bad), "edges_compared": len(mv)})
 @cocotb.test()
 async def g5_hang_is_survived(dut):
-    """The device holds the clock line after its 2nd and 5th bad bit, so AURA's program waits for ever. The map must still be complete and right."""
-    t = i2c(); ee = Link(5, 2, freeze=(2, 5), thaw=20000); c = await bring(dut, t, ee); log = []; s = E.Session(t, log.append, polls=25); await run(c, s.start()); m = await run(c, s.margin_map({0, 1, 2}, 1, 1, 2)); n = t.q - 4
+    """The device holds the clock line after its 2nd and 4th bad bit, so AURA's program waits for ever. The map must still be complete and right."""
+    t = i2c(); ee = Link(5, 2, freeze=(2, 4), thaw=20000); c = await bring(dut, t, ee); log = []; s = E.Session(t, log.append, polls=25); await run(c, s.start()); m = await run(c, s.margin_map({0, 1, 2}, 1, 1, 2)); n = t.q - 4
     assert limits(m, "rising") == [n - 5] and limits(m, "falling") == [n - 2], m; assert len(s.recoveries) == 2 and all(r["after"] == "hang" for r in s.recoveries) and any("hang" in r.get("reasons", {}) for r in log); note("g5_recoveries", s.recoveries)
 @cocotb.test()
 async def g6_dead_device_stops_the_run(dut):

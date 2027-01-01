@@ -48,9 +48,9 @@ class I2cEeprom(Target):
     learned = "value"
     def derived(s): return dict(quarter_bit_clocks=s.q)
     def wrong_bit(s, index):
-        """Only memory address bits: that is still a plain read. A wrong device address is always noticed, because nobody acknowledges."""
+        """Device address and memory address of the writing part: no data byte follows, so nothing is stored. Device address bits are included because some parts also answer at 1011xxx."""
         n = index // 8
-        if not 0 < n < len(s.stimulus) - 1: return None
+        if n >= len(s.stimulus) - 1 or index == 7: return None
         x = list(s.stimulus); x[n] ^= 1 << 7 - index % 8; return x
     def learnable(s, r): return None if r[0] & (1 << len(s.stimulus)) - 1 else r[1]
     def setups(s, trace): return trace.i2c([9] * (len(s.stimulus) - 1), 8)

@@ -64,7 +64,9 @@ After a wrong answer: undelayed transactions until one is right. After a hang, o
 5. **Replay repeats the timing, not the outcome.** Close to a limit a device may pass once and fail the next time.
 6. **Shift engine edges** do not pass the overlay and cannot be mapped.
 7. **SPI flash:** a late command bit is a different command. None of the single-bit neighbours of 0x9F is preceded by a write-enable here, but check the part's command table before use.
-8. **No compliance statement.** Datasheet values are shown for orientation only.
+8. **A limit is not always a setup time.** On I2C, SDA changing while SCL is high means start or stop. "No acknowledge" on a memory address bit points to this.
+9. **Passing at a long delay proves nothing about shorter ones.** The search goes up from zero in steps of 4 clocks. Failures narrower than that can be missed. An earlier version started at the longest delay and reported one edge of a real EEPROM as perfect by mistake.
+10. **No compliance statement.** Datasheet values are shown for orientation only.
 
 ## What pull-ups do, in simulation
 
@@ -87,4 +89,4 @@ With both lines weak the clock is late as well, so the two effects cancel for ri
 
 ## Tests
 
-`make marginmap`, nine tests: known limits found; blank device noticed; pull-ups; SPI through the same engine; replay compared at the pads; two hangs survived; a dead device ends the run; recordings give back the delay; whole campaign with report.
+`make marginmap`, ten tests: known limits found; blank device noticed; a device that passes again at long delays; pull-ups; SPI through the same engine; replay compared at the pads; two hangs survived; a dead device ends the run; recordings give back the delay; whole campaign with report.
