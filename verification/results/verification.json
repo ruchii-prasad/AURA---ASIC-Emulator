@@ -1,0 +1,643 @@
+{
+ "UART 8N1 at 115200": {
+  "words": 10,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "waveform": {
+    "ok": true,
+    "edges": 4,
+    "worst_error_clocks": 1.5
+   },
+   "second_decoder": {
+    "ok": true
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "41",
+     "55",
+     "00",
+     "FF"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "waveform",
+   "second_decoder"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "SPI mode 0": {
+  "words": 37,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "reply": {
+    "ok": true
+   },
+   "second_decoder": {
+    "ok": true
+   },
+   "limit clock": {
+    "ok": true,
+    "seen": {
+     "high": [
+      200,
+      233
+     ],
+     "low": [
+      233,
+      500
+     ]
+    }
+   },
+   "limit data": {
+    "ok": true,
+    "setup_ns": 100,
+    "hold_ns": 333
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "5A",
+     "A5",
+     "C3",
+     "3C",
+     "FE",
+     "01"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "second_decoder"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "SPI mode 1": {
+  "words": 37,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "reply": {
+    "ok": true
+   },
+   "second_decoder": {
+    "ok": true
+   },
+   "limit clock": {
+    "ok": true,
+    "seen": {
+     "high": [
+      167,
+      200
+     ],
+     "low": [
+      267,
+      467
+     ]
+    }
+   },
+   "limit data": {
+    "ok": true,
+    "setup_ns": 100,
+    "hold_ns": 333
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "5A",
+     "A5",
+     "C3",
+     "3C",
+     "FE",
+     "01"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "second_decoder"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "SPI mode 2": {
+  "words": 37,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "reply": {
+    "ok": true
+   },
+   "second_decoder": {
+    "ok": true
+   },
+   "limit clock": {
+    "ok": true,
+    "seen": {
+     "low": [
+      200,
+      233
+     ],
+     "high": [
+      233,
+      500
+     ]
+    }
+   },
+   "limit data": {
+    "ok": true,
+    "setup_ns": 100,
+    "hold_ns": 333
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "5A",
+     "A5",
+     "C3",
+     "3C",
+     "FE",
+     "01"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "second_decoder"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "SPI mode 3": {
+  "words": 37,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "reply": {
+    "ok": true
+   },
+   "second_decoder": {
+    "ok": true
+   },
+   "limit clock": {
+    "ok": true,
+    "seen": {
+     "low": [
+      167,
+      200
+     ],
+     "high": [
+      267,
+      467
+     ]
+    }
+   },
+   "limit data": {
+    "ok": true,
+    "setup_ns": 100,
+    "hold_ns": 333
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "5A",
+     "A5",
+     "C3",
+     "3C",
+     "FE",
+     "01"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "second_decoder"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "I2C controller, 100 kHz": {
+  "words": 69,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "limit scl": {
+    "ok": true,
+    "seen": {
+     "low": [
+      4800,
+      4867
+     ],
+     "high": [
+      5033,
+      5100
+     ]
+    }
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "Start",
+     "Write",
+     "Address write: 50",
+     "ACK",
+     "Data write: 12",
+     "ACK",
+     "Data write: 34",
+     "ACK"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "1-Wire": {
+  "words": 22,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "Reset",
+     "Presence: true",
+     "Reset/presence: true",
+     "ROM command: 0xcc 'Skip ROM'",
+     "Data: 0x44"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "WS2812": {
+  "words": 11,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "second_decoder": {
+    "ok": true
+   },
+   "limit pulses": {
+    "ok": false,
+    "seen": {
+     "high": [
+      283,
+      633
+     ],
+     "low": [
+      617,
+      1167
+     ]
+    },
+    "why": "low 1167 ns"
+   },
+   "sigrok": {
+    "ok": false,
+    "seen": [
+     "#341256",
+     "#00fe80"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "second_decoder"
+  ],
+  "pass": false,
+  "known": "low time at byte ends is over 1000 ns and sigrok misreads a bit; fix proposed, not applied",
+  "result": "KNOWN FAIL"
+ },
+ "S/PDIF 48 kHz": {
+  "words": 19,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "waveform": {
+    "ok": true,
+    "edges": 520,
+    "worst_error_clocks": 0
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "Signal Bitrate: 2378322 Mbit/s (=> 37161 kHz)",
+     "Preamble W",
+     "0",
+     "1",
+     "1",
+     "1",
+     "1",
+     "0"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "waveform"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "RC-5 infrared, envelope": {
+  "words": 9,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "waveform": {
+    "ok": true,
+    "edges": 21,
+    "worst_error_clocks": 26.0
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "Address: 5 (Video cassette recorder 1)",
+     "Command: 35 (Unknown)"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "waveform"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "RC-6 infrared, envelope": {
+  "words": 9,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "waveform": {
+    "ok": true,
+    "edges": 39,
+    "worst_error_clocks": 22.64
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "Address: 04",
+     "Data: 0C"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "waveform"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "MIDI": {
+  "words": 10,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "waveform": {
+    "ok": true,
+    "edges": 6,
+    "worst_error_clocks": 0
+   },
+   "second_decoder": {
+    "ok": true
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "Channel 1: note on (note = 60 'C4', velocity = 100)",
+     "Channel 1: note off (note = 60 'C4', velocity = 0)"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "waveform",
+   "second_decoder"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "Modbus RTU request": {
+  "words": 10,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "waveform": {
+    "ok": true,
+    "edges": 8,
+    "worst_error_clocks": 3.0
+   },
+   "second_decoder": {
+    "ok": true
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "Slave ID: 1",
+     "Function 3: Read Holding Registers",
+     "Start at address 0x10 / 30017",
+     "Read 2 units of data",
+     "CRC correct"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "waveform",
+   "second_decoder"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "Microwire EEPROM read": {
+  "words": 35,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "reply": {
+    "ok": true
+   },
+   "limit clock": {
+    "ok": true,
+    "seen": {
+     "high": [
+      2000,
+      2400
+     ],
+     "low": [
+      1600,
+      2000
+     ]
+    }
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "Read word",
+     "Address: 0x0015",
+     "Data: 0xbeef"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "TDM audio, 4 x 16 bit": {
+  "words": 111,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "limit data": {
+    "ok": true,
+    "setup_ns": 133,
+    "hold_ns": 400
+   },
+   "limit frame": {
+    "ok": true,
+    "setup_ns": 200,
+    "hold_ns": 200
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "Channel 1: 1234",
+     "Channel 2: 5678",
+     "Channel 3: 9abc",
+     "Channel 4: def0"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "Servo PWM": {
+  "words": 11,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "waveform": {
+    "ok": true,
+    "edges": 8,
+    "worst_error_clocks": 0
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "7.500000%",
+     "7.500000%",
+     "7.500000%"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "waveform"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "FlexRay 5 Mbit/s": {
+  "words": 27,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "waveform": {
+    "ok": true,
+    "edges": 58,
+    "worst_error_clocks": 0
+   },
+   "sigrok": {
+    "ok": true,
+    "seen": [
+     "Transmission start sequence",
+     "1",
+     "FSS",
+     "1",
+     "0",
+     "0",
+     "Reserved bit: 0",
+     "0"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok",
+   "waveform"
+  ],
+  "pass": true,
+  "known": null,
+  "result": "PASS"
+ },
+ "DSI lighting": {
+  "words": 9,
+  "checks": {
+   "all_sent": {
+    "ok": true
+   },
+   "sigrok": {
+    "ok": false,
+    "seen": [
+     "Startbit: 0",
+     "Data: 3B"
+    ]
+   }
+  },
+  "broken_rejected_by": [
+   "sigrok"
+  ],
+  "pass": false,
+  "known": "sigrok reads the bits inverted; the line polarity is not settled from a specification",
+  "result": "KNOWN FAIL"
+ }
+}

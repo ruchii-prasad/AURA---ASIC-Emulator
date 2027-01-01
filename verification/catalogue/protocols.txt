@@ -1,0 +1,208 @@
+# family
+#name|kind|role|encoding|fastest symbol ns|mode|mech|decoder|evidence|cat|difficulty|note
+@Asynchronous serial
+UART 8N1 (RS-232, TTL)|L|TX+RX|NRZ, start/stop|333|arx|uart|sigrok uart|P|A|S|3 Mbaud simulated. 11 clocks per bit is the measured receive floor with an unrolled program
+LIN|L|TX+RX|NRZ with break, sync, protected ID|50000|arx|brk|sigrok lin|R|A|S|Header/response schedule
+DMX512-A|L|TX|NRZ 8N2 with break and mark|4000|tx|brk|sigrok dmx512|R|A|S|
+RDM (E1.20)|N|TX+RX|DMX512 link, half duplex|4000|arx|brk|sigrok uart + written checker|-|B|M|Turnaround on the DMX line
+MIDI 1.0|N|TX+RX|UART 31250|32000|arx|uart|sigrok midi|P|A|S|
+Modbus RTU|N|TX+RX|UART, 3.5-character silence|8680|arx|uart|sigrok modbus|P|A|S|CRC on the host
+PROFIBUS DP|N|TX+RX|UART 8E1|667|arx|uart|pyprofibus|-|B|M|1.5 Mbit/s. 12 Mbit/s is out of reach
+BACnet MS/TP|N|TX+RX|UART 76.8k, token passing|13000|arx|uart|Wireshark mstp|-|B|M|Token timing is host work
+HART|N|TX+RX|UART 1200 8O1 through FSK modem|833000|arx|uart|hart-protocol (Python)|-|B|S|External modem. AURA makes the digital side only
+IO-Link|N|TX+RX|UART 8E1 230.4k with wake-up pulse|4340|arx|uart|own checker|-|B|M|External 24 V PHY
+SDI-12|N|TX+RX|inverted UART 1200 7E1, break wake|833000|arx|brk|sigrok uart + own checker|-|B|S|
+Futaba S.BUS|N|TX+RX|inverted UART 100k 8E2|10000|arx|uart|sigrok uart + own checker|-|B|S|
+FlySky i-BUS|N|TX|UART 115200, 32-byte frame|8680|tx|uart|sigrok uart + own checker|-|A|S|
+TBS CRSF / ELRS|N|TX+RX|UART 420k, CRC-8|2380|arx|uart|crsf-parser (Python)|-|A|S|
+Dynamixel 2.0|N|TX+RX|half-duplex UART, CRC-16|1000|arx|uart|dynamixel-sdk|-|B|M|
+NMEA 0183|N|TX+RX|UART 4800 ASCII|208000|arx|uart|pynmea2|-|A|S|
+SAE J1708 / J1587|N|TX+RX|UART 9600, idle-time arbitration|104000|arx|uart|own checker|-|B|M|
+ISO 9141-2 / KWP2000|N|TX+RX|UART 10400 with 5-baud init|96000|arx|uart|own checker|-|B|M|
+ISO 7816 T=0 smart card|L|TX+RX|NRZ 8E, error signal in the guard time|83000|arx|uart|pyscard vectors + own|-|B|M|Receiver pulls the line low to ask for a repeat
+AVR UPDI|N|TX+RX|half-duplex UART 8E2, 0x55 sync|4340|arx|uart|sigrok uart + own checker|-|B|M|
+AVR PDI|L|TX+RX|clocked UART 8E2|1000|spi|clk|sigrok avr_pdi|-|B|S|
+Silicon Labs C2|L|TX+RX|strobe-clocked, LSB first|500|spi|clk|own checker|-|B|M|Maximum 5 us low on C2CK
+ARM SWO, UART mode|N|TX|UART, ITM packets|1000|tx|uart|sigrok arm_tpiu, arm_itm|-|A|S|
+KNX TP1|L|TX+RX|active-zero 35 us pulse, 9600, CSMA/CA|35000|arx|uart|own checker|-|B|M|External PHY
+IrDA SIR|L|TX+RX|RZI, 3/16-bit pulse|1630|edge|pulse|own checker|-|B|S|
+MDB/ICP vending|N|TX+RX|UART 9600 with 9th mode bit|104000|arx|uart|sigrok uart 9-bit|-|B|S|
+RTTY (Baudot)|N|TX|5-bit async 45.45 baud|22000000|tx|uart|sigrok uart 5-bit|-|B|S|Keying line only
+DSI3 / PSI5 sensor bus|L|TX|Manchester 125/189 kbit/s|2650|tx|line|own checker|-|B|M|Current-loop PHY outside
+@SPI-type clocked serial
+SPI controller|L|TX+RX|clock and data, modes 0 to 3|300|spi|clk|sigrok spi|P|A|S|28 clocks per bit today; 18 per bit including queue work when unrolled
+SPI peripheral|V|TX+RX|same link, other role|1000|ckrx|ckt|sigrok spi|O|A|S|60 clocks per bit
+Dual / quad SPI|V|TX|1, 2 or 4 data lines|300|slow|par|sigrok-compatible, own|-|D|M|One OUT writes one pin, so four data lines cost four slots
+Microwire (93Cxx)|L|TX+RX|start bit, 2-bit opcode|500|spi|clk|sigrok microwire, eeprom93xx|P|B|S|
+SSI absolute encoder|L|RX|clock burst, monoflop time-out|500|spi|clk|own model, real encoder|-|B|S|Gray code on the host
+BiSS-C|L|RX|clock burst, ACK, start, CDS, CRC-6|500|spi|clk|own model|-|B|M|Line delay must be measured in the ACK phase. 10 MHz is out of reach
+EnDat 2.2|L|TX+RX|clocked, half duplex, CRC-5|500|spi|clk|own model|-|B|M|
+Tamagawa / T-format|N|TX+RX|NRZ 2.5 Mbit/s async|400|arx|uart|sigrok uart + own checker|-|B|M|24 clocks per bit
+HX711 load cell|L|RX|ready handshake, 25 to 27 pulses set the gain|1000|spi|clk|own model|-|B|S|
+Sensirion SHT1x (Sensibus)|L|TX+RX|own start condition, no address|1000|spi|od|own model|-|B|S|
+TM1637|L|TX|I2C-like start/stop, LSB first, no address|2000|spi|od|own model|-|B|S|
+APA102 / SK9822 LED|N|TX|SPI link, 32-bit start and end frames|250|spw|clk|sigrok rgb_led_spi, spi|-|A|S|
+9-bit SPI (display data/command)|N|TX|SPI with a leading D/C bit|250|spw|clk|sigrok spi wordsize=9|-|B|S|
+SD card, SPI mode|N|TX+RX|SPI link, CRC-7|500|spi|clk|sigrok sdcard_spi|-|A|S|
+SD card, 1-bit native|L|TX+RX|clocked, start bit, CRC-7|833|spi|clk|sigrok sdcard_sd|R|A|M|Command line only
+AVR ISP|N|TX+RX|SPI link, 4-byte commands|1000|spi|clk|sigrok avr_isp|-|A|S|
+Maxim 3-wire (DS1302)|N|TX+RX|CE high, LSB first, shared data line|500|spi|clk|own model|-|B|S|
+MDIO clause 22|L|TX+RX|clocked, preamble, turnaround|400|spi|clk|sigrok mdio|R|A|S|
+MDIO clause 45|V|TX+RX|same link, two-step address|400|spi|clk|sigrok mdio|-|A|S|
+MIPI RFFE|L|TX|SSC, clocked, parity per byte|1000|spi|clk|own checker|-|B|M|Above about 4 MHz needs V2
+MIPI SPMI|L|TX|RFFE-like with bus arbitration|1000|spi|clk|own checker|-|B|L|
+SGPIO (SFF-8485)|L|TX+RX|clock, load, data both ways, 100 kHz|10000|spi|clk|own checker|-|B|S|
+AVSBus|L|TX+RX|clocked, CRC-3, 5 MHz and up|200|spi|clk|own checker|-|C|M|Needs 5 MHz both ways. V2 reaches it
+NES controller|L|RX|latch and clock|12000|spi|clk|sigrok nes_gamepad|R|A|S|
+SNES controller|V|RX|16 bits in place of 8|12000|spi|clk|own model|-|A|S|
+PlayStation pad|N|TX+RX|SPI mode 3 LSB first with ACK line|4000|spi|clk|sigrok spi + own|-|B|S|
+ABA clock-and-data (card reader)|L|TX|clock with data, 5-bit characters|200000|spi|clk|own checker|-|B|S|
+@I2C-type
+I2C controller|L|TX+RX|open drain, start/stop, ACK|2500|slow|od|sigrok i2c|P|A|S|100 and 361 kHz measured at the 400 kHz setting
+I2C peripheral|V|TX+RX|same link, other role|2500|slow|od|sigrok i2c|O|A|S|
+I2C Fast-mode Plus|V|TX+RX|same link at 1 MHz|1000|slow|od|sigrok i2c|-|D|M|Four timed slots plus the synchroniser already take 166 clocks
+SMBus|N|TX+RX|I2C link, PEC CRC-8, time-outs|10000|slow|od|sigrok i2c + PEC vectors|-|A|S|
+PMBus|N|TX+RX|SMBus with power commands|10000|slow|od|sigrok i2c|-|A|S|
+SCCB (camera)|N|TX+RX|I2C-like, ninth bit ignored|10000|slow|od|sigrok i2c|-|A|S|
+DDC / EDID|N|RX|I2C link, EDID block|10000|slow|od|sigrok edid|-|A|S|
+HDCP 1.x messages|N|TX+RX|I2C link|10000|slow|od|sigrok hdcp|-|A|S|
+I3C SDR|L|TX+RX|open drain then push-pull, 9th bit parity|1000|spi|od|own checker|-|B|L|Dynamic addressing. Slow clock only
+@One-wire buses and debug
+1-Wire|L|TX+RX|time slots, reset and presence|6000|slow|ow|sigrok onewire_link, onewire_network|P|A|S|
+TI HDQ|L|TX+RX|pulse width, break|32000|slow|ow|own model|-|B|S|
+Microchip UNI/O|L|TX+RX|Manchester with ACK bits, 10 to 100 kbit/s|5000|slow|ow|own model|-|B|M|
+DHT22 / AM2302|L|RX|pulse width 26 or 70 us|26000|edge|ow|sigrok am230x|R|A|S|
+TSIC / ZACwire|L|RX|duty-coded bits, 125 us|31000|edge|pcap|own model|-|B|S|
+Apple Desktop Bus|L|TX+RX|100 us cells, duty coded, attention|35000|slow|ow|own model|-|B|S|
+N64 / GameCube Joybus|L|TX+RX|4 us bits, 1 or 3 us low|1000|edge|ow|own model|-|B|M|
+ST SWIM|L|TX+RX|10 or 22 clock bits, ACK|1250|edge|ow|sigrok swim|-|B|M|
+Freescale BDM (HCS08)|L|TX+RX|16 target clocks per bit|250|edge|ow|own model|-|B|M|Target answers inside the bit
+ARM SWD|L|TX+RX|clocked half duplex, ACK, parity|467|spi|clk|sigrok swd|O|A|S|Checked with own model only; the sigrok check is missing
+JTAG|L|TX+RX|TAP state machine|867|spi|clk|sigrok jtag|R|A|S|
+Compact JTAG (1149.7)|L|TX+RX|two-wire JTAG, escape sequences|1000|spi|clk|own model|-|B|L|
+TI Spy-Bi-Wire|L|TX+RX|JTAG in three time slots on two wires|500|spi|clk|own model|-|B|M|Low phase must stay under 7 us
+TI CC debug|L|TX+RX|two wires, byte commands|500|spi|clk|own model|-|B|S|
+Microchip ICSP|L|TX+RX|clocked LSB first, 6-bit commands|500|spi|clk|own model|-|B|S|
+PECI|L|TX+RX|self-clocked duty bits, negotiated rate|1000|edge|ow|own model|-|B|L|
+@Automotive and avionics
+CAN 2.0A|L|TX+RX|NRZ, bit stuffing, arbitration, ACK|1000|spi|can|sigrok can|R|A|M|Sends; does not yet arbitrate or receive others' frames
+CAN 2.0B extended|V|TX+RX|29-bit identifier|1000|spi|can|sigrok can|-|A|S|
+CAN FD|L|TX|two bit rates, CRC-17/21|200|tx|line|sigrok can (FD)|-|B|M|2 and 5 Mbit/s data phase by unrolled program
+SAE J1939|N|TX|CAN 2.0B with PGN|4000|tx|can|cantools / can-j1939|-|A|S|Content only
+SENT (SAE J2716)|L|TX|pulse distance, 3 us ticks|3000|tx|pulse|own checker|-|B|S|
+SENT receive|V|RX|same link, other role|3000|edge|pcap|own model|-|B|M|Edge gap is at most 255 clocks, so slow the clock or use two events
+FlexRay|L|TX|NRZ, byte start sequence, 2 CRCs|200|tx|line|sigrok flexray|P|A|M|2.5 Mbit/s in the repo, 5 Mbit/s in the pilot. 10 Mbit/s with V2
+SAE J1850 VPW|L|TX|variable pulse width 64/128 us|64000|tx|pulse|own checker|-|B|S|
+SAE J1850 PWM|L|TX|24 us bits, 8 or 16 us|8000|tx|pulse|own checker|-|B|S|
+ARINC 429|L|TX|bipolar RZ on two wires, 100 kbit/s|5000|tx|pair|own checker|-|B|S|External line driver
+MIL-STD-1553B|L|TX|Manchester, 1 Mbit/s, 3-bit sync|500|tx|line|own checker|-|B|S|Transformer outside. Receiving needs clock recovery
+@Encoders, motors and lighting
+Servo PWM|L|TX|1 to 2 ms pulse in 20 ms|1000|tx|pwm|sigrok pwm|P|B|S|
+RC PPM-sum|L|TX|pulse position, 8 channels|300000|tx|pwm|own checker|-|B|S|
+OneShot / Multishot ESC|V|TX|shorter servo pulse|5000|tx|pwm|sigrok pwm|-|B|S|
+DShot150 to DShot600|L|TX|duty-coded bits, CRC-4|625|tx|pulse|own checker, real ESC|-|B|S|DShot rates count once
+Step / direction|L|TX|step pulse with direction set-up time|2000|tx|pwm|own checker|-|B|S|
+Quadrature (A/B)|L|TX+RX|two-phase Gray code|1000|edge|pcap|sigrok graycode|-|B|S|
+WS2812 LED|L|TX|duty-coded bits|350|tx|pulse|sigrok rgb_led_ws281x|P|A|S|The repository program fails at byte boundaries; a wider high time passes
+SK6812 / APA106 / WS2815|V|TX|other times|300|tx|pulse|sigrok rgb_led_ws281x|-|A|S|
+DALI|L|TX|Manchester 1200 bit/s|416000|tx|dali|sigrok dali|R|A|S|Forward frames
+DSI lighting|L|TX|Manchester 1200 bit/s, 8 bits|833000|tx|line|sigrok dsi|-|A|S|Pilot decoded inverted data. Polarity unresolved, not counted as verified
+DiSEqC 1.x|L|TX|22 kHz tone bursts, 1.5 ms bits|500000|tx|carrier|own checker|-|B|S|
+HUB75 LED panel|L|TX|parallel RGB, clock, latch, rows|200|slow|par|own checker|-|D|L|13 outputs in step
+@Infrared
+NEC|L|TX|pulse distance, 562.5 us|562500|tx|carrier|sigrok ir_nec|R|A|S|
+RC-5|L|TX|Manchester, 889 us half bit|889000|tx|line|sigrok ir_rc5|P|A|S|
+RC-6|L|TX|Manchester, double-width toggle|444000|tx|line|sigrok ir_rc6|P|A|S|
+Sony SIRC|L|TX|pulse width, 600 us|600000|tx|carrier|IRremoteESP8266|P|A|S|
+Samsung|F|TX|pulse distance, 560 us, 4.5 ms leader|560000|tx|carrier|IRremoteESP8266|P|A|S|
+JVC|F|TX|pulse distance, 525 us, 16 bits|525000|tx|carrier|IRremoteESP8266|P|A|S|
+Panasonic / Kaseikyo|F|TX|pulse distance, 432 us, 48 bits|432000|tx|carrier|IRremoteESP8266|P|A|S|
+LG|F|TX|pulse distance, 550 us, 28 bits|550000|tx|carrier|IRremoteESP8266|-|A|S|
+Sharp|F|TX|pulse distance, 260 us, inverted repeat|260000|tx|carrier|IRremoteESP8266|-|A|S|
+Denon|F|TX|pulse distance, 263 us|263000|tx|carrier|IRremoteESP8266|-|A|S|
+Mitsubishi|F|TX|pulse distance, 300 us, no leader|300000|tx|carrier|IRremoteESP8266|-|A|S|
+RCA / Nikai|F|TX|pulse distance, 500 us, 4 ms leader|500000|tx|carrier|IRremoteESP8266|-|A|S|
+Dish Network|F|TX|pulse distance, 400 us, 57.6 kHz|400000|tx|carrier|IRremoteESP8266|-|A|S|Needs the carrier as a parameter
+Whynter|F|TX|pulse distance, 750 us|750000|tx|carrier|IRremoteESP8266|-|A|S|
+Lego Power Functions|F|TX|pulse distance, 158 us = 6 carrier periods|158000|tx|carrier|IRremoteESP8266|-|B|S|Count carrier periods, not units
+Pioneer|F|TX|pulse distance, 534 us, 64 bits|534000|tx|carrier|IRremoteESP8266|-|A|S|
+Bose|F|TX|pulse distance, about 500 us|500000|tx|carrier|IRremoteESP8266|-|A|S|
+Coolix|F|TX|pulse distance, 552 us, complement bytes|552000|tx|carrier|IRremoteESP8266|-|A|S|
+Symphony|F|TX|duty coded, 400/1250 us|400000|tx|carrier|IRremoteESP8266|-|A|S|
+Truma|F|TX|mark-width coded, 600/1200 us|600000|tx|carrier|IRremoteESP8266|-|A|S|
+@Radio, RFID and time codes (digital envelope only)
+Nexus weather sensor|F|TX|OOK pulse distance|500000|tx|line|rtl_433 #19|P|A|S|
+EV1527 / PT2262 remote|F|TX|OOK duty coded|350000|tx|line|rtl_433 #30|-|A|S|
+Prologue sensor|F|TX|OOK pulse distance|500000|tx|line|rtl_433 #3|-|A|S|
+Rubicson sensor|F|TX|OOK pulse distance, CRC-8|500000|tx|line|rtl_433 #2|-|A|S|
+Acurite 609TXC|F|TX|OOK pulse distance, checksum|500000|tx|line|rtl_433 #11|-|A|S|
+LaCrosse TX141|F|TX|OOK duty coded|208000|tx|line|rtl_433 #73|-|A|S|
+Oregon Scientific v2.1|L|TX|OOK Manchester, doubled bits|488000|tx|line|rtl_433 #12|-|A|M|
+HCS200 KeeLoq|L|TX|OOK duty coded, 66-bit hopping code|400000|tx|line|rtl_433 #131|-|A|M|
+Somfy RTS|L|TX|Manchester 604 us, rolling code|604000|tx|line|rtl_433 #167|-|A|M|
+Nexa / KlikAanKlikUit|F|TX|OOK, each bit sent as a pair|250000|tx|line|rtl_433 #96|-|A|S|
+X10 RF|F|TX|NEC-like OOK with complement|560000|tx|line|rtl_433 #22|-|A|S|
+Waveman switch|F|TX|OOK tri-state|357000|tx|line|rtl_433 #4|-|A|S|
+Security+ 1.0|L|TX|ternary pulse width, two packets|500000|tx|line|rtl_433 #178|-|A|M|
+Honeywell door sensor|F|TX|Manchester OOK 345 MHz|139000|tx|line|rtl_433 #70|-|A|M|
+Wireless M-Bus mode S|L|TX|Manchester 32.768k, CRC per block|15200|tx|line|rtl_433 #105|-|B|L|FSK input file needed
+EM4100 tag|L|TX|Manchester, RF/64|256000|tx|line|sigrok em4100|R|A|S|
+T55xx downlink|L|TX|gap-coded field|80000|tx|line|sigrok t55xx|-|A|S|
+EM4305 downlink|L|TX|gap-coded field, other opcodes|80000|tx|line|sigrok em4305|-|A|S|
+HID Prox|L|TX|FSK2a over Manchester|64000|tx|line|own checker|-|B|M|
+ISO 14443A reader|L|TX|modified Miller, 106 kbit/s|2360|tx|line|sigrok miller|R|A|S|
+ISO 14443B reader|L|TX|NRZ-L with EGT, SOF, CRC-B|9440|tx|line|own checker|-|A|S|
+ISO 15693 reader|L|TX|1-of-4 pulse position|9440|tx|line|own checker|-|A|S|
+FeliCa reader|L|TX|Manchester 212 kbit/s|2360|tx|line|own checker|-|A|S|
+Qi power receiver|L|TX|biphase, 2 kbit/s|250000|tx|line|sigrok qi|R|A|S|
+Magnetic stripe (F2F)|L|TX|biphase, tracks 1 and 2|100000|tx|line|own checker|-|A|S|
+DCF77|L|TX|100 or 200 ms carrier drop|100000000|tx|line|sigrok dcf77|-|A|S|Scaled clock in simulation
+MSF60|L|TX|two bits per second|100000000|tx|line|own checker|-|A|S|
+WWVB|L|TX|0.2, 0.5, 0.8 s drops|200000000|tx|line|own checker|-|A|S|
+JJY|L|TX|0.2, 0.5, 0.8 s marks|200000000|tx|line|own checker|-|A|S|
+IRIG-B (DC shift)|L|TX|2, 5, 8 ms pulses, 100 per second|1000000|tx|line|own checker|-|A|S|
+SMPTE LTC|L|TX|biphase mark, 80-bit frame|208000|tx|line|libltc|-|A|M|
+POCSAG|L|TX|NRZ, BCH(31,21), batch sync|416000|tx|line|multimon-ng|-|A|M|
+Mode S / ADS-B|L|TX|pulse position 1 Mbit/s, CRC-24|500|tx|line|pyModeS|-|A|M|Baseband only. Never transmit it
+AX.25 over Bell 202|L|TX|HDLC, NRZI, AFSK 1200/2200 Hz|208000|tx|pwm|multimon-ng or direwolf|-|B|L|
+Morse code|N|TX|on-off keying|60000000|tx|line|sigrok morse|-|A|S|
+@Audio
+I2S|L|TX|clock, word select one bit early|667|spi|clk|sigrok i2s|R|A|M|40 clocks per bit, 46.9 kHz at 16 bits
+TDM / DSP mode|L|TX|frame sync pulse, n slots|500|spw|clk|sigrok tdm_audio|P|B|S|
+S/PDIF (AES3 coding)|L|TX|biphase mark, violation preambles|163|tx|line|sigrok spdif|P|B|S|48 kHz on the frozen core at a 49.152 MHz clock
+PDM microphone|L|RX|one-bit density stream, clock out|326|spw|clk|own model|-|B|S|3.07 Mbit/s fits the host port
+AC'97|L|TX+RX|12.288 MHz from the codec, 20-bit slots|81|ckrx|ckt|sigrok ac97|-|D|L|4.9 clocks per bit with an external clock
+ADAT Lightpipe|L|TX|NRZI, 12.288 Mbit/s|81|eng|eng|own checker|-|D|M|5 clocks per bit suits V2, but the host port is too slow for a stream
+Intel HD Audio|L|TX|24 MHz, double data rate|20|eng|none|none|-|D|L|
+@USB, Ethernet and computer buses
+USB low speed, sending|L|TX|NRZI, stuffing, differential|667|tx|pair|sigrok usb_signalling, usb_packet|R|A|M|No receive path, so not a working device
+USB low speed, device|V|TX+RX|same link, with an answer in 6.5 bit times|667|arx|pair|sigrok usb_packet, TinyUSB host|-|C|L|Needs fast turnaround and CRC on the chip, or canned answers
+USB full speed, sending|V|TX|12 Mbit/s|83|eng|eng|sigrok usb_signalling|2|C|M|5 clocks per bit, V2
+USB Power Delivery|L|TX|biphase mark, 4b5b, CRC-32|1667|tx|line|sigrok usb_power_delivery|R|A|S|
+10BASE-T, sending|L|TX|Manchester, preamble, CRC-32|50|eng|eng|own receiver + zlib|2|C|M|V2. 20 of 64 bytes live from the host
+10BASE-T link pulses / FLP|L|TX|100 ns pulses, 16 ms or 125 us|100|eng|eng|own checker|-|C|S|Needs a 6-clock pulse; the frozen core makes 4 or at least 8
+PS/2|L|TX+RX|device clock, odd parity|40000|slow|clk|sigrok ps2|R|A|S|
+HDMI-CEC|L|TX+RX|duty bits on a shared wire, ACK|600000|slow|ow|sigrok cec|R|A|S|
+Commodore IEC|L|TX|clock/data handshake, EOI|20000|slow|od|sigrok iec|-|B|M|
+Dreamcast Maple|L|TX|two wires swap clock and data|480|spw|pair|sigrok maple_bus|-|B|M|
+Wiegand|L|TX|pulse on one of two wires|50000|tx|wieg|sigrok wiegand|R|A|S|
+LPC bus|L|TX|4-bit multiplexed, frame signal|500|slow|par|sigrok lpc|-|C|L|Six pins in step over two threads; needs a parallel OUT
+HD44780, 4-bit|L|TX|parallel nibbles with strobe|1000|slow|par|own model, real LCD|-|B|M|Two threads in step
+Centronics / IEEE 1284|L|TX|8 data lines, strobe, busy|500|slow|par|sigrok parallel|-|C|M|Three threads in step, or a parallel OUT
+GPIB (IEEE-488)|L|TX+RX|8 data, 3-wire handshake, 5 control|500|slow|none|sigrok gpib|-|D|L|16 lines; only 8 pads are bidirectional
+@Out of reach of this chip
+10BASE-T, receiving|V|RX|Manchester 10 Mbit/s|50|eng|none|-|-|D|L|Clock recovery and a packet buffer
+USB full-speed device|V|TX+RX|12 Mbit/s|83|eng|none|-|-|D|L|Clock recovery, turnaround, endpoint buffers
+100BASE-TX|L|TX+RX|MLT-3, 125 MBd|8|eng|none|-|-|D|L|Twice the clock rate
+RMII / MII|L|TX+RX|50 or 25 MHz parallel|20|eng|none|-|-|D|L|
+EtherCAT|N|TX+RX|100BASE-TX link|8|eng|none|-|-|D|L|
+10BASE-T1S|L|TX+RX|differential Manchester 12.5 Mbit/s|40|eng|none|-|-|D|L|
+SpaceWire|L|TX+RX|data-strobe, starts at 10 Mbit/s|100|eng|none|-|-|D|L|Receiver must follow two wires
+MOST25|L|TX+RX|biphase 25 Mbit/s optical|20|eng|none|-|-|D|L|
+Hiperface DSL|L|TX+RX|8b10b, 9.375 MBd|107|eng|none|-|-|D|L|
+SD high speed / eMMC|V|TX+RX|4 or 8 lines, 50 MHz|20|eng|none|-|-|D|L|
+HyperBus / Octal SPI|L|TX+RX|8 lines, double rate|10|eng|none|-|-|D|L|
+eSPI|L|TX+RX|20 to 66 MHz, 4 lines|50|eng|none|-|-|D|L|
+MIPI D-PHY (CSI, DSI)|L|TX|differential above 80 Mbit/s|12|eng|none|-|-|D|L|
+TMDS / DVI|L|TX|8b10b-like, 250 Mbit/s and up|4|eng|none|-|-|D|L|
+SoundWire|L|TX+RX|double rate, 12 MHz|40|eng|none|-|-|D|L|
