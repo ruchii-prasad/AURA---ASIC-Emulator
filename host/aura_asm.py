@@ -97,8 +97,11 @@ def onewire(b,us):
     return prog(b,[setp(1,0),'s',pull(),setp(1,1,1),wait(480*us),setp(1,0,1),wait(70*us),inp(0),push(),wait(410*us),
        'b',pull(),ldx(8),'l',setp(1,1,1),wait(6*us),out(0,0,1,DATA),wait(7*us),inp(0),wait(50*us),setp(1,0,1),wait(7*us),djnz('l'),push(),jmp('b')])
 def ws2812(b,clk):
-    """Addressable LEDs on pin 0, most significant bit first. Keep the queue filled; a gap over 50 us latches the colours."""
-    n=lambda ns: round(clk*ns*1e-9); return prog(b,[setp(1,0),'s',pull(),ldx(8),'l',setp(1,1),wdl(n(350)),out(0,1,tag=DATA),wdl(n(350)),setp(1,0),wdl(n(550)),djnz('l'),jmp('s')])
+    """Addressable LEDs on pin 0, most significant bit first. Keep the queue filled; a gap over 50 us latches the colours.
+    High 350 ns for a 0, 750 ns for a 1, low 583 ns after a 1. k = clocks the program itself needs before the next rise: 4 for DJNZ, 12 for JMP, PULL and LDX
+    at the end of a byte. Checked at 60 and 27 MHz. Slower clocks cannot keep the low time at byte ends."""
+    n=lambda ns: round(clk*ns*1e-9); bit=lambda k: [setp(1,1),wdl(n(350)+4),out(0,1,tag=DATA),wdl(n(400)),setp(1,0)]+[wdl(max(0,n(583)-k))]*(n(583)-k>7)
+    return prog(b,[setp(1,0),'s',pull(),ldx(7),'l']+bit(4)+[djnz('l')]+bit(12)+[jmp('s')])
 # ---- added in sprint 2: firmware only, no RTL change
 def uart_rx_checked(b,B):
     """UART receiver that ignores start pulses shorter than half a bit and drops bytes with a low stop bit (then waits for the line to go high)."""
