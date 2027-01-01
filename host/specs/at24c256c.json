@@ -1,0 +1,8 @@
+{
+  "device": "AT24C256C",
+  "source": "Atmel-8568F-SEEPROM-AT24C256C-Datasheet, 01/2015, AC characteristics (read through components101.com, not from the maker's site)",
+  "conditions": "-40 to +85 C, CL = 100 pF, pull-up 10 kOhm at 1.7 V and 1.3 kOhm at 2.5 V and 5.5 V, input rise and fall times up to 50 ns, timing reference 0.5 VCC",
+  "parameters": {"tSU.DAT": {"meaning": "data setup before SCL rises", "min_ns": 100}},
+  "verified_for_this_device": false,
+  "note": "Set verified_for_this_device only after reading the marking on the chip and the maker's own datasheet for that exact part."
+}
