@@ -5,7 +5,7 @@ a=argparse.ArgumentParser(); a.add_argument("top"); a.add_argument("mod"); a.add
 a.add_argument("-t",default=None); a.add_argument("--gates"); a.add_argument("--swap",action="append",default=[],help="file.v=replacement.v"); a.add_argument("--svafile",default="tb/aura_sva.sv"); a.add_argument("--sva",action="store_true",help="assertions and coverage (Verilator)"); o=a.parse_args()
 R=pathlib.Path(__file__).resolve().parent.parent; os.chdir(R); T=o.t or f"{o.top}_{o.mod}"; B=R/"build"/T; B.mkdir(parents=True,exist_ok=True)
 top={"core":"aura_core","chip":"tt_um_aura","fpga":"top_tang9k"}[o.top]
-F=["pinsync","imem","aura_exec","aura_overlay","aura_core"]+(["aura_fifo","aura_gpio","aura_host","tt_um_aura"] if o.top!="core" else [])
+F=["pinsync","imem","aura_exec","aura_overlay","aura_xfer","aura_core"]+(["aura_fifo","aura_gpio","aura_host","tt_um_aura"] if o.top!="core" else [])
 sw=dict(x.split("=") for x in o.swap); src=[sw.get(f"{f}.v",f"rtl/{f}.v") for f in F]
 if o.top=='fpga': src+=['fpga/uart_spi_bridge.v','fpga/top_tang9k.v']
 if o.gates: src=[o.gates,"ihp/sg13cmos5l_udp.v","build/cells_zero_delay.v","ihp/RM_IHPSG13_1P_512x16_c2_bm_bist.v","ihp/RM_IHPSG13_1P_core_behavioral_bm_bist.v"]

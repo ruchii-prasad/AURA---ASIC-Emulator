@@ -6,7 +6,7 @@ SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v aura_host.v aura_gpio.v aura_fifo.v aura_core.v aura_exec.v aura_overlay.v pinsync.v imem.v sram_bb.v
+PROJECT_SOURCES = project.v aura_host.v aura_gpio.v aura_fifo.v aura_core.v aura_exec.v aura_xfer.v aura_overlay.v pinsync.v imem.v sram_bb.v
 
 # Behavioural model of the IHP SRAM macro (RTL and gate level simulation).
 # SIM also skips the macro's blackbox declaration in src/sram_bb.v.

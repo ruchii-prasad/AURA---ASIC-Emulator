@@ -4,7 +4,8 @@
 Y=${YOSYS:-yowasp-yosys}; mkdir -p build
 sed "s/else if (|cut) clash<=1;/else if (|cut) clash<=1; else if (ov_we \&\& ov_tag==6) clash<=0;/" baseline/overlay_slot.v > build/gold.v
 # usage: equiv.sh [off|idle|break]   off: EXT=0    idle: EXT=1 with address 7 never written    break: planted bug, must fail
-E=0; cp rtl/aura_overlay.v build/gate.v
+# V2: the overlay has an extra input pair for the shift engines. It is tied off here; prove.sh keeps its contract for that case too.
+E=0; sed 's/^  input wire \[15:0\] em, ex,.*$//; s/^  integer i,k,c,e; .*$/&\n  wire [15:0] em=0, ex=0;/' rtl/aura_overlay.v > build/gate.v; grep -q 'em=0, ex=0' build/gate.v || exit 1
 [ "$1" = break ] && sed -i "s/7'd1;/7'd2;/" build/gate.v
 [ "$1" = idle ] && E=1 && sed -i "s/ov_we && ov_addr==7/1'b0/" build/gate.v
 $Y -p "

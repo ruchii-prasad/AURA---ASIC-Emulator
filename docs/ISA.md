@@ -26,7 +26,30 @@ Status: matches `rtl/` on this commit. The 13 instructions are the same as in th
 | 11 | RAISE | [1:0] flag | Raise a flag seen by all threads |
 | 12 | CLR | [3:0] event | Forget an event |
 
-Events 0-3: rising edge on own pin 0-3. 4-7: falling edge. 8-11: flags 0-3. Opcodes 13-15 do nothing.
+Events 0-3: rising edge on own pin 0-3. 4-7: falling edge. 8-11: flags 0-3. Opcode 15 does nothing. Opcodes 13 and 14 exist only in V2, see [below](#v2-shift-engine).
+
+## V2 shift engine
+
+Only on branch `aura-v2`. The frozen chip treats both opcodes as "do nothing", so every older program runs unchanged.
+
+| Op | Name | Fields | Action |
+|---|---|---|---|
+| 13 | XFER | [11] = 0, [10:9] format, [8] MSB first, [7] variant, [6:4] bits - 1, [3:0] clocks - 1 | Hand OSR to this thread's engine. Waits only if one byte is already waiting behind the running one. OSR, T and X keep their values |
+| 13 | XRD | [11] = 1, [8] MSB first | Wait for the byte received during an XFER, ISR = byte |
+| 14 | LDO | [7:0] | OSR = value. Sends constants without the host |
+
+| Format | Pin 1 | Pin 0 | One bit takes | Variant = 1 |
+|---|---|---|---|---|
+| 0 plain | data | untouched | `clocks` | no effect |
+| 1 pair | data | inverted data | `clocks` | pin 0 = same data, so a 0 pulls both wires low |
+| 2 clocked | data | clock, from the level it had | 2 x `clocks` | SPI clock phase 1 |
+| 3 Manchester | 0 = high-low, 1 = low-high | inverted | 2 x `clocks` | the opposite code |
+
+- **Start.** The first bit appears one clock later than a `SETP` in the same slot would, and keeps the phase set by `WDL` or `WEV`.
+- **No gaps.** If the next `XFER` runs before the byte ends, it follows without a gap, in any format and bit length.
+- **Input** is thread pin 2. Each bit is sampled as the pad was just before the engine's next edge leaves the chip.
+- **Collect in time.** An uncollected byte is replaced by the next one.
+- **Overlay.** Tags do not delay engine edges. If a `SETP` or a delayed write hits the same pin in the same clock, the engine wins.
 
 ## Timing contract
 

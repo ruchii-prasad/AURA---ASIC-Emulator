@@ -15,6 +15,7 @@ project:
     - "aura_fifo.v"
     - "aura_core.v"
     - "aura_exec.v"
+    - "aura_xfer.v"
     - "aura_overlay.v"
     - "pinsync.v"
     - "imem.v"

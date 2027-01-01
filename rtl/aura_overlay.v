@@ -23,6 +23,7 @@ module aura_overlay #(parameter EXT=1) (
   input wire clk, rst, run, go, input wire [1:0] tid, ph, input wire [15:0] now, ir,
   input wire [3:0] pm, om, pv, ov,
   input wire ov_we, input wire [2:0] ov_addr, input wire [5:0] ov_base, ov_mask,
+  input wire [15:0] em, ex,                          // V2: pin values from the shift engines. They win if both write a pin in one clock
   output wire [15:0] po, oe, output reg clash);
   integer i,k,c,e;                                  // one loop variable per block
   // ---- tag of the instruction in the execute stage: SETP [11:9], OUT [6:4]
@@ -102,7 +103,7 @@ module aura_overlay #(parameter EXT=1) (
       if (sf[k] && sm[k][i]) begin wm[16*so[k]+4*k+i]=1; wx[16*so[k]+4*k+i]=sx[k][i]; end
     end
   end
-  always @(posedge clk) if (rst) a<=32'h0000ffff; else a <= (a&~wm) | (wx&wm);
+  always @(posedge clk) if (rst) a<=32'h0000ffff; else a <= (((a&~wm) | (wx&wm)) & ~{16'd0,em}) | {16'd0,ex&em};
   assign {oe,po} = a;
 `ifdef FORMAL
 `include "formal/props.vh"

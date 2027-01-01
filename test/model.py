@@ -9,9 +9,10 @@ Thread k owns the slots where now % 4 == k. For a slot at clock n:
 """
 M16=0xffff
 class Thread:
-    def __init__(s,k,base): s.k=k; s.pc=base; s.t=s.x=s.osr=s.isr=s.ph=0; s.pend={}; s.rx=0; s.cleared=None
+    def __init__(s,k,base): s.k=k; s.pc=base; s.t=s.x=s.osr=s.isr=s.ph=0; s.pend={}; s.rx=0; s.cleared=None; s.xb=s.xe=-99; s.xtail=False; s.xrest=-99; s.xidle=1; s.xr=[]
 class Model:
-    def __init__(s,prog,phase=1,aw=9,table=None,seed=1,ver=7):
+    def __init__(s,prog,phase=1,aw=9,table=None,seed=1,ver=7,lag=3):
+        s.lag=lag; s.eng={}                       # V2 shift engines: clock -> [(mask, value)], applied after everything else
         u=sorted(set((table or {}).values())); s.pr={i+1:v for i,v in enumerate(u)}; s.sel={t:u.index(v)+1 for t,v in (table or {}).items()}
         # ver 1-3: one pending write per pin, a newer write replaces it.
         # ver 4+ : one delayed write per thread, landed early if a newer write needs its place or pin.
@@ -51,6 +52,11 @@ class Model:
         for m,v,isoe in s.wr.pop(n,()):
             if isoe: s.oe=s.oe&~m|v&m
             else: s.po=s.po&~m|v&m
+        for m,f in s.eng.pop(n,()): s.po=s.po&~m|(m if f() else 0)
+        for h in s.th:
+            if h.xrest==n: h.xidle=s.po>>4*h.k&1       # engine starts from rest: the clock line's level two clocks before the first bit
+            for q in h.xr:
+                if n in q['at']: q['v']=q['v']<<1|pin>>4*h.k+2&1
         for k,v in s.rxh.pop(n,()): s.th[k].rx=v
         txp,rxp=s.txp.pop(n,0),s.rxp.pop(n,0)
         k=now&3
@@ -135,4 +141,30 @@ class Model:
             else: nx=h.pc
         elif op==11: s.ev.setdefault(n,[]).append(ir&3)
         elif op==12: clear(ir&15)
+        elif op==13 and not ir>>11&1:
+            if h.xb>n: nx=h.pc                         # a byte is already waiting behind the running one
+            else: s.xfer(n,h,ir,ph)
+        elif op==13:
+            got=[q for q in h.xr if q['end']+s.lag<=n]
+            if got:
+                v=got[-1]['v']; h.isr=v if ir>>8&1 else int(f'{v:08b}'[::-1],2); h.xr=[q for q in h.xr if q['end']+s.lag>n+1]
+            else: nx=h.pc
+        elif op==14: h.osr=ir&255
         h.pc=nx
+
+    def xfer(s,n,h,ir,ph):
+        """One byte. Bit i is on the pin from clock b0+i*bit. Its input sample is the pad value just before the next bit replaces it."""
+        fm,var,nb,w=ir>>9&3,ir>>7&1,(ir>>4&7)+1,(ir&15)+1; d=h.osr if ir>>8&1 else int(f'{h.osr:08b}'[::-1],2)
+        bit=w*(2 if fm>=2 else 1); b0=max(n+3+ph,h.xe)     # h.xe: where the byte before it ends
+        if b0>h.xe+h.xtail: h.xrest=b0-2
+        def put(c,p,f): s.eng.setdefault(c,[]).append((1<<4*h.k+p,f))
+        for i in range(nb):
+            v=d>>(7-i)&1; c=b0+i*bit
+            if fm<3: put(c,1,lambda v=v:v)
+            if fm==1: put(c,0,lambda v=v:v if var else 1-v)
+            for q in (0,1) if fm>1 else ():
+                if fm==2: put(c+q*w,0,lambda q=q: h.xidle^q^var)
+                else: x=v^(q==var); put(c+q*w,1,lambda x=x:x); put(c+q*w,0,lambda x=x:1-x)
+        h.xb=b0; h.xe=b0+nb*bit; h.xtail=fm==2 and not var
+        if h.xtail: put(h.xe,0,lambda: h.xidle)
+        h.xr.append({'end':h.xe,'at':[b0+(i+1)*bit for i in range(nb)],'v':0})

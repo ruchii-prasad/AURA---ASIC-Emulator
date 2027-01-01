@@ -90,7 +90,7 @@ All of these are programs in [`host/aura_asm.py`](host/aura_asm.py). Results are
 | 1-Wire | Controller | Reset, presence and byte write | |
 | SWD | Controller | Reads the identity register of an ARM debug port model. Added as a program, with no RTL change | Identity read only |
 
-10BASE-T Ethernet is out of reach, since a thread acts only once every four clocks. Low-speed USB has not been demonstrated.
+10BASE-T Ethernet is out of reach for the frozen design, since a thread acts only once every four clocks. Branch `aura-v2` adds a shift engine that sends it in simulation, see [the V2 report](docs/AURA_V2_IMPLEMENTATION_REPORT.md). Low-speed USB has not been demonstrated.
 
 ## The timing overlay in one picture
 

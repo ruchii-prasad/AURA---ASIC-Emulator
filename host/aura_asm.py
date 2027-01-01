@@ -15,6 +15,10 @@ def pull(): return 9<<12
 def push(): return 10<<12
 def raise_(f): return 11<<12|f
 def clr(e): return 12<<12|e
+# ---- V2: shift engine. fmt 0 plain, 1 with inverted data on pin 0, 2 clocked, 3 Manchester. c = clocks per bit, or per half bit in fmt 2 and 3
+def xfer(fmt,c,n=8,msb=1,var=0): assert 1<=c<=16 and 1<=n<=8; return 13<<12|fmt<<9|msb<<8|var<<7|(n-1)<<4|(c-1)
+def xrd(msb=1): return 13<<12|1<<11|msb<<8
+def ldo(v): return 14<<12|v
 def djnz(l): return (6<<12,l)
 def jmp(l): return (7<<12,l)
 def jpin(pin,pol,l): return (8<<12|pol<<11|pin<<9,l)

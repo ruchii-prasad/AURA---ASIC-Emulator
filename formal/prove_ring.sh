@@ -31,7 +31,7 @@ module top(input wire [255:0] rom, input wire clk, rst, run, input wire [15:0] p
   reg [2:0] n=0; always @(posedge clk) if (n!=7) n<=n+1; always @* if (n<1) assume(rst);
   wire [1499:0] da,db; wire [3:0] pa,pb,qa,qb; wire [31:0] ra,rb; wire [15:0] na,nb;
   core_old #(.AW(4),.PADSYNC(1)) a(.clk(clk),.rst(rst),.run(run),.iwe(1'b0),.iwa(4'd0),.iwd(16'd0),.ov_we(1'b0),.ov_addr(3'd0),.ov_base(6'd0),.ov_mask(6'd0),.pin_in(pin),.txd(txd),.txv(txv),.rxr(rxr),.txp(pa),.rxp(qa),.rxd(ra),.now(na),.rom(rom),.dbg(da));
-  `NEW     #(.AW(4),.PADSYNC(1)) b(.clk(clk),.rst(rst),.run(run),.iwe(1'b0),.iwa(4'd0),.iwd(16'd0),.ov_we(1'b0),.ov_addr(3'd0),.ov_base(6'd0),.ov_mask(6'd0),.pin_in(pin),.txd(txd),.txv(txv),.rxr(rxr),.txp(pb),.rxp(qb),.rxd(rb),.now(nb),.rom(rom),.dbg(db));
+  `NEW #(.AW(4),.PADSYNC(1),.XE(0)) b(.clk(clk),.rst(rst),.run(run),.iwe(1'b0),.iwa(4'd0),.iwd(16'd0),.ov_we(1'b0),.ov_addr(3'd0),.ov_base(6'd0),.ov_mask(6'd0),.pin_in(pin),.txd(txd),.txv(txv),.rxr(rxr),.txp(pb),.rxp(qb),.rxd(rb),.now(nb),.rom(rom),.dbg(db));
   // history flops have no reset, so compare once they have been filled; the instruction registers need the same few clocks after a reset
   reg [2:0] w=0; always @(posedge clk) w <= rst ? 3'd0 : w!=7 ? w+1'b1 : w; reg [3:0] f=0; always @(posedge clk) if (f!=15) f<=f+1'b1;
   wire [1499:0] d=da^db; localparam ST=0;
