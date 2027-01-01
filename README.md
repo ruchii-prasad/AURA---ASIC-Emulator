@@ -86,7 +86,7 @@ All of these are programs in [`host/aura_asm.py`](host/aura_asm.py). Results are
 | SPI | Peripheral, mode 0 | 60 clocks per bit, 1 MHz | 48 clocks per bit and faster fail |
 | I²C | Controller | 100.0 kHz, and 361 kHz at the 400 kHz setting, with clock stretching | A bus that stays stuck stops this thread until a core reset. No arbitration |
 | I²C | Peripheral | Writes, repeated-start reads, wrong address refused | Tested against AURA's own controller |
-| WS2812 | Transmit | 24 bits decoded correctly; high times 283 ns and 633 ns | Not tested on LEDs |
+| WS2812 | Transmit | Read by sigrok; high times 350 ns and 750 ns, within the WS2812B data sheet limits | Not tested on LEDs |
 | 1-Wire | Controller | Reset, presence and byte write | |
 | SWD | Controller | Reads the identity register of an ARM debug port model. Added as a program, with no RTL change | Identity read only |
 

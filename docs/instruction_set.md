@@ -62,7 +62,7 @@ blink = prog(0, [setp(1, 0),
 | Program | Words | Program | Words |
 |---|---|---|---|
 | `uart_tx`, `uart_rx` | 10 each | `i2c_read` | 95 |
-| `ws2812` | 11 | `i2c_write` | 69 |
+| `ws2812` | 17 | `i2c_write` | 69 |
 | `spi_target` | 14 | `i2c_target` | 65 |
 | `spi_mode`, `spi_frame`, one byte | 17 each | `onewire` | 36 |
 

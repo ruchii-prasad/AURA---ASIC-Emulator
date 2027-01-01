@@ -62,10 +62,11 @@ Every protocol is a function in [`host/aura_asm.py`](../host/aura_asm.py) that r
 |---|---|
 | Program | `ws2812(b, clk)`, pin 0, most significant bit first |
 | Tested | Three bytes decoded correctly |
-| High time | 283 ns for a 0, 633 ns for a 1 |
+| High time | 350 ns for a 0, 750 ns for a 1 |
+| Low time | 983 ns after a 0, 583 ns after a 1, also between bytes |
 | Use | Keep the queue filled: a long gap ends the frame |
 
-The timing was not compared with a particular LED's datasheet, and no LED was driven.
+The times meet the limits of the WS2812B data sheet and of its V5 edition (`tb/test_ws2812.py`). No LED was driven.
 
 ### 1-Wire
 
