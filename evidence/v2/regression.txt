@@ -1,0 +1,325 @@
+== lint 11:47:32
+${VERILATOR:-verilator} --lint-only -Wall -Wno-TIMESCALEMOD -Wno-UNUSEDSIGNAL --top-module tt_um_aura -Irtl rtl/*.v
+Can't exec "/home/claude/vl/bin": Permission denied at /home/claude/vl/bin/verilator line 272.
+Use of uninitialized value in string eq at /home/claude/vl/bin/verilator line 272.
+sh: 1: exec: /home/claude/vl/bin: Permission denied
+%Error: Command Failed ulimit -s unlimited 2>/dev/null; exec /home/claude/vl/bin --lint-only -Wall -Wno-TIMESCALEMOD -Wno-UNUSEDSIGNAL --top-module tt_um_aura -Irtl rtl/aura_core.v rtl/aura_exec.v rtl/aura_fifo.v rtl/aura_gpio.v rtl/aura_host.v rtl/aura_overlay.v rtl/aura_xfer.v rtl/imem.v rtl/pinsync.v rtl/timescale.v rtl/tt_um_aura.v
+make: *** [Makefile:19: lint] Error 126
+exit 2
+== prove 11:47:32
+formal/prove.sh
+contract: Induction step proven: SUCCESS!
+MUST_FAIL_wrong_by_one: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_no_overtake_rule: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_tagged_also_exact: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_lands_late: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_silent_cut: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_counts_other_profiles: SAT temporal induction proof finished - model found for base case: FAIL!
+MUST_FAIL_gates_other_profiles: SAT temporal induction proof finished - model found for base case: FAIL!
+exit 0
+== equiv 11:49:15
+scripts/equiv.sh off; scripts/equiv.sh idle; ! scripts/equiv.sh break
+No selected unproven $equiv cells found in eq.
+Proved 0 previously unproven $equiv cells.
+  Of those cells 304 are proven and 0 are unproven.
+  Equivalence successfully proven!
+No selected unproven $equiv cells found in eq.
+Proved 0 previously unproven $equiv cells.
+  Of those cells 304 are proven and 0 are unproven.
+  Equivalence successfully proven!
+Proved 0 previously unproven $equiv cells.
+ERROR: Found 7 unproven $equiv cells in 'equiv_status -assert'.
+  Of those cells 297 are proven and 7 are unproven.
+Found a total of 7 unproven $equiv cells.
+exit 0
+== ring 11:49:19
+formal/prove_ring.sh
+new: Induction step proven: SUCCESS! 
+new_f1: SAT temporal induction proof finished - model found for base case: FAIL! 
+new_f2: SAT temporal induction proof finished - model found for base case: FAIL! 
+exit 0
+== test 11:50:22
+scripts/run.py core test_core -t core
+TESTS=8 PASS=8 FAIL=0 SKIP=0
+test_core.anchored_deadline    PASS
+test_core.four_protocols       PASS
+test_core.golden_lockstep      PASS
+test_core.isolation            PASS
+test_core.reaction_limits      PASS
+test_core.reaction_time        PASS
+test_core.spi_fastest          PASS
+test_core.uart_edge_error      PASS
+scripts/run.py core test_overlay -t overlay
+TESTS=8 PASS=8 FAIL=0 SKIP=0
+test_overlay.o1_lockstep_with_overlay             PASS
+test_overlay.o2_only_the_tagged_edge_moves        PASS
+test_overlay.o3_find_hidden_setup_time            PASS
+test_overlay.o4_open_loop_replay_baseline         PASS
+test_overlay.o5_random_window_finds_hidden_hole   PASS
+test_overlay.o6_measure_device_response           PASS
+test_overlay.o7_overtaken_edges                   PASS
+test_overlay.o8_two_tagged_pins                   PASS
+scripts/run.py core test_contract -t contract
+TESTS=9 PASS=9 FAIL=0 SKIP=0
+test_contract.t1_every_tag_every_profile   PASS
+test_contract.t2_all_delays_and_windows    PASS
+test_contract.t3_seed_repeats              PASS
+test_contract.t4_reset_during_pending      PASS
+test_contract.t5_live_table_change         PASS
+test_contract.t6_four_threads_at_once      PASS
+test_contract.t7_conflict_flag_and_clear   PASS
+test_contract.t8_long_lockstep_with_wrap   PASS
+test_contract.t9_single_edge_fires_once    PASS
+scripts/run.py core test_char -t char
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_char.e1_lockstep                                   PASS
+test_char.e2_only_the_chosen_edge_moves                 PASS
+test_char.e3_same_delays_when_the_device_changes_pace   PASS
+test_char.e4_which_bit_is_weak                          PASS
+test_char.e5_random_quality                             PASS
+scripts/run.py chip test_chip -t chip
+TESTS=10 PASS=10 FAIL=0 SKIP=0
+test_chip.h10_pad_to_pad_reaction               PASS
+test_chip.h1_identity_and_status                PASS
+test_chip.h2_four_protocols_through_the_pads    PASS
+test_chip.h3_any_pin_anywhere                   PASS
+test_chip.h4_live_delay_sweep                   PASS
+test_chip.h5_same_seed_same_pads                PASS
+test_chip.h6_queues                             PASS
+test_chip.h7_fastest_host_clock                 PASS
+test_chip.h8_programs_protected_while_running   PASS
+test_chip.h9_queue_order_and_unconnected_pads   PASS
+scripts/run.py chip test_demo -t demo
+TESTS=6 PASS=6 FAIL=0 SKIP=0
+test_demo.m1_programs_talk_to_the_models   PASS
+test_demo.m2_i2c_measurement               PASS
+test_demo.m3_random_runs_are_explained     PASS
+test_demo.m4_spi_measurement               PASS
+test_demo.m5_waveform_for_the_guide        PASS
+test_demo.m6_two_byte_address_campaign     PASS
+scripts/run.py core test_programs -t programs
+TESTS=6 PASS=6 FAIL=0 SKIP=0
+test_programs.p1_uart_standard_rates                     PASS
+test_programs.p2_spi_all_modes                           PASS
+test_programs.p3_spi_peripheral                          PASS
+test_programs.p4_i2c_rate                                PASS
+test_programs.p5_i2c_peripheral_against_our_controller   PASS
+test_programs.p6_ws2812_and_onewire                      PASS
+scripts/run.py fpga test_fpga -t fpga -s icarus
+TESTS=1 PASS=1 FAIL=0 SKIP=0
+test_fpga.b1_bridge            PASS
+exit 0
+== xfer 12:10:37
+scripts/run.py core test_xfer -t xfer
+TESTS=7 PASS=7 FAIL=0 SKIP=0
+test_xfer.x1_lockstep          PASS
+test_xfer.x2_rate_and_gap      PASS
+test_xfer.x3_spi_modes         PASS
+test_xfer.x4_ethernet          PASS
+test_xfer.x5_usb_full_speed    PASS
+test_xfer.x6_flexray_10M       PASS
+test_xfer.x7_spdif             PASS
+scripts/run.py chip test_xfer_chip -t xfer_chip
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_xfer_chip.y1_four_spi_at_once    PASS
+test_xfer_chip.y2_round_trip_margin   PASS
+test_xfer_chip.y3_ethernet            PASS
+test_xfer_chip.y4_longest_burst       PASS
+test_xfer_chip.y5_usb_and_spdif       PASS
+exit 0
+== protocols 12:12:15
+scripts/run.py core test_protocols -s icarus -t protocols
+TESTS=10 PASS=10 FAIL=0 SKIP=0
+test_protocols.can               PASS
+test_protocols.dali_forward      PASS
+test_protocols.dht22_sensor      PASS
+test_protocols.dmx               PASS
+test_protocols.i2s_audio         PASS
+test_protocols.infrared_nec      PASS
+test_protocols.jtag              PASS
+test_protocols.lin_bus           PASS
+test_protocols.mdio_port         PASS
+test_protocols.ps2               PASS
+scripts/run.py core test_protocols2 -s icarus -t protocols2
+TESTS=10 PASS=10 FAIL=0 SKIP=0
+test_protocols2.flexray_frame        PASS
+test_protocols2.hdmi_cec             PASS
+test_protocols2.nes_gamepad          PASS
+test_protocols2.nfc_reader           PASS
+test_protocols2.qi_charger           PASS
+test_protocols2.rfid_em4100          PASS
+test_protocols2.sd_card              PASS
+test_protocols2.usb_low_speed        PASS
+test_protocols2.usb_power_delivery   PASS
+test_protocols2.wiegand_card         PASS
+scripts/run.py chip test_protocols_chip -s icarus -t protocols_chip
+TESTS=4 PASS=4 FAIL=0 SKIP=0
+test_protocols_chip.four_at_once   PASS
+test_protocols_chip.four_more      PASS
+test_protocols_chip.last_two       PASS
+test_protocols_chip.usb_sd_nes     PASS
+exit 0
+== later 12:18:48
+for t in test_adv test_threads test_ovl_pads test_proto test_bench; do scripts/run.py chip $t -t $t || exit 1; done
+TESTS=12 PASS=12 FAIL=0 SKIP=0
+test_adv.a1_random_host_traffic                      PASS
+test_adv.a2_DEFECT_drop_flag_race                    PASS
+test_adv.a3_reset_at_any_time                        PASS
+test_adv.a4_stop_and_resume                          PASS
+test_adv.a5_DEFECT_connecting_a_pad_makes_an_event   PASS
+test_adv.a6_connect_then_core_reset                  PASS
+test_adv.a7_DEFECT_long_gap_reads_short              PASS
+test_adv.a8_DEFECT_wait_after_long_stall             PASS
+test_adv.a9_raise_and_wait_cures_a8                  PASS
+test_adv.b1_host_clock_margin                        PASS
+test_adv.c1_gap_whole_range                          PASS
+test_adv.c2_new_program_after_stop                   PASS
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_threads.t1_no_thread_disturbs_another              PASS
+test_threads.t2_four_different_protocols_one_is_stuck   PASS
+test_threads.t3_fair_turns                              PASS
+test_threads.t4_flags_between_threads                   PASS
+test_threads.t5_restart_needs_all_four                  PASS
+TESTS=8 PASS=8 FAIL=0 SKIP=0
+test_ovl_pads.v1_every_tag_every_profile    PASS
+test_ovl_pads.v2_seeds                      PASS
+test_ovl_pads.v3_longest_delay              PASS
+test_ovl_pads.v4_four_threads_together      PASS
+test_ovl_pads.v5_back_to_back               PASS
+test_ovl_pads.v6_chosen_edge_only           PASS
+test_ovl_pads.v7_reset_with_edges_waiting   PASS
+test_ovl_pads.v8_known_limits               PASS
+TESTS=8 PASS=8 FAIL=0 SKIP=0
+test_proto.i1_i2c_transactions             PASS
+test_proto.i2_i2c_stretch_and_dead_bus     PASS
+test_proto.s1_spi_modes                    PASS
+test_proto.u1_uart_patterns_back_to_back   PASS
+test_proto.u2_uart_rate_error              PASS
+test_proto.u3_uart_bad_frames              PASS
+test_proto.x1_new_protocol_swd             PASS
+test_proto.x2_leds_and_onewire             PASS
+TESTS=2 PASS=2 FAIL=0 SKIP=0
+test_bench.n1_bench_predictions   PASS
+test_bench.n2_demo_rehearsal      PASS
+exit 0
+== mutate 12:35:59
+python3 scripts/mutate.py
+CAUGHT aura_overlay.v - phase lost
+CAUGHT aura_overlay.v - tagged write also exact
+CAUGHT aura_overlay.v - no early landing, same pin
+CAUGHT aura_overlay.v - window off by one
+CAUGHT aura_overlay.v - tag 7 wrong profile
+CAUGHT aura_overlay.v - flag never set
+CAUGHT aura_overlay.v - edge counter counts all profiles
+CAUGHT aura_overlay.v - edge counter never stops
+CAUGHT aura_overlay.v - three steps per draw
+CAUGHT aura_overlay.v - draw counted for fixed delays
+CAUGHT aura_host.v - read loses a byte when aborted
+CAUGHT aura_host.v - program writable while running
+CAUGHT aura_host.v - run starts in any phase
+CAUGHT aura_host.v - drop flag dead
+CAUGHT aura_gpio.v - input map ignores enable
+CAUGHT aura_gpio.v - ui7 wired to ui3
+CAUGHT aura_gpio.v - push-pull bit ignored
+CAUGHT aura_fifo.v - overfull queue overwrites
+18/18 caught
+exit 0
+== gates 12:44:19
+scripts/synth_all.sh
+core_original: std-cell area 57088 um2 | flops 689 | combinational cells 1802 | tie cells 754
+core_overlay1: std-cell area 78201 um2 | flops 893 | combinational cells 2768 | tie cells 957
+core_ext0: std-cell area 93512 um2 | flops 1102 | combinational cells 3129 | tie cells 1166
+core_ext: std-cell area 94811 um2 | flops 1115 | combinational cells 3172 | tie cells 1179
+chip_ext0: std-cell area 148896 um2 | flops 1666 | combinational cells 5098 | tie cells 1730
+chip_ext: std-cell area 150932 um2 | flops 1679 | combinational cells 5239 | tie cells 1743
+chip_xe0: std-cell area 125534 um2 | flops 1381 | combinational cells 4375 | tie cells 1445
+chip_xe1: std-cell area 133583 um2 | flops 1465 | combinational cells 4673 | tie cells 1529
+python3 scripts/cells_for_icarus.py
+scripts/run.py chip test_chip -s icarus --gates build/chip_ext.nl.v -t gates_chip -k "h1|h4|h6|h9"
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_chip.h10_pad_to_pad_reaction               PASS
+test_chip.h1_identity_and_status                PASS
+test_chip.h4_live_delay_sweep                   PASS
+test_chip.h6_queues                             PASS
+test_chip.h9_queue_order_and_unconnected_pads   PASS
+scripts/run.py chip test_xfer_chip -s icarus --gates build/chip_ext.nl.v -t gates_xfer -k "y1|y5"
+TESTS=2 PASS=2 FAIL=0 SKIP=0
+test_xfer_chip.y1_four_spi_at_once   PASS
+test_xfer_chip.y5_usb_and_spdif      PASS
+scripts/run.py chip test_demo -s icarus --gates build/chip_ext.nl.v -t gates_demo -k m1
+TESTS=1 PASS=1 FAIL=0 SKIP=0
+test_demo.m1_programs_talk_to_the_models   PASS
+exit 0
+== submission 12:49:32
+rm -rf build/submission && mkdir -p build
+python3 scripts/make_submission.py build/submission tt_um_ruchii_prasad_aura
+wrote build/submission with 11 source files
+exit 0
+== fpga 12:49:32
+fpga/build.sh; fpga/build.sh slow
+Warning: Replacing memory \pend with list of registers. See rtl/aura_core.v:71
+Warning: Replacing memory \hist with list of registers. See rtl/aura_core.v:49
+Warning: Replacing memory \fh with list of registers. See rtl/aura_core.v:39
+Warning: Replacing memory \rh with list of registers. See rtl/aura_core.v:39
+Warning: Replacing memory \st with list of registers. See rtl/aura_overlay.v:92
+Warning: Replacing memory \sx with list of registers. See rtl/aura_overlay.v:92
+Warning: Replacing memory \fp with list of registers. See rtl/aura_overlay.v:91
+Warning: Replacing memory \fx with list of registers. See rtl/aura_overlay.v:91
+Warning: Replacing memory \sm with list of registers. See rtl/aura_overlay.v:87
+Warning: Replacing memory \fm with list of registers. See rtl/aura_overlay.v:87
+Warning: Replacing memory \prof with list of registers. See rtl/aura_overlay.v:39
+Warning: Failed to route net 'aura.gpio.ui[2]' from X28Y28/F6 to X24Y22/D4 using dedicated routing.
+1 warning, 0 errors
+Info:                          Sink aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:      logic  0.06  15.99 Source aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  15.99 Net aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT_CIN (6,16) -> (7,16)
+Info:                          Sink aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT.CIN
+Info:      logic  0.06  16.04 Source aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  16.04 Net aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN (7,16) -> (7,16)
+Info:                          Sink aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM.CIN
+Info:      logic  0.56  16.61 Source aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM.SUM
+Info:    routing  0.00  16.61 Net aura.core.ovl.st[0]_DFFE_Q_D (7,16) -> (7,16)
+Info:                          Sink aura.core.ovl.st[3]_DFFE_Q.D
+Info:      setup  0.40  17.01 Source aura.core.ovl.st[3]_DFFE_Q.D
+Info: Max frequency for clock 'aura.clk': 58.80 MHz (PASS at 27.00 MHz)
+-rw-r--r-- 1 root root 3556680 Jan  1 12:51 fpga/build/aura.fs
+Warning: Replacing memory \pend with list of registers. See rtl/aura_core.v:71
+Warning: Replacing memory \hist with list of registers. See rtl/aura_core.v:49
+Warning: Replacing memory \fh with list of registers. See rtl/aura_core.v:39
+Warning: Replacing memory \rh with list of registers. See rtl/aura_core.v:39
+Warning: Replacing memory \st with list of registers. See rtl/aura_overlay.v:92
+Warning: Replacing memory \sx with list of registers. See rtl/aura_overlay.v:92
+Warning: Replacing memory \fp with list of registers. See rtl/aura_overlay.v:91
+Warning: Replacing memory \fx with list of registers. See rtl/aura_overlay.v:91
+Warning: Replacing memory \sm with list of registers. See rtl/aura_overlay.v:87
+Warning: Replacing memory \fm with list of registers. See rtl/aura_overlay.v:87
+Warning: Replacing memory \prof with list of registers. See rtl/aura_overlay.v:39
+Warning: Failed to route net 'aura.gpio.ui[2]' from X28Y28/F6 to X24Y24/D2 using dedicated routing.
+1 warning, 0 errors
+Info:                          Sink aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.CIN
+Info:      logic  0.06  16.04 Source aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT.COUT
+Info:    routing  0.00  16.04 Net aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT_CIN (18,17) -> (19,17)
+Info:                          Sink aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT.CIN
+Info:      logic  0.06  16.09 Source aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN_ALU_COUT.COUT
+Info:    routing  0.00  16.09 Net aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM_CIN (19,17) -> (19,17)
+Info:                          Sink aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM.CIN
+Info:      logic  0.56  16.66 Source aura.core.ovl.st[0]_DFFE_Q_D_ALU_SUM.SUM
+Info:    routing  0.00  16.66 Net aura.core.ovl.st[0]_DFFE_Q_D (19,17) -> (19,17)
+Info:                          Sink aura.core.ovl.st[3]_DFFE_Q.D
+Info:      setup  0.40  17.06 Source aura.core.ovl.st[3]_DFFE_Q.D
+Info: Max frequency for clock 'aura.clk': 58.63 MHz (PASS at 4.00 MHz)
+-rw-r--r-- 1 root root 3556680 Jan  1 12:53 fpga/build/aura_slow.fs
+exit 0
+== provechip 12:53:28
+formal/prove_adv.sh
+fifo: PROVED (want PROVED)
+chip: UNDECIDED (want PROVED)
+bug_fifo_overwrites: REJECTED (want REJECTED)
+bug_fifo_underflow: REJECTED (want REJECTED)
+core_and_queues: REJECTED (want PROVED)
+bug_wrong_thread_flag: REJECTED (want REJECTED)
+bug_ignores_full: REJECTED (want REJECTED)
+bug_threads_start_apart: REJECTED (want REJECTED)
+make: *** [Makefile:46: prove-chip] Error 1
+exit 2
+== end 12:54:50

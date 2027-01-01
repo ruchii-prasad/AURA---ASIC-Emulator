@@ -11,7 +11,7 @@ sed -e 's/output reg clash);/output reg clash, output wire [`WO-1:0] od);/' -e '
 sed -e 's/output wire \[15:0\] em, ex);/output wire [15:0] em, ex, output wire [`WX-1:0] od);/' -e 's/^    \/\/ ---- pins$/    assign od[72*g +: 72] = {pv,pw,pc,pd,bz,fr,half,idle,fin,vr,fm,nb,h,hc,sh,st,sl,rs,rb,r};/' -e 's/^  end endgenerate$/  end if (N==1) assign od[287:72]=0; endgenerate/' $R/aura_xfer.v > $B/xfer.v
 grep -q 'assign od\[72' $B/xfer.v && grep -q 'od(xo)' $B/core.v && grep -q 'od(od)' $B/core.v && grep -q 'assign od' $B/ovl.v || { echo "SCRIPT ERROR: debug port not added"; exit 1; }
 WO=$((13+41+64+8+28+8+12)); WX=288; W=$((204+48+12+8+1+1+4+4+4+4+2+16+16+80+32+WO+16+WX+30))
-run() { $Y -p "read_verilog -sv -formal -DW=$W -DWO=$WO -DWX=$WX $5 $B/imem.v $R/aura_exec.v ${X:-$B/xfer.v} $R/pinsync.v $3 $4 formal/iso_top.v; prep -flatten -top iso; async2sync; dffunmap; memory_map; chformal -lower; opt_clean; sat -tempinduct -prove-asserts -set-assumes -maxsteps ${K:-12} -timeout 1500 iso" > $B/$1.log 2>&1
+run() { bo=; [ $2 = REJECTED ] && bo=-tempinduct-baseonly; $Y -p "read_verilog -sv -formal -DW=$W -DWO=$WO -DWX=$WX $5 $B/imem.v $R/aura_exec.v ${X:-$B/xfer.v} $R/pinsync.v $3 $4 formal/iso_top.v; prep -flatten -top iso; async2sync; dffunmap; memory_map; chformal -lower; opt_clean; sat $bo -tempinduct -prove-asserts -set-assumes -maxsteps ${K:-12} -timeout 1500 iso" > $B/$1.log 2>&1
   if grep -aq "Induction step proven: SUCCESS" $B/$1.log; then r=PROVED; elif grep -aq "model found for base case: FAIL" $B/$1.log; then r=REJECTED; else r=UNDECIDED; fi; echo "$1: $r (want $2)"; [ $r = $2 ] || bad=1; }
 run isolation PROVED $B/core.v $B/ovl.v
 [ -n "$ONLY" ] && exit $bad

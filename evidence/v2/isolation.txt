@@ -1,0 +1,14 @@
+isolation: PROVED (want PROVED)
+leak_event: REJECTED (want REJECTED)
+leak_queue: REJECTED (want REJECTED)
+leak_pc: REJECTED (want REJECTED)
+leak_pin: REJECTED (want REJECTED)
+leak_engine: REJECTED (want REJECTED)
+shared_engine_leaks: REJECTED (want REJECTED)
+flags_are_shared: REJECTED (want REJECTED)
+reachable: pops
+reachable: pushes
+reachable: moves_a_pin
+reachable: others_differ
+reachable: has_a_delayed_write
+exit 0

@@ -27,3 +27,7 @@
 |---|---|
 | [Build](BUILD.md) | Tools and versions |
 | [FPGA guide](FPGA_GUIDE.md) | Wiring and steps for the Tang Nano 9K |
+
+## AURA V2 (branch `aura-v2`, not submitted)
+
+Start with the [implementation report](AURA_V2_IMPLEMENTATION_REPORT.md). Details: [audit](AURA_V2_PERFORMANCE_AUDIT.md), [research](AURA_V2_RESEARCH.md), [pipeline](AURA_V2_PIPELINE_OPTIMIZATION.md), [memory](AURA_V2_MEMORY_OPTIMIZATION.md), [acceleration](AURA_V2_HARDWARE_ACCELERATION.md), [comparison](AURA_V2_ARCHITECTURE_COMPARISON.md), [timing](AURA_V2_TIMING_REPORT.md), [resources](AURA_V2_RESOURCE_COMPARISON.md).

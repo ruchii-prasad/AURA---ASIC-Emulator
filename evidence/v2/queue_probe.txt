@@ -1,0 +1,3 @@
+queue depth 4:    Chip area for module '\ff': 3084.480000
+queue depth 8:    Chip area for module '\ff': 5996.592000
+queue depth 16:    Chip area for module '\ff': 11537.731800

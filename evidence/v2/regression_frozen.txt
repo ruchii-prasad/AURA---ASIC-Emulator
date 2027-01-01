@@ -1,0 +1,144 @@
+Fri Jan  1 11:23:16 IST 2027
+scripts/run.py core test_core -t core
+TESTS=8 PASS=8 FAIL=0 SKIP=0
+test_core.anchored_deadline    PASS
+test_core.four_protocols       PASS
+test_core.golden_lockstep      PASS
+test_core.isolation            PASS
+test_core.reaction_limits      PASS
+test_core.reaction_time        PASS
+test_core.spi_fastest          PASS
+test_core.uart_edge_error      PASS
+scripts/run.py core test_overlay -t overlay
+TESTS=8 PASS=8 FAIL=0 SKIP=0
+test_overlay.o1_lockstep_with_overlay             PASS
+test_overlay.o2_only_the_tagged_edge_moves        PASS
+test_overlay.o3_find_hidden_setup_time            PASS
+test_overlay.o4_open_loop_replay_baseline         PASS
+test_overlay.o5_random_window_finds_hidden_hole   PASS
+test_overlay.o6_measure_device_response           PASS
+test_overlay.o7_overtaken_edges                   PASS
+test_overlay.o8_two_tagged_pins                   PASS
+scripts/run.py core test_contract -t contract
+TESTS=9 PASS=9 FAIL=0 SKIP=0
+test_contract.t1_every_tag_every_profile   PASS
+test_contract.t2_all_delays_and_windows    PASS
+test_contract.t3_seed_repeats              PASS
+test_contract.t4_reset_during_pending      PASS
+test_contract.t5_live_table_change         PASS
+test_contract.t6_four_threads_at_once      PASS
+test_contract.t7_conflict_flag_and_clear   PASS
+test_contract.t8_long_lockstep_with_wrap   PASS
+test_contract.t9_single_edge_fires_once    PASS
+scripts/run.py core test_char -t char
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_char.e1_lockstep                                   PASS
+test_char.e2_only_the_chosen_edge_moves                 PASS
+test_char.e3_same_delays_when_the_device_changes_pace   PASS
+test_char.e4_which_bit_is_weak                          PASS
+test_char.e5_random_quality                             PASS
+scripts/run.py chip test_chip -t chip
+TESTS=10 PASS=10 FAIL=0 SKIP=0
+test_chip.h10_pad_to_pad_reaction               PASS
+test_chip.h1_identity_and_status                PASS
+test_chip.h2_four_protocols_through_the_pads    PASS
+test_chip.h3_any_pin_anywhere                   PASS
+test_chip.h4_live_delay_sweep                   PASS
+test_chip.h5_same_seed_same_pads                PASS
+test_chip.h6_queues                             PASS
+test_chip.h7_fastest_host_clock                 PASS
+test_chip.h8_programs_protected_while_running   PASS
+test_chip.h9_queue_order_and_unconnected_pads   PASS
+scripts/run.py chip test_demo -t demo
+TESTS=6 PASS=6 FAIL=0 SKIP=0
+test_demo.m1_programs_talk_to_the_models   PASS
+test_demo.m2_i2c_measurement               PASS
+test_demo.m3_random_runs_are_explained     PASS
+test_demo.m4_spi_measurement               PASS
+test_demo.m5_waveform_for_the_guide        PASS
+test_demo.m6_two_byte_address_campaign     PASS
+scripts/run.py core test_programs -t programs
+TESTS=6 PASS=6 FAIL=0 SKIP=0
+test_programs.p1_uart_standard_rates                     PASS
+test_programs.p2_spi_all_modes                           PASS
+test_programs.p3_spi_peripheral                          PASS
+test_programs.p4_i2c_rate                                PASS
+test_programs.p5_i2c_peripheral_against_our_controller   PASS
+test_programs.p6_ws2812_and_onewire                      PASS
+scripts/run.py fpga test_fpga -t fpga -s icarus
+TESTS=1 PASS=1 FAIL=0 SKIP=0
+test_fpga.b1_bridge            PASS
+Fri Jan  1 11:36:53 IST 2027
+scripts/run.py core test_protocols -s icarus -t protocols
+TESTS=10 PASS=10 FAIL=0 SKIP=0
+test_protocols.can               PASS
+test_protocols.dali_forward      PASS
+test_protocols.dht22_sensor      PASS
+test_protocols.dmx               PASS
+test_protocols.i2s_audio         PASS
+test_protocols.infrared_nec      PASS
+test_protocols.jtag              PASS
+test_protocols.lin_bus           PASS
+test_protocols.mdio_port         PASS
+test_protocols.ps2               PASS
+scripts/run.py core test_protocols2 -s icarus -t protocols2
+TESTS=10 PASS=10 FAIL=0 SKIP=0
+test_protocols2.flexray_frame        PASS
+test_protocols2.hdmi_cec             PASS
+test_protocols2.nes_gamepad          PASS
+test_protocols2.nfc_reader           PASS
+test_protocols2.qi_charger           PASS
+test_protocols2.rfid_em4100          PASS
+test_protocols2.sd_card              PASS
+test_protocols2.usb_low_speed        PASS
+test_protocols2.usb_power_delivery   PASS
+test_protocols2.wiegand_card         PASS
+scripts/run.py chip test_protocols_chip -s icarus -t protocols_chip
+TESTS=4 PASS=4 FAIL=0 SKIP=0
+test_protocols_chip.four_at_once   PASS
+test_protocols_chip.four_more      PASS
+test_protocols_chip.last_two       PASS
+test_protocols_chip.usb_sd_nes     PASS
+Fri Jan  1 11:44:17 IST 2027
+for t in test_adv test_threads test_ovl_pads test_proto test_bench; do scripts/run.py chip $t -t $t || exit 1; done
+TESTS=12 PASS=12 FAIL=0 SKIP=0
+test_adv.a1_random_host_traffic                      PASS
+test_adv.a2_DEFECT_drop_flag_race                    PASS
+test_adv.a3_reset_at_any_time                        PASS
+test_adv.a4_stop_and_resume                          PASS
+test_adv.a5_DEFECT_connecting_a_pad_makes_an_event   PASS
+test_adv.a6_connect_then_core_reset                  PASS
+test_adv.a7_DEFECT_long_gap_reads_short              PASS
+test_adv.a8_DEFECT_wait_after_long_stall             PASS
+test_adv.a9_raise_and_wait_cures_a8                  PASS
+test_adv.b1_host_clock_margin                        PASS
+test_adv.c1_gap_whole_range                          PASS
+test_adv.c2_new_program_after_stop                   PASS
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_threads.t1_no_thread_disturbs_another              PASS
+test_threads.t2_four_different_protocols_one_is_stuck   PASS
+test_threads.t3_fair_turns                              PASS
+test_threads.t4_flags_between_threads                   PASS
+test_threads.t5_restart_needs_all_four                  PASS
+TESTS=8 PASS=8 FAIL=0 SKIP=0
+test_ovl_pads.v1_every_tag_every_profile    PASS
+test_ovl_pads.v2_seeds                      PASS
+test_ovl_pads.v3_longest_delay              PASS
+test_ovl_pads.v4_four_threads_together      PASS
+test_ovl_pads.v5_back_to_back               PASS
+test_ovl_pads.v6_chosen_edge_only           PASS
+test_ovl_pads.v7_reset_with_edges_waiting   PASS
+test_ovl_pads.v8_known_limits               PASS
+TESTS=8 PASS=8 FAIL=0 SKIP=0
+test_proto.i1_i2c_transactions             PASS
+test_proto.i2_i2c_stretch_and_dead_bus     PASS
+test_proto.s1_spi_modes                    PASS
+test_proto.u1_uart_patterns_back_to_back   PASS
+test_proto.u2_uart_rate_error              PASS
+test_proto.u3_uart_bad_frames              PASS
+test_proto.x1_new_protocol_swd             PASS
+test_proto.x2_leds_and_onewire             PASS
+TESTS=2 PASS=2 FAIL=0 SKIP=0
+test_bench.n1_bench_predictions   PASS
+test_bench.n2_demo_rehearsal      PASS
+Fri Jan  1 12:10:20 IST 2027

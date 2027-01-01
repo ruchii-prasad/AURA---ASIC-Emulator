@@ -13,3 +13,4 @@ sed "s/+ 7'd1;/+ 7'd2;/" $O > build/b3.v; planted build/b3.v; one MUST_FAIL_land
 sed "s/else if (|cut) clash<=1;//" $O > build/b4.v; planted build/b4.v; one MUST_FAIL_silent_cut "" build/b4.v
 sed "s/else if (wr \&\& sel==2'd1/else if (wr/" $O > build/b5.v; planted build/b5.v; one MUST_FAIL_counts_other_profiles "" build/b5.v
 sed "s/one \&\& sel==2'd1 \&\& n!=0/one \&\& n!=0/" $O > build/b6.v; planted build/b6.v; one MUST_FAIL_gates_other_profiles "" build/b6.v
+sed "s/& ~{16'd0,em}) | {16'd0,ex&em}/) | {16'd0,ex\&em}/" $O > build/b7.v; planted build/b7.v; one MUST_FAIL_engine_does_not_win "" build/b7.v

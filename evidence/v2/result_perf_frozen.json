@@ -1,0 +1,22 @@
+{
+ "slot_use": {
+  "four UART senders, 115200 at 60 MHz": {
+   "work": 0.025,
+   "wait": 0.975,
+   "idle": 0.0
+  },
+  "four SPI, 28 clocks per bit": {
+   "work": 0.823,
+   "wait": 0.177,
+   "idle": 0.0
+  },
+  "four WS2812": {
+   "work": 0.386,
+   "wait": 0.614,
+   "idle": 0.0
+  }
+ },
+ "spi_bytes_in_6000_clocks": {
+  "frozen program, 28 clocks per bit": 23
+ }
+}

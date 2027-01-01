@@ -1,0 +1,19 @@
+{
+ "y1_bytes_each_way": 48,
+ "y2_answer_delay_allowed": {
+  "1": 1,
+  "2": 3,
+  "3": 5,
+  "4": 7
+ },
+ "y3_host_bytes_per_frame": 20,
+ "y4_gap_free_bytes": {
+  "2": 5,
+  "3": 6,
+  "5": 9,
+  "6": 13,
+  "7": 26,
+  "8": 40
+ },
+ "y5_spdif_subframes": 14
+}

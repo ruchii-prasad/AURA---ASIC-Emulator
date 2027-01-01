@@ -1,0 +1,27 @@
+== gates 12:29:08
+scripts/synth_all.sh
+core_original: std-cell area 57088 um2 | flops 689 | combinational cells 1802 | tie cells 754
+core_overlay1: std-cell area 78201 um2 | flops 893 | combinational cells 2768 | tie cells 957
+core_ext0: std-cell area 93512 um2 | flops 1102 | combinational cells 3129 | tie cells 1166
+core_ext: std-cell area 94811 um2 | flops 1115 | combinational cells 3172 | tie cells 1179
+chip_ext0: std-cell area 148896 um2 | flops 1666 | combinational cells 5098 | tie cells 1730
+chip_ext: std-cell area 150932 um2 | flops 1679 | combinational cells 5239 | tie cells 1743
+chip_xe0: std-cell area 125534 um2 | flops 1381 | combinational cells 4375 | tie cells 1445
+chip_xe1: std-cell area 133583 um2 | flops 1465 | combinational cells 4673 | tie cells 1529
+python3 scripts/cells_for_icarus.py
+scripts/run.py chip test_chip -s icarus --gates build/chip_ext.nl.v -t gates_chip -k "h1|h4|h6|h9"
+TESTS=5 PASS=5 FAIL=0 SKIP=0
+test_chip.h10_pad_to_pad_reaction               PASS
+test_chip.h1_identity_and_status                PASS
+test_chip.h4_live_delay_sweep                   PASS
+test_chip.h6_queues                             PASS
+test_chip.h9_queue_order_and_unconnected_pads   PASS
+scripts/run.py chip test_xfer_chip -s icarus --gates build/chip_ext.nl.v -t gates_xfer -k "y1|y5"
+TESTS=2 PASS=2 FAIL=0 SKIP=0
+test_xfer_chip.y1_four_spi_at_once   PASS
+test_xfer_chip.y5_usb_and_spdif      PASS
+scripts/run.py chip test_demo -s icarus --gates build/chip_ext.nl.v -t gates_demo -k m1
+TESTS=1 PASS=1 FAIL=0 SKIP=0
+test_demo.m1_programs_talk_to_the_models   PASS
+exit 0
+== fpga 12:34:14

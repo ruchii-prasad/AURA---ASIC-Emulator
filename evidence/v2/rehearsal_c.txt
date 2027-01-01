@@ -1,0 +1,92 @@
+== RESULT chip_c period 16.6
+setup:
+worst slack 9.24
+tns 0.00
+hold:
+worst slack 0.04
+WORST
+Startpoint: _12894_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _12730_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: slow
+
+     Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------
+                     0.000    0.000   clock clk (rise edge)
+                     0.784    0.784   clock network delay (propagated)
+            0.142    0.000    0.784 ^ _12894_/CLK (sg13cmos5l_dfrbpq_1)
+   0.024    0.130    0.396    1.180 v _12894_/Q (sg13cmos5l_dfrbpq_1)
+   0.037    0.113    0.226    1.406 v repeater3862/X (sg13cmos5l_buf_2)
+   0.059    0.303    0.391    1.796 v _11858_/Y (sg13cmos5l_nand2b_2)
+   0.034    0.257    0.325    2.121 ^ _11861_/Y (sg13cmos5l_nor2_2)
+   0.050    0.517    0.532    2.653 v _11909_/Y (sg13cmos5l_a22oi_1)
+   0.010    0.284    0.386    3.039 ^ _11923_/Y (sg13cmos5l_nor3_1)
+   0.037    0.457    0.437    3.476 v _11924_/Y (sg13cmos5l_o21ai_1)
+   0.043    0.608    0.665    4.140 ^ _12081_/Y (sg13cmos5l_a22oi_1)
+   0.011    0.189    0.292    4.432 v _12096_/Y (sg13cmos5l_nand2_1)
+   0.005    0.095    0.133    4.565 ^ _12099_/Y (sg13cmos5l_nand4_1)
+   0.012    0.209    0.226    4.791 v _07466_/Y (sg13cmos5l_nand3_1)
+   0.013    0.225    0.264    5.056 ^ _07469_/Y (sg13cmos5l_xnor2_1)
+   0.013    0.227    0.270    5.325 ^ _07484_/Y (sg13cmos5l_xnor2_1)
+   0.013    0.214    0.310    5.635 ^ _07497_/X (sg13cmos5l_xor2_1)
+   0.013    0.161    0.227    5.862 v _07507_/Y (sg13cmos5l_xnor2_1)
+   0.014    0.125    0.164    6.026 ^ _07508_/Y (sg13cmos5l_nand2_1)
+   0.018    0.125    0.171    6.196 v _07510_/Y (sg13cmos5l_a21oi_2)
+   0.019    0.333    0.331    6.527 ^ _07512_/Y (sg13cmos5l_o21ai_1)
+   0.013    0.183    0.280    6.807 v _07515_/Y (sg13cmos5l_a21oi_1)
+   0.008    0.160    0.198    7.005 ^ _07516_/Y (sg13cmos5l_a21oi_1)
+   0.021    0.309    0.328    7.333 ^ _07520_/Y (sg13cmos5l_xnor2_1)
+   0.004    0.058    0.252    7.584 ^ _07521_/X (sg13cmos5l_mux2_1)
+   0.003    0.039    0.106    7.691 ^ hold8906/X (sg13cmos5l_buf_1)
+            0.039    0.000    7.691 ^ _12730_/D (sg13cmos5l_dfrbpq_1)
+                              7.691   data arrival time
+
+                    16.600   16.600   clock clk (rise edge)
+                     0.740   17.340   clock network delay (propagated)
+                    -0.250   17.090   clock uncertainty
+                     0.020   17.110   clock reconvergence pessimism
+                             17.110 ^ _12730_/CLK (sg13cmos5l_dfrbpq_1)
+                    -0.178   16.933   library setup time
+                             16.933   data required time
+---------------------------------------------------------------------------
+                             16.933   data required time
+                             -7.691   data arrival time
+---------------------------------------------------------------------------
+                              9.242   slack (MET)
+
+
+SRAMPATH
+Startpoint: core.im.sram (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _13566_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+Corner: slow
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.800    0.800   clock network delay (propagated)
+   0.000    0.800 ^ core.im.sram/A_CLK (RM_IHPSG13_1P_512x16_c2_bm_bist)
+   6.321    7.122 ^ core.im.sram/A_DOUT[0] (RM_IHPSG13_1P_512x16_c2_bm_bist)
+   0.132    7.254 ^ repeater3676/X (sg13cmos5l_buf_4)
+   0.000    7.254 ^ _13566_/D (sg13cmos5l_dfrbpq_1)
+            7.254   data arrival time
+
+  16.600   16.600   clock clk (rise edge)
+   0.773   17.373   clock network delay (propagated)
+  -0.250   17.123   clock uncertainty
+   0.020   17.143   clock reconvergence pessimism
+           17.143 ^ _13566_/CLK (sg13cmos5l_dfrbpq_1)
+  -0.168   16.975   library setup time
+           16.975   data required time
+-----------------------------------------------------------
+           16.975   data required time
+           -7.254   data arrival time
+-----------------------------------------------------------
+            9.721   slack (MET)
+
+
+Design area 346356 u^2 29% utilization.
+[INFO ANT-0001] Found 0 pin violations.
+[INFO ANT-0002] Found 0 net violations in 14377 nets.

@@ -12,8 +12,14 @@ always @(posedge clk) begin
   else if (hitw) begin prv<=lv; lv<=x[ji]; un<=!slow; age<=0; lph<=ph; end
   else if (age!=7) age<=age+1'b1;
 end
+// V2: a shift engine may write value bits at any time. `ew`: its value, not the program's, is on the pin. This lasts until the program's next write lands.
+wire ehit = !jo && em[J[3:0]]; reg ew, ehq, exq;
 wire spend = sm[jk][ji] && so[jk]==jo, fpend = fm[jk][ji] && fo[jk]==jo;
 always @* begin if (!started) assume(rst); assume(tid == now[1:0]); assume(!(|pm && |om)); end
+always @(posedge clk) begin
+  ehq <= !rst && ehit; exq <= ex[J[3:0]];
+  ew <= !rst && (ehit || (ew && !((un && age==lph) || (spend && sf[jk]))));
+end
 // delay contract of a tagged write: full-width reference, no wrap
 reg [7:0] want, el, lo, hi; reg wcut;
 always @(posedge clk) begin
@@ -26,12 +32,14 @@ reg q=0; always @(posedge clk) q <= started || rst;
 always @* if (q) begin
 `ifndef BREAK
   // untagged write: old value up to its landing clock, new value from then on, whatever the overlay does
-  if (un) assert(pin == (age<=lph ? prv : lv));
+  if (un && !ew) assert(pin == (age<=lph ? prv : lv));
 `else
-  if (un) assert(pin == (age<=lph+1 ? prv : lv));           // deliberately wrong by one clock
+  if (un && !ew) assert(pin == (age<=lph+1 ? prv : lv));           // deliberately wrong by one clock
 `endif
   // tagged write: either still waiting with the old value on the pin, or landed. Never lost.
-  if (!un) assert(spend ? (pin==prv && sx[jk][ji]==lv) : pin==lv);
+  if (!un) assert(spend ? ((ew || pin==prv) && sx[jk][ji]==lv) : (ew || pin==lv));
+  // the engine wins when both write in one clock, and never touches an enable
+  if (ehq) assert(pin==exq); if (jo) assert(!ew);
   // tagged write: lands exactly want clocks after an undelayed one would at phase 0, inside its window, unless cut short
   if (spend) begin
     assert(st[jk] - now[6:0] == want[6:0] - el[6:0]);

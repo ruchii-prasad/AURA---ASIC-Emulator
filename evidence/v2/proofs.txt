@@ -1,0 +1,11 @@
+new: Induction step proven: SUCCESS! 
+new_f1: SAT temporal induction proof finished - model found for base case: FAIL! 
+new_f2: SAT temporal induction proof finished - model found for base case: FAIL! 
+fifo: PROVED (want PROVED)
+chip: PROVED (want PROVED)
+bug_fifo_overwrites: REJECTED (want REJECTED)
+bug_fifo_underflow: REJECTED (want REJECTED)
+core_and_queues: PROVED (want PROVED)
+bug_wrong_thread_flag: REJECTED (want REJECTED)
+bug_ignores_full: REJECTED (want REJECTED)
+bug_threads_start_apart: REJECTED (want REJECTED)

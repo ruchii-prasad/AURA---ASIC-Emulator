@@ -1,0 +1,30 @@
+{
+ "x1_lockstep_clocks": 240000,
+ "x1_bytes_through_engines": 15457,
+ "x2_symbol_clocks": {
+  "plain 1": [
+   1,
+   5
+  ],
+  "plain 2": [
+   2
+  ],
+  "plain 3": [
+   3
+  ],
+  "plain 5": [
+   5
+  ],
+  "plain 16": [
+   16
+  ]
+ },
+ "x3_spi_cases": 20,
+ "x4_program_words": 151,
+ "x4_frame_bits": 576,
+ "x5_usb": [
+  "IN ADDR 5 EP 1"
+ ],
+ "x5_line_bits": 32,
+ "x6_flexray": 143
+}
